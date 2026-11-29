@@ -24,7 +24,12 @@ en la nube cada 3 días y avisa al celular. Todo se configura en `config.json`.
   compara contra la mediana de la corrida actual.
 - Las fechas de la búsqueda 2 rotan en 3 partes (según el día) para no hacer demasiadas
   consultas por corrida: el rango completo se cubre cada ~3 corridas.
-- Corrida completa ≈ 290 consultas, más de 10 minutos.
+- Corrida completa ≈ 290 consultas. La primera tardó 32 min (antes de dejar de reintentar
+  rutas sin vuelos); ahora debería rondar 10–15 min.
+- Desde Rosario Google casi no arma itinerarios a Brasil (sin resultados para SAO, SSA, REC,
+  NAT, MCZ, FOR); sí hay a RIO y FLN.
+- Las escalas del resumen son las del tramo de ida.
+- Primera corrida (29/11/2026): mejor fechas fijas BUE→FLN Gol USD 721 (2 pax), 25/1–6/2.
 
 ## Datos verificados en las pruebas
 - El precio de Google es el **total para todos los pasajeros**, con tasas.
@@ -35,6 +40,11 @@ en la nube cada 3 días y avisa al celular. Todo se configura en `config.json`.
 - Algunas consultas fallan al azar (`AttributeError` en el parser); hay 3 reintentos.
 
 ## Tarea programada
+- "Vuelos baratos a Brasil" (id `trig_016pdyVHziWK3y4f8sKMZM97`), cron
+  `CRON_TZ=America/Argentina/Buenos_Aires 36 10 */3 * *` (≈11 h, días 1, 4, 7… del mes).
+  Primera corrida: 01/12/2026. Sin conectores (no los necesita). Notificación push activada.
+- **Verificar en la primera corrida** que la sesión nueva pueda hacer push a `vuelos-datos`
+  (el proxy de git de la nube podría limitarla a su propia rama).
 - Corre en una sesión nueva cada 3 días: instala fast-flights, ejecuta el script en la rama
   `vuelos-datos`, hace commit y push de `datos/` a esa rama (es la que guarda el historial)
   y manda notificación si hay ofertas.
