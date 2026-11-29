@@ -15,7 +15,8 @@
     "Recife": "REC",
     "Natal": "NAT",
     "Maceió": "MCZ",
-    "Fortaleza": "FOR"
+    "Fortaleza": "FOR",
+    "Porto Seguro": "BPS"
   },
 
   "fechas_fijas": {

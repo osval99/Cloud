@@ -78,9 +78,17 @@ def consultar(origen, destino, ida, vuelta, intentos=3):
         trip="round-trip", passengers=Passengers(adults=PAX),
         currency=CONFIG["moneda"], language="es",
         carry_on_bags=CONFIG["equipaje_mano"])
+    vacias = 0
     for i in range(intentos):
         try:
-            return leer_respuesta(fetch_flights_html(q))
+            itins = leer_respuesta(fetch_flights_html(q))
+            vacias += not itins
+            # Una respuesta vacía a veces es falla momentánea de Google (pasó con BUE-BPS):
+            # se reintenta una vez; si vuelve vacía, la ruta no tiene vuelos esa fecha.
+            if itins or vacias >= 2:
+                return itins
+            time.sleep(2)
+            continue
         except FlightsNotFound:
             return []
         except Exception as e:  # página incompleta (falla al azar): reintentar
