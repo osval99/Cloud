@@ -112,7 +112,7 @@ def rutas():
 
 def fmt(f):
     return (f"{nombre(f['origen'])} → {nombre(f['destino'])} | {f['ida']} a {f['vuelta']} | "
-            f"{f['aerolinea']} ({f['escalas']} esc.) | Google USD {f['precio_google']}"
+            f"{f['aerolinea']} ({f['escalas']} esc. ida) | Google USD {f['precio_google']}"
             + (f" + percepción {f['percepcion']}" if f["percepcion"] else "")
             + (f" + valija {f['valija']}" if f["valija"] != "" else "")
             + f" = **USD {f['total']}** (USD {f['total_por_persona']} c/u)")
