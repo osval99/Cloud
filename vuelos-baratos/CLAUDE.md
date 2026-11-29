@@ -5,7 +5,8 @@ en la nube cada 3 días y avisa al celular. Todo se configura en `config.json`.
 
 ## Pedido del usuario (29/11/2026)
 - 2 adultos, ida y vuelta, desde **Buenos Aires (BUE = Ezeiza + Aeroparque)** y **Rosario (ROS)**
-  a varias ciudades de Brasil (RIO, SAO, FLN, SSA, REC, NAT, MCZ, FOR).
+  a varias ciudades de Brasil (RIO, SAO, FLN, SSA, REC, NAT, MCZ, FOR, BPS).
+  Porto Seguro (BPS) agregado el 29/11/2026 a pedido del usuario.
 - **Búsqueda 1 – fechas fijas:** ida 24/01/2027, vuelta 06/02/2027 (~14 días), ±1 día.
 - **Búsqueda 2 – ofertas:** salidas en los próximos 6 meses (cada 7 días, estadía 14 días).
   Oferta = costo total ≥ 20 % debajo del promedio histórico de la ruta.
@@ -24,7 +25,7 @@ en la nube cada 3 días y avisa al celular. Todo se configura en `config.json`.
   compara contra la mediana de la corrida actual.
 - Las fechas de la búsqueda 2 rotan en 3 partes (según el día) para no hacer demasiadas
   consultas por corrida: el rango completo se cubre cada ~3 corridas.
-- Corrida completa ≈ 290 consultas. La primera tardó 32 min (antes de dejar de reintentar
+- Corrida completa ≈ 325 consultas. La primera tardó 32 min (antes de dejar de reintentar
   rutas sin vuelos); ahora debería rondar 10–15 min.
 - Desde Rosario Google casi no arma itinerarios a Brasil (sin resultados para SAO, SSA, REC,
   NAT, MCZ, FOR); sí hay a RIO y FLN.
@@ -39,7 +40,8 @@ en la nube cada 3 días y avisa al celular. Todo se configura en `config.json`.
   (null): no se encontraron tarifas oficiales confiables. Completar si el usuario las pasa.
 - El parser de fast-flights fallaba con toda la consulta si un itinerario venía sin precio
   (IndexError; pasaba siempre con BUE-SLA). `leer_respuesta()` reemplaza ese parser y saltea
-  esos itinerarios. Página incompleta (AttributeError) → 3 reintentos. Ruta sin vuelos → [].
+  esos itinerarios. Página incompleta (AttributeError) → 3 reintentos. Respuesta vacía → 1 reintento
+  (a veces es falla momentánea: BUE-BPS dio vacío y luego 9 resultados); si se repite, [].
 - Búsqueda puntual 29/11/2026 a Salta (SLA), 24/1–6/2, 2 pax con mano: BUE→SLA Aerolíneas
   USD 252 / ARS 402.237 (fechas exactas); JetSMART USD 227 / ARS 362.261 (23/1 o 25/1 a 5/2).
   Desde ROS, Google no muestra vuelos a SLA. El usuario tiene 6000 millas Aerolíneas Plus.
@@ -73,7 +75,8 @@ barata por consulta, así que puede haber más):
 | ROS → RIO, FLN | Aerolíneas Argentinas, Gol, LATAM (con escala) |
 
 Según prensa (no verificado en las webs): JetSMART vuela además BUE a Río, Natal, Recife,
-Maceió y, desde el 05/01/2027, Porto Seguro (BPS, no está en `config.json`). Flybondi no
+Maceió y, desde el 05/01/2027, Porto Seguro (en Google, para 24/1–6/2, BPS solo mostró
+LATAM y Gol con escala; JetSMART no apareció). Flybondi no
 opera Argentina-Brasil en el verano 2026/27 (no apareció en ningún resultado).
 
 ## Pendientes
