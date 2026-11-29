@@ -1,0 +1,46 @@
+# vuelos-baratos — Aéreos baratos a Brasil
+
+Búsqueda periódica en Google Flights (librería `fast-flights`), corre como tarea programada
+en la nube cada 3 días y avisa al celular. Todo se configura en `config.json`.
+
+## Pedido del usuario (29/11/2026)
+- 2 adultos, ida y vuelta, desde **Buenos Aires (BUE = Ezeiza + Aeroparque)** y **Rosario (ROS)**
+  a varias ciudades de Brasil (RIO, SAO, FLN, SSA, REC, NAT, MCZ, FOR).
+- **Búsqueda 1 – fechas fijas:** ida 24/01/2027, vuelta 06/02/2027 (~14 días), ±1 día.
+- **Búsqueda 2 – ofertas:** salidas en los próximos 6 meses (cada 7 días, estadía 14 días).
+  Oferta = costo total ≥ 20 % debajo del promedio histórico de la ruta.
+- Costo total: precio con tasas y **equipaje de mano mínimo**; valija despachada opcional.
+- **Percepción RG 5617 = 0**: el usuario paga el resumen de la tarjeta con dólares propios,
+  así que no se le cobra. Si alguna vez paga en pesos, poner `percepcion_ganancias: 0.30`
+  (se calcula sobre precio − tasas estimadas de USD 66 por pasajero: TUA 57 + seguridad 9).
+- Cada 3 días; avisar al celular solo si hay ofertas.
+
+## Cómo funciona
+- `python buscar_vuelos.py [fijas|ofertas|todo]`. Requiere `pip install fast-flights`
+  y acceso a `www.google.com` (ya agregado al entorno de la nube "cloud").
+- Resultado: `datos/ultimo_resumen.md` y una fila por consulta (la de menor costo total)
+  en `datos/historial.csv`, que es la base del "promedio histórico".
+- Mientras una ruta tenga menos de 3 observaciones en los últimos 120 días, la oferta se
+  compara contra la mediana de la corrida actual.
+- Las fechas de la búsqueda 2 rotan en 3 partes (según el día) para no hacer demasiadas
+  consultas por corrida: el rango completo se cubre cada ~3 corridas.
+- Corrida completa ≈ 290 consultas, más de 10 minutos.
+
+## Datos verificados en las pruebas
+- El precio de Google es el **total para todos los pasajeros**, con tasas.
+- `carry_on_bags=1` sí suma el equipaje de mano (ej. JetSMART pasó de USD 1170 a 1561 para 2).
+- `checked_bags` **no cambia el precio** (Google lo ignora con esta librería). Por eso la
+  valija se suma desde `valija_despachada_usd_por_tramo` en `config.json`, que está vacía
+  (null): no se encontraron tarifas oficiales confiables. Completar si el usuario las pasa.
+- Algunas consultas fallan al azar (`AttributeError` en el parser); hay 3 reintentos.
+
+## Tarea programada
+- Corre en una sesión nueva cada 3 días: instala fast-flights, ejecuta el script en la rama
+  `vuelos-datos`, hace commit y push de `datos/` a esa rama (es la que guarda el historial)
+  y manda notificación si hay ofertas.
+- La rama `vuelos-datos` tiene una copia del script: si se cambia el código, actualizar
+  también esa rama (merge desde add-readme).
+
+## Pendientes
+- Cargar precios de valija despachada por aerolínea si se quieren sumar.
+- Las tasas de Brasil no están en la estimación (solo afecta si se usa la percepción).

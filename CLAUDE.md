@@ -37,6 +37,7 @@ Al terminar cada tarea, antes del commit final:
 | `metronomo/` | PWA de metrónomo (compás, acentos, subdivisiones, tap tempo, entrenador, presets) |
 | `pomodoro/` | PWA de temporizador pomodoro configurable (duraciones, ciclos, sonido, historial del día) |
 | `pvp-libros/` | PVP en pesos de listas de libros por ISBN (Cúspide) |
+| `vuelos-baratos/` | Búsqueda periódica (tarea en la nube cada 3 días) de aéreos baratos a Brasil desde BUE y ROS, fechas fijas + ofertas vs. historial |
 | `precios-mandrake/` | Scripts Python para actualizar precios de Librería Mandrake vía Gmail |
 
 ## Entorno

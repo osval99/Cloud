@@ -1,0 +1,50 @@
+{
+  "pasajeros_adultos": 2,
+  "equipaje_mano": 1,
+  "moneda": "USD",
+
+  "origenes": {
+    "Buenos Aires": "BUE",
+    "Rosario": "ROS"
+  },
+  "destinos": {
+    "Río de Janeiro": "RIO",
+    "San Pablo": "SAO",
+    "Florianópolis": "FLN",
+    "Salvador": "SSA",
+    "Recife": "REC",
+    "Natal": "NAT",
+    "Maceió": "MCZ",
+    "Fortaleza": "FOR"
+  },
+
+  "fechas_fijas": {
+    "ida": "2027-01-24",
+    "vuelta": "2027-02-06",
+    "flexibilidad_dias": 1
+  },
+
+  "ofertas": {
+    "meses_adelante": 6,
+    "estadia_dias": 14,
+    "salidas_cada_dias": 7,
+    "partes_rotacion": 3,
+    "porcentaje_bajo_promedio": 20,
+    "minimo_observaciones_historicas": 3,
+    "dias_historial": 120
+  },
+
+  "_nota_percepcion": "0 = se paga el resumen con dólares propios (no hay percepción RG 5617). Si se paga en pesos, poner 0.30.",
+  "percepcion_ganancias": 0,
+  "tasas_estimadas_por_pasajero_usd": 66,
+
+  "valija_despachada_usd_por_tramo": {
+    "_nota": "Completar con el precio por valija y por tramo de cada aerolínea. null = desconocido (no se suma).",
+    "LATAM": null,
+    "Gol": null,
+    "Aerolíneas Argentinas": null,
+    "JetSMART": null,
+    "Azul": null,
+    "Flybondi": null
+  }
+}
