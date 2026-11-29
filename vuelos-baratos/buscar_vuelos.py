@@ -20,8 +20,15 @@ import time
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-from fast_flights import FlightQuery, Passengers, create_query, get_flights
+from collections import namedtuple
+
+from fast_flights import FlightQuery, Passengers, create_query
 from fast_flights.exceptions import FlightsNotFound
+from fast_flights.fetcher import fetch_flights_html
+from selectolax.lexbor import LexborHTMLParser
+
+# Itinerario: precio total, aerolíneas, códigos de los aeropuertos de la ida
+Itin = namedtuple("Itin", "price airlines flights")
 
 CARPETA = Path(__file__).resolve().parent
 CONFIG = json.loads((CARPETA / "config.json").read_text(encoding="utf-8"))
@@ -31,6 +38,36 @@ CAMPOS = ["consulta", "busqueda", "origen", "destino", "ida", "vuelta", "aerolin
           "escalas", "precio_google", "percepcion", "valija", "total", "total_por_persona"]
 
 PAX = CONFIG["pasajeros_adultos"]
+
+
+def leer_respuesta(html):
+    """Lee los itinerarios de la página de Google Flights.
+
+    Reemplaza al parser de fast-flights, que falla con toda la consulta si un solo
+    itinerario viene sin precio (pasaba con Buenos Aires-Salta). Acá esos se saltean.
+    Lanza AttributeError si la página vino incompleta (para reintentar).
+    """
+    js = LexborHTMLParser(html).css_first(r"script.ds\:1").text()
+    data = js.split("data:", 1)[1].rsplit(",", 1)[0]
+    if data.endswith("errorHasStatus: true"):
+        raise FlightsNotFound("sin vuelos")
+    payload = json.loads(data)
+    itins, vistos = [], set()
+    for bloque in (payload[2], payload[3]):  # "mejores" y "otros" vuelos
+        if not bloque or not bloque[0]:
+            continue
+        for k in bloque[0]:
+            try:
+                vuelo, precio = k[0], k[1][0][1]
+                tramos = [s[3] for s in vuelo[2]] + [vuelo[2][-1][6]]
+                itin = Itin(int(precio), list(vuelo[1]), tramos[1:])
+            except (IndexError, TypeError, ValueError):
+                continue  # itinerario sin precio o con formato distinto
+            clave = (itin.price, tuple(itin.airlines), tuple(tramos))
+            if clave not in vistos:
+                vistos.add(clave)
+                itins.append(itin)
+    return itins
 
 
 def consultar(origen, destino, ida, vuelta, intentos=3):
@@ -43,11 +80,10 @@ def consultar(origen, destino, ida, vuelta, intentos=3):
         carry_on_bags=CONFIG["equipaje_mano"])
     for i in range(intentos):
         try:
-            return list(get_flights(q))
-        except (TypeError, FlightsNotFound):
-            # Google no tiene vuelos para esa ruta/fecha (ej. Rosario-Salvador): no reintentar
+            return leer_respuesta(fetch_flights_html(q))
+        except FlightsNotFound:
             return []
-        except Exception as e:  # falla al azar del parser: reintentar
+        except Exception as e:  # página incompleta (falla al azar): reintentar
             if i == intentos - 1:
                 print(f"  ! {origen}-{destino} {ida}/{vuelta}: {type(e).__name__}", file=sys.stderr)
             time.sleep(2 + 2 * i)
