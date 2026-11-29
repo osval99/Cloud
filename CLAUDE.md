@@ -44,7 +44,7 @@ Al terminar cada tarea, antes del commit final:
 - Las sesiones de Claude Code corren en la nube y no recuerdan conversaciones anteriores:
   todo contexto que deba persistir se guarda en este archivo o en el `CLAUDE.md` de cada carpeta.
 - La PC del usuario es Windows 10 (rutas tipo `C:\Users\osval\...`); los scripts deben funcionar ahí.
-- Además tiene otra computadora con **Linux**, "PcOsvaldo" (home `/home/oficina1`), que se puede
+- Además tiene otra computadora, "PcOsvaldo", con **Ubuntu 24.04** instalado directo (no es máquina virtual ni WSL) (home `/home/oficina1`), que se puede
   conectar a las sesiones de la nube por Remote Control. Carpetas compartidas: `Cloud`,
   `CLAUDE MIO`, `fierro-claude`. Desde la nube solo da comandos y archivos (no el navegador
   integrado: para usarlo, abrir la sesión desde la app de escritorio).
