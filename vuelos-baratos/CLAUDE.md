@@ -37,7 +37,12 @@ en la nube cada 3 días y avisa al celular. Todo se configura en `config.json`.
 - `checked_bags` **no cambia el precio** (Google lo ignora con esta librería). Por eso la
   valija se suma desde `valija_despachada_usd_por_tramo` en `config.json`, que está vacía
   (null): no se encontraron tarifas oficiales confiables. Completar si el usuario las pasa.
-- Algunas consultas fallan al azar (`AttributeError` en el parser); hay 3 reintentos.
+- El parser de fast-flights fallaba con toda la consulta si un itinerario venía sin precio
+  (IndexError; pasaba siempre con BUE-SLA). `leer_respuesta()` reemplaza ese parser y saltea
+  esos itinerarios. Página incompleta (AttributeError) → 3 reintentos. Ruta sin vuelos → [].
+- Búsqueda puntual 29/11/2026 a Salta (SLA), 24/1–6/2, 2 pax con mano: BUE→SLA Aerolíneas
+  USD 252 / ARS 402.237 (fechas exactas); JetSMART USD 227 / ARS 362.261 (23/1 o 25/1 a 5/2).
+  Desde ROS, Google no muestra vuelos a SLA. El usuario tiene 6000 millas Aerolíneas Plus.
 
 ## Tarea programada
 - "Vuelos baratos a Brasil" (id `trig_016pdyVHziWK3y4f8sKMZM97`), cron
