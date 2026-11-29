@@ -56,6 +56,26 @@ en la nube cada 3 días y avisa al celular. Todo se configura en `config.json`.
 - La rama `vuelos-datos` tiene una copia del script: si se cambia el código, actualizar
   también esa rama (merge desde add-readme).
 
+## Búsqueda "como un humano" en las webs de las aerolíneas
+El usuario quiere, además de Google Flights, revisar las webs de cada aerolínea que vuela
+la ruta (precio final por tarifa, equipaje, promos propias, millas). Desde la nube no se
+puede: hay que abrir una sesión **local** en la PC con Chrome + extensión Claude in Chrome
+(app de escritorio o `claude --chrome`). El usuario tiene 6000 millas Aerolíneas Plus.
+
+Aerolíneas por ruta (vistas en Google Flights al 29/11/2026; el historial guarda solo la más
+barata por consulta, así que puede haber más):
+| Ruta | Aerolíneas |
+|------|-----------|
+| BUE → SLA (Salta) | Aerolíneas Argentinas, JetSMART |
+| BUE → FLN | Aerolíneas Argentinas, Gol, JetSMART, LATAM |
+| BUE → SAO | Aerolíneas Argentinas, Gol, LATAM |
+| BUE → RIO, SSA, REC, NAT, MCZ, FOR | Gol, LATAM |
+| ROS → RIO, FLN | Aerolíneas Argentinas, Gol, LATAM (con escala) |
+
+Según prensa (no verificado en las webs): JetSMART vuela además BUE a Río, Natal, Recife,
+Maceió y, desde el 05/01/2027, Porto Seguro (BPS, no está en `config.json`). Flybondi no
+opera Argentina-Brasil en el verano 2026/27 (no apareció en ningún resultado).
+
 ## Pendientes
 - Cargar precios de valija despachada por aerolínea si se quieren sumar.
 - Las tasas de Brasil no están en la estimación (solo afecta si se usa la percepción).
