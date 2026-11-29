@@ -21,6 +21,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 from fast_flights import FlightQuery, Passengers, create_query, get_flights
+from fast_flights.exceptions import FlightsNotFound
 
 CARPETA = Path(__file__).resolve().parent
 CONFIG = json.loads((CARPETA / "config.json").read_text(encoding="utf-8"))
@@ -43,7 +44,10 @@ def consultar(origen, destino, ida, vuelta, intentos=3):
     for i in range(intentos):
         try:
             return list(get_flights(q))
-        except Exception as e:  # la página a veces no trae resultados parseables
+        except (TypeError, FlightsNotFound):
+            # Google no tiene vuelos para esa ruta/fecha (ej. Rosario-Salvador): no reintentar
+            return []
+        except Exception as e:  # falla al azar del parser: reintentar
             if i == intentos - 1:
                 print(f"  ! {origen}-{destino} {ida}/{vuelta}: {type(e).__name__}", file=sys.stderr)
             time.sleep(2 + 2 * i)
