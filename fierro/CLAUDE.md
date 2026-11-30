@@ -262,6 +262,10 @@ Método acordado con el usuario (comando `/reposicion`):
   Consignación, cuenta corriente; precios: No a las 5 bajas. No hubo aviso de "ítems no asignados". PDFs en
   `facturas/planeta/lib_3011/`. Paquete **"Libros de facturas de baja ingresadas el 30-11-26"** (Pasaje a firme, 8 líneas,
   12 ej., PVP $551.800) importado de `importaciones/paquete_bajas_30-11-26.csv`.
+- **Corregir el número de un crédito guardado**: Compras > Créditos, seleccionarlo y Ventana Activa > **Modificar número de
+  crédito** (Ctrl+J); escribir `00032-00005168` y Aceptar. Mantiene los vínculos (CD, CR, asignación a facturas). 30/11/2026:
+  la NC B 0032-5168 (19/08, $120.000, 48 ej., faltantes de la FB 8411) estaba cargada como "NC B 00032-00008411" (el número
+  de "Comprobantes asociados"); corregida. Sigue vinculada a CD 507 y CR 664.
 
 ## Remitos de consignación de Planeta, PRH y Santillana: LIBRERIA → La Mandrágora
 
