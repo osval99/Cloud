@@ -276,6 +276,11 @@ Método acordado con el usuario (comando `/reposicion`):
   Consignación, cuenta corriente; precios: No a las 5 bajas. No hubo aviso de "ítems no asignados". PDFs en
   `facturas/planeta/lib_3011/`. Paquete **"Libros de facturas de baja ingresadas el 30-11-26"** (Pasaje a firme, 8 líneas,
   12 ej., PVP $551.800) importado de `importaciones/paquete_bajas_30-11-26.csv`.
+- **OP 4983 de conciliación 5707** (30/11/2026, LIBRERIA, armada y **sin guardar**, para que el usuario la cierre con otros
+  pagos): lo pendiente en Fierro pero saldado según el resumen del 30/11. Débitos FC C 39941, 41234, 41281, 7550, 7623, 42013,
+  42581, 7866, 44795, FG C 45336 y FR 8415 parcial 198.900; créditos OP 4625, 4677, 4715, 4980 (178.250), NC 10181, 5488,
+  5489. Importe $3.713.545,03. Fuera: lo que Planeta sigue reclamando (8597, 8411, 46234, 46338, 46331, 46382, 46456, 46550,
+  46608, NG 5475) y todo lo de DISTRIBUIDORA (OP 4339, 4698, 4897; se concilia aparte).
 - **Corregir el número de un crédito guardado**: Compras > Créditos, seleccionarlo y Ventana Activa > **Modificar número de
   crédito** (Ctrl+J); escribir `00032-00005168` y Aceptar. Mantiene los vínculos (CD, CR, asignación a facturas). 30/11/2026:
   la NC B 0032-5168 (19/08, $120.000, 48 ej., faltantes de la FB 8411) estaba cargada como "NC B 00032-00008411" (el número
