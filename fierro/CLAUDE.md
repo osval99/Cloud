@@ -231,8 +231,18 @@ Método acordado con el usuario (comando `/reposicion`):
   desde el PDF con `pdftotext`).
 - Pendiente (13/11/2026): FC B 00028-00046456 (12/11, $5.980.245, 286 ej.), declaración de ventas del PB 8684 (rotulada
   "DV0926" igual que la 46099, pero es otra). Esperar el mensaje SINLI y cargarla en LIBRERIA.
-- 11/11/2026: FC B 00028-00046338 (05/11, $1.172.500, SINLI). Sin cargar 0028-46331 (remito 20-000186290) y
-  0028-46382 (remito 20-000186584): remitos no ingresados.
+- 11/11/2026: FC B 00028-00046338 (05/11, $1.172.500, SINLI). 0028-46331 y 46382 quedaron sin cargar hasta que entraron
+  sus remitos (ver abajo).
+- **Factura en firme sobre remito ya ingresado** (30/11/2026): Compras > Facturas > ícono FC, **Sucursal LIBRERIA**, `PLA` + Tab
+  → bandeja SINLI → **Cancelar** (las firmes no vienen) → Tipo **Firme** (recién ahí se habilita) → Ventana Activa > **Agregar
+  remito** (Ctrl+R) → **doble clic** en el remito (el botón Aceptar no responde). Trae renglones, precios y 50 % del remito.
+  **Comparar el total con el PDF**: el remito puede traer precios viejos; corregir el Precio en la celda (doble clic, Ctrl+A,
+  valor, Enter) y al aviso de LISTA MOSTRADOR contestar No (subas: consultar). Después letra B, número, fecha y vencimiento del
+  PDF, Formas de Pago → cuenta corriente, Aceptar → Sí. El remito queda "Cerrado".
+  Así se cargaron FC B 00028-00046382 (06/11, vto 15/01/2027, $177.300, 4 ej., RE 186584) y FC B 00028-00046331 (04/11, vto
+  15/01/2027, $2.668.050, 99 ej., 73 renglones, RE 186290, depósito Sucursal3). En la 46331 el remito traía No hay padres
+  perfectos a $36.900 (factura $40.900) y El hombre que nunca existió a $42.900 (factura $45.900): corregidos en la factura;
+  la LISTA MOSTRADOR quedó sin cambiar (pendiente de que el usuario decida).
 - 5/11/2026: FC B 00028-00046099 (13/10, $4.697.445,00, 242 ej.) y FC B 00028-00046234 (28/10, $2.274.600,00,
   108 ej., generó crédito CD 523, saldo $2.118.000). La 00028-00045701 ya estaba.
 - **Resumen de cuenta 1005707 y OP** (mismo mail de Mariano Fucile que el de DIS; el PDF sin "(DISTRIBUIDORA)"). Tiene dos
