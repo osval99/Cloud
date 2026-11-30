@@ -242,7 +242,8 @@ Método acordado con el usuario (comando `/reposicion`):
   Así se cargaron FC B 00028-00046382 (06/11, vto 15/01/2027, $177.300, 4 ej., RE 186584) y FC B 00028-00046331 (04/11, vto
   15/01/2027, $2.668.050, 99 ej., 73 renglones, RE 186290, depósito Sucursal3). En la 46331 el remito traía No hay padres
   perfectos a $36.900 (factura $40.900) y El hombre que nunca existió a $42.900 (factura $45.900): corregidos en la factura;
-  la LISTA MOSTRADOR quedó sin cambiar (pendiente de que el usuario decida).
+  con el ok del usuario se subió la LISTA MOSTRADOR a $40.900 y $45.900 (importación desde archivo,
+  `importaciones/precios_lm_46331_30-11-26.csv`).
 - 5/11/2026: FC B 00028-00046099 (13/10, $4.697.445,00, 242 ej.) y FC B 00028-00046234 (28/10, $2.274.600,00,
   108 ej., generó crédito CD 523, saldo $2.118.000). La 00028-00045701 ya estaba.
 - **Resumen de cuenta 1005707 y OP** (mismo mail de Mariano Fucile que el de DIS; el PDF sin "(DISTRIBUIDORA)"). Tiene dos
