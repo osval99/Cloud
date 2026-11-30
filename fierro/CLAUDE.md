@@ -251,6 +251,11 @@ Método acordado con el usuario (comando `/reposicion`):
   **OP 4971** (25/11, sin asignar pagos, **$7.123.445**): la 4970 + NC 10181 (saldo $5.650: el resto ya compensó nuestros
   CD 520 y 516), NG 5474, NC 5488 y 5489. Contra los $7.298.195 del resumen faltan $174.750 = cuota FC 8577 118.950 +
   CD 513 90.000 − parte de la 10181 ya usada 21.700 − RC 1380 12.500.
+  La 4971 se reemplazó por **OP 4980** (27/11, $7.123.445, transferencia Galicia): FC 46099, FR 8411 1.956.250, FR 8415
+  **198.900**, FC 8445 225.000, NG 5487, NG 5474 y $178.250 a cuenta (sin NC 10181/5488/5489). Resumen del 30/11
+  (`~/Descargas/UMSF6A (32).PDF`): Planeta lo tomó como RC 1416 y lo aplicó a 46099 + cuotas oct y nov de 8411/8415 +
+  $111.800 de diciembre (cuadra con 7.123.445 usando la NC 10181). Sigue reclamando 8445 $315.000 y 8577. Nuevas: FC 28-46550
+  (24/11, $62.350) y 28-46608 (27/11, $213.550).
 
 ## Remitos de consignación de Planeta, PRH y Santillana: LIBRERIA → La Mandrágora
 
