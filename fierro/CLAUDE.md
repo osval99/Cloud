@@ -246,15 +246,18 @@ Método acordado con el usuario (comando `/reposicion`):
   LIBRERIA las NC vayan **tal como vienen**, no como NG): 28-10181 (22/10, $27.350, devolución 155862; Fierro la vinculó a
   nuestro CD 520), 32-5488 ($12.500, 5 ej.) y 32-5489 ($2.500, 1 ej.) (03/11, "Derecho devolución" a $2.500; se les quitó la
   autoasignación al CD 523, que es otra cosa). Como **NG** (no traen libros, "DIFERENCIA DE PRECIO"): 32-5474 (29/10,
-  $122.400, FB 8445) y 32-5475 (29/10, $1.804.800, FB 8411). PDFs en `facturas/planeta/lib_2511/`. **FC 32-8577 sin
-  cargar**: su remito 22-000001361 (24/07, 366 ej., saldos) no está en Fierro. Una OP guardada no se puede modificar (solo eliminar y rehacer).
+  $122.400, FB 8445) y 32-5475 (29/10, $1.804.800, FB 8411). PDFs en `facturas/planeta/lib_2511/`. **FC 32-8577**
+  (24/07, $475.800, 366 ej., saldos, remito 22-000001361): **no falta**. Planeta la facturó por error a la cuenta 5707
+  (LIBRERIA) siendo de DISTRIBUIDORA; criterio acordado: está cargada como **FG B 00032-00008577 en sucursal DISTRIBUIDORA**
+  (pendiente) y se cuenta como deuda de la 6187, aunque figure en el resumen de la 5707. No pagarla en la OP de LIBRERIA ni
+  reclamar su remito. Una OP guardada no se puede modificar (solo eliminar y rehacer).
   **OP 4971** (25/11, sin asignar pagos, **$7.123.445**): la 4970 + NC 10181 (saldo $5.650: el resto ya compensó nuestros
   CD 520 y 516), NG 5474, NC 5488 y 5489. Contra los $7.298.195 del resumen faltan $174.750 = cuota FC 8577 118.950 +
   CD 513 90.000 − parte de la 10181 ya usada 21.700 − RC 1380 12.500.
   La 4971 se reemplazó por **OP 4980** (27/11, $7.123.445, transferencia Galicia): FC 46099, FR 8411 1.956.250, FR 8415
   **198.900**, FC 8445 225.000, NG 5487, NG 5474 y $178.250 a cuenta (sin NC 10181/5488/5489). Resumen del 30/11
   (`~/Descargas/UMSF6A (32).PDF`): Planeta lo tomó como RC 1416 y lo aplicó a 46099 + cuotas oct y nov de 8411/8415 +
-  $111.800 de diciembre (cuadra con 7.123.445 usando la NC 10181). Sigue reclamando 8445 $315.000 y 8577. Nuevas: FC 28-46550
+  $111.800 de diciembre (cuadra con 7.123.445 usando la NC 10181). Sigue reclamando 8445 $315.000 (la cuota de la 8577 se paga por DISTRIBUIDORA, ver arriba). Nuevas: FC 28-46550
   (24/11, $62.350) y 28-46608 (27/11, $213.550).
   30/11/2026: cargadas por SINLI (sesión en La Mandrágora, **Sucursal LIBRERIA** elegida en la FC antes de `PLA` + Tab;
   funciona igual que logueado en LIBRERIA) FC B 28-46550 (24/11, vto 15/01/2027, $62.350, 3 ej., "liquidación por pérdida de
