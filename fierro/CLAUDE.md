@@ -256,6 +256,12 @@ Método acordado con el usuario (comando `/reposicion`):
   (`~/Descargas/UMSF6A (32).PDF`): Planeta lo tomó como RC 1416 y lo aplicó a 46099 + cuotas oct y nov de 8411/8415 +
   $111.800 de diciembre (cuadra con 7.123.445 usando la NC 10181). Sigue reclamando 8445 $315.000 y 8577. Nuevas: FC 28-46550
   (24/11, $62.350) y 28-46608 (27/11, $213.550).
+  30/11/2026: cargadas por SINLI (sesión en La Mandrágora, **Sucursal LIBRERIA** elegida en la FC antes de `PLA` + Tab;
+  funciona igual que logueado en LIBRERIA) FC B 28-46550 (24/11, vto 15/01/2027, $62.350, 3 ej., "liquidación por pérdida de
+  derechos") y FC B 28-46608 (27/11, vto 15/03/2027, $213.550, 9 ej., "material solicitado en devolución no devuelto"), tipo Baja
+  Consignación, cuenta corriente; precios: No a las 5 bajas. No hubo aviso de "ítems no asignados". PDFs en
+  `facturas/planeta/lib_3011/`. Paquete **"Libros de facturas de baja ingresadas el 30-11-26"** (Pasaje a firme, 8 líneas,
+  12 ej., PVP $551.800) importado de `importaciones/paquete_bajas_30-11-26.csv`.
 
 ## Remitos de consignación de Planeta, PRH y Santillana: LIBRERIA → La Mandrágora
 
