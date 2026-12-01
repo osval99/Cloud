@@ -127,6 +127,8 @@ Método acordado con el usuario (comando `/reposicion`):
   (cliente nuevo **17750**, LE CLUB de Osvaldo Osorio y Beatriz Leda, CUIT 30-64863692-6, Resp. inscripto, San Martín
   950 Mendoza, **sin verificar en ARCA**) $278.400, 10 ej. Ambas contado, cta. cte., enviadas a RC.
 - 27/11/2026: FG 14-00000470 GROV (Groverman Daireaux F, Exento) $1.763.700, 77 ej., contado, enviada a RC.
+- 01/12/2026: FG 14-00000471 **DOCE** (Doce Letras = Benedetti Eduardo Angel, Exento, Salta) $1.005.095, 43 ej., 40 y 45 %,
+  **vto 30/12/2026** (no contado: se cambia la fecha de vencimiento), cta. cte., CAE 86485551593651.
   Hecha en `:7` (en `:5` había trabajo abierto en La Mandrágora); el login de `:7` ya trae usuario y clave guardados.
 - Cliente **Persona** (CUIT 20-/27-): el asistente no tiene nombre de fantasía ni contacto (la descripción queda
   "Nombre Apellido"). Pasos: Persona + Con cuenta corriente → nombre, apellido, DNI, IVA, CUIT → dirección → Condición
@@ -141,8 +143,11 @@ Método acordado con el usuario (comando `/reposicion`):
   $357.597, 16 ej.; FG 14-00000466 Bardini (`Bard`, Fahrenheit Libros) $455.455, 19 ej., 45 %; FG 14-00000467
   Massarino (`MASS`) $191.640, 6 ej. Todas contado, cta. cte., enviadas a RC.
 - **El usuario dijo (19/11): "emití y mandá a RC como siempre, no me preguntes más".** Aun así el modo auto de la PC
-  bloquea a veces los clics de Fierro (Aceptar, avisos): reintentar tras el ok del usuario; no esquivarlo. Para
-  evitarlo, el usuario puede permitir `cu.py` en `~/fierro-claude/.claude/settings.local.json` de la PC.
+  bloquea clics de Fierro y el envío a RC; no esquivarlo. **Desde el 01/12/2026 bloquea siempre el Aceptar que emite
+  la factura** ("Real-World Transactions"), aun con el ok del usuario, y también `rc_borradores.py --enviar`.
+  Permitir `cu.py` no sirve: ya está permitido en `.claude/settings.json`, `settings.local.json` y `~/.claude/settings.json`
+  de la PC y el modo auto igual lo frena. Flujo actual: Claude carga todo; **el usuario hace Aceptar** (pago cta. cte.
+  y factura, avisos ARCA / ticket No / imprimir Sí); Claude guarda el PDF y prepara el envío (`--probar`).
 - `rc_borradores.py --enviar` con 3 mails tarda > 2 min: correrlo con timeout largo (no reenvía los ya respondidos).
 - **Pedidos pendientes**: un mail de RC sin respuesta en su hilo puede estar ya facturado (a veces se mandó como
   "Fwd: Factura C 0014-…" en otro hilo). Antes de facturar, buscar en Enviados a RC por el nombre del cliente.
