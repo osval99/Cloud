@@ -1,8 +1,18 @@
 """Uso: python3 pendientes_quitados.py <carpeta importaciones> <PENDIENTES.xlsx>
 Agrega a PENDIENTES (hoja 'Quitados en Fierro') las filas que quitar_bloques.py sacó de la grilla
 (subas > 50% y bajas), con título, origen y precio nuevo tomados de las tandas."""
-import pandas as pd, glob, os, re, sys
+import pandas as pd, glob, json, os, re, sys
 DIR, PEND = sys.argv[1], sys.argv[2]
+PROV = {k: v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'proveedores.json'))).items()
+        if not k.startswith('_')}
+
+def proveedor(origen):
+    """Nombre del proveedor a partir del archivo de origen (herramientas/proveedores.json); si no hay patrón,
+    el nombre del archivo, marcado con '?' para agregarlo al json."""
+    archivo = str(origen).split(' | ')[0].split(' — ')[-1].strip()
+    for pat, nombre in PROV.items():
+        if re.search(pat, archivo, re.I): return nombre
+    return f'? {archivo}' if archivo else '?'
 nom = os.path.basename(DIR)
 t = pd.concat([pd.read_csv(f, dtype={'ISBN': str}) for f in glob.glob(f'{DIR}/{nom}_tanda*.csv')])
 t = t.drop_duplicates('ISBN').set_index('ISBN')
@@ -21,6 +31,7 @@ for _, r in q.iterrows():
     var = round((nuevo / viejo - 1) * 100, 1) if viejo else None
     baja = 'baja' in r.motivo
     filas.append({
+        'Proveedor': proveedor(x.Origen if x is not None else ''),
         'Archivo/mail de origen': x.Origen if x is not None else '',
         'ISBN': r.ISBN,
         'Título': (x.Titulo if x is not None and isinstance(x.Titulo, str) and x.Titulo else r.tit),
@@ -33,7 +44,8 @@ for _, r in q.iterrows():
                                   f'¿Cargo ${nuevo:,}?' if not viejo else
                                   f'¿Subo de ${viejo:,} a ${nuevo:,}?').replace(',', '.'),
     })
-df = pd.DataFrame(filas)
+df = pd.DataFrame(filas).sort_values(['Proveedor', 'Variación %'])
+df.to_csv(f'{DIR}/QUITADOS_{nom}_con_proveedor.csv', index=False, encoding='utf-8-sig')   # para mandarle al usuario
 hojas = pd.read_excel(PEND, sheet_name=None, dtype=str)
 hojas['Quitados en Fierro'] = df
 with pd.ExcelWriter(PEND) as w:
