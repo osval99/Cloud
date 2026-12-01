@@ -32,11 +32,8 @@ RC_MAIL = "rcquilmes@hotmail.com"
 RESPUESTAS = [
     # Id None = mail nuevo (no respuesta), con el asunto del 4.º elemento; 5.º opcional = destinatario (por defecto RC,
     # y si es otro va con copia a RC). El 2.º elemento puede ser un archivo o una lista (PDF, xlsx…).
-    (None, [Path.home() / "Documentos" / "Saldos PLaneta 05102026" / "Bardini Factura Saldos 14-00000468.pdf",
-            Path.home() / "Documentos" / "Saldos PLaneta 05102026" / "Remito_Saldos_Bardini21-11-26.xlsx"],
-     "Ricardo:\nTe adjunto la factura FG 14-00000468 de Bardini Gabriel Oscar (Fahrenheit Libros) por $ 1.035.000,00 "
-     "(345 libros de saldo a $ 3.000, pago con e-cheq 30/60/90 días) y el detalle de los libros.\nAbrazo\nOsvaldo\n",
-     "Factura saldos Bardini FG 14-00000468"),
+    ("1a22ebefadd91a4e", Path.home() / "fierro-claude" / "facturas" / "rc" / "Benedetti Factura 14-00000471.pdf",
+     "Ricardo:\nTe adjunto la factura FG 14-00000471 de Benedetti Eduardo Angel (Doce Letras) por $ 1.005.095,00.\nAbrazo\nOsvaldo\n"),
 ]
 
 

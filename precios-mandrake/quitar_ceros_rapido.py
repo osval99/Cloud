@@ -7,7 +7,7 @@ import cargar_fierro as ft, quitar_ceros_fierro as ceros
 def mod(code, down):
     x = ctypes.cdll.LoadLibrary('libX11.so.6'); t = ctypes.cdll.LoadLibrary('libXtst.so.6')
     x.XOpenDisplay.restype = ctypes.c_void_p
-    d = ctypes.c_void_p(x.XOpenDisplay(b':5')); t.XTestFakeKeyEvent(d, code, down, 0); x.XFlush(d); x.XCloseDisplay(d)
+    d = ctypes.c_void_p(x.XOpenDisplay(ft.DISP.encode())); t.XTestFakeKeyEvent(d, code, down, 0); x.XFlush(d); x.XCloseDisplay(d)
 
 def buscar_cero(direccion, ultimo):
     for _ in range(300):

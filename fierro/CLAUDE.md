@@ -197,6 +197,9 @@ Método acordado con el usuario (comando `/reposicion`):
   Planeta tiene a favor (los cheques de la OP 4949 suman $4.882.000 en Fierro y $4.973.000 en el RC 1403).
   **OP 4985 de conciliación 6187** armada y **sin guardar** en :7: FG 45072 (376.300), cuotas nov. de 8410/8412/8413/8414/8561/8562
   (parciales, 6.013.450) y créditos OP 4339 (58.259,60), OP 4698 (18.500), OP 4897 (3.101.550). Importe $3.211.440,40. Fuera: FG 8577 (ver arriba).
+  **OP 4897 = RC 1330** de Planeta (22/09, 6187, mismos e-cheques 51 y 6600075 + transferencia 2.085.550), "cancela vencimiento agosto":
+  Planeta ya la imputó (entre otras, a la FG 45072). Otros recibos 6187 sin OP en DISTRIBUIDORA: RC 1334 (28/09, $3.035.150, a cuenta sept.)
+  y RC 1338 (29/09, $2.527.050, cancela sept.; igual a la transferencia de la OP 4915, cargada en LIBRERIA). PDFs en `facturas/planeta/recibos/`.
 
 ## Facturas de Planeta (SINLI) en LIBRERIA
 

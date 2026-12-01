@@ -4,6 +4,7 @@
 #   errores   -> guarda errores_precios_nov2026_tandaN.csv y cierra resultados
 #   aplicar   -> Aplicar y espera a que la grilla quede vacía
 import ctypes, hashlib, os, subprocess, sys, time
+DISP = os.environ.get('CU_DISPLAY', ':5')   # pantalla virtual de Fierro (Claude)
 
 CU = ['python3', '-I', '/home/oficina1/fierro-claude/cu.py']
 DIR = open('/tmp/fierro_tandas/dir.txt').read().strip() if os.path.exists('/tmp/fierro_tandas/dir.txt') else '/home/oficina1/fierro-claude/importaciones/precios_nov2026_b'
@@ -16,7 +17,7 @@ def cu(*a):
 def teclas():
     x = ctypes.cdll.LoadLibrary('libX11.so.6'); t = ctypes.cdll.LoadLibrary('libXtst.so.6')
     x.XOpenDisplay.restype = ctypes.c_void_p
-    d = ctypes.c_void_p(x.XOpenDisplay(b':5')); k = (ctypes.c_char * 32)(); x.XQueryKeymap(d, k)
+    d = ctypes.c_void_p(x.XOpenDisplay(DISP.encode())); k = (ctypes.c_char * 32)(); x.XQueryKeymap(d, k)
     p = [i * 8 + b for i in range(32) for b in range(8) if k[i][0] >> b & 1]
     for code in p:                       # soltar cualquier tecla trabada (ej. Alt = 64)
         t.XTestFakeKeyEvent(d, code, False, 0)
@@ -24,12 +25,12 @@ def teclas():
     if p: print('  [teclas trabadas soltadas]', p)
 
 def ventanas():
-    out = subprocess.run("DISPLAY=:5 xwininfo -root -tree", shell=True, capture_output=True, text=True).stdout
+    out = subprocess.run(f"DISPLAY={DISP} xwininfo -root -tree", shell=True, capture_output=True, text=True).stdout
     res = {}
     for line in out.splitlines():
         if '("fierro"' in line:
             wid = line.split()[0]
-            info = subprocess.run(f"DISPLAY=:5 xwininfo -id {wid}", shell=True, capture_output=True, text=True).stdout
+            info = subprocess.run(f"DISPLAY={DISP} xwininfo -id {wid}", shell=True, capture_output=True, text=True).stdout
             if 'IsViewable' in info:
                 name = line.split('"')[1] if '"' in line else ''
                 res[wid] = name
@@ -90,11 +91,13 @@ def errores(n):
     cu('fit', wid); time.sleep(1.5)
     cu('click', 700, 27); time.sleep(0.5)
     ruta = f'{DIR}/errores_{NOM}_tanda{n}.csv'
+    if os.path.exists(ruta): os.remove(ruta)          # si no, Fierro pide confirmar el reemplazo
     escribir(ruta)
     cu('shot', f'/tmp/fierro_tandas/t{n}_7.png', 0, 0, 1340, 60)
     if 'Guardar archivo de errores' not in ventanas().values():
         raise SystemExit('El diálogo de guardar se cerró solo: revisar')
     cu('key', 'Return'); time.sleep(3)
+    if 'Guardar archivo de errores' in ventanas().values(): raise SystemExit('El diálogo de guardar sigue abierto')
     if not os.path.exists(ruta): raise SystemExit('No se guardó el archivo de errores')
     print('  errores guardados:', ruta)
     esperar('Resultados de la importación de precios', 10)

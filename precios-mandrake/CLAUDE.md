@@ -57,10 +57,14 @@ OUTLET, USADO…). Al terminar, "Guardar errores..." como `errores_<nombre de la
 - **Script `cargar_fierro.py`** (PC Linux, hace todo lo anterior): `preparar N` → `finish N` → `errores N` (guarda
   errores y deja capturas de los extremos de la grilla en `/tmp/fierro_tandas/tN_9.png` y `tN_10.png`) → revisar →
   `quitar N arriba|abajo K` + `registrar "tanda|isbn|titulo|precio|nuevo|var|motivo"` → `aplicar N` (~4-7 min por
-  tanda de 4.500). Criterio de raro: precio nuevo < $1.000 o > $500.000, variación > +500% o < −70%.
+  tanda de 4.500). Criterio de raro: precio nuevo < $1.000 o > $500.000 (los > $500.000 de Riverside/WHR son libros de arte Taschen y suelen estar bien), variación > +500% o < −70%.
   Para quitar una fila hay que **seleccionarla con clic** (queda naranja): Ctrl+Home/End mueve el foco, no la selección.
   La carpeta de las tandas se pone en `/tmp/fierro_tandas/dir.txt` (los archivos se llaman `<carpeta>_tandaN.csv`,
   `errores_<carpeta>_tandaN.csv`, `RAROS_<carpeta>.csv`). Si Fierro pide "Reconectar", el script responde Sí.
+- **Quitados con proveedor**: `herramientas/pendientes_quitados.py` agrega la columna **Proveedor** (mapeo por nombre de
+  archivo en `herramientas/proveedores.json`; los que no encuentra salen con "?": agregarlos al json) y deja
+  `QUITADOS_<carpeta>_con_proveedor.csv`. Ese es el archivo que se le manda a Osvaldo (el `QUITADOS_<carpeta>.csv` crudo
+  no tiene proveedor y no sirve para revisar).
 - **Filas con variación 0%: quitarlas todas juntas antes de Aplicar** (pedido del usuario 2/11/2026).
   Grilla ordenada por Variación **descendente** (si `tN_9` muestra ▲, hacer clic en el encabezado Variación (960,539)).
   `quitar_ceros_rapido.py quitar`: clic en la primera fila en 0, rueda del mouse hasta abajo, **Shift+clic** en la
@@ -89,6 +93,7 @@ OUTLET, USADO…). Al terminar, "Guardar errores..." como `errores_<nombre de la
    (pasó el 2/11/2026 y hubo que revertir).
 - **Periférica**: no manda mail. Una vez por mes bajar `https://www.laperiferica.com.ar/catalogo.xls` (catálogo
   completo; la página es https://www.laperiferica.com.ar/catalogos/, botón "Catálogo"). Columnas ISBN (0) y PVP $ (10).
+- Quipu: la hoja "EN DISTRIBUCIÓN" (Pocket y distribuidos, lista vieja) no se carga; vale la hoja "PVP <mes>".
 - La Coop siempre adjunta "Lista de precios…"/"Aumentos…" (el "SN …" son solo novedades); la web www.lacoop.com.ar
   está deshabilitada. Columnas: EAN13 (4), Precio 1 (5), Desde (fecha de vigencia).
   Nov. 2026: la lista llegó el 4/11 como respuesta al pedido ("Lista de precios - La Coop - Noviembre 2026.xlsx",
@@ -117,6 +122,14 @@ El script solo baja adjuntos. Las listas por link se bajan resolviendo el link d
 Google Sheets: `.../export?format=xlsx`; Drive: `drive.google.com/uc?export=download&id=<ID>`.
 Se guardan en `Procesados/` como `2026-10-31 [link] <nombre>.xlsx` y se procesan junto con los adjuntos.
 
+## Estado actual (30/11/2026) — tanda diciembre 2026
+- Carpeta `2026-12/` (ver `RESUMEN_2026-12.md`). 30 mails, 76.813 precios procesados → 15 tandas (71.993 filas) en
+  `~/fierro-claude/importaciones/precios_dic2026/`. **Cargadas las 15** con `cargar_tandas.py` (LISTA MOSTRADOR, LINEA):
+  35.689 vinculadas (+10 Carbono-Leteo en la tanda 16 y 73 de > $500.000 en la tanda 17, 1/12, confirmados por Osvaldo); 393 quitados (subas > 50 %, bajas, sin precio) en PENDIENTES_2026-12.xlsx, hoja "Quitados en Fierro".
+- 1/12: Osvaldo confirmó TODO lo pendiente (tandas 16-19, en el Fierro de `:6`). 26 hilos → Resuelto. Quedan 9 con la
+  etiqueta: Siglo XXI ×4 y Abrazandocuentos (listas por link, sin bajar), Continente Metadatos (no es lista) y 3 nuevos del
+  1/12 sin procesar (PRH Labati, Navarro Oráculos, La Coop Novedades). `token.json` venció (invalid_grant): reautorizar o usar el conector de Gmail.
+
 ## Estado actual (31/10/2026) — tanda noviembre 2026
 Corrida en la PC Linux `/home/oficina1/Cloud/precios-mandrake/`, cuenta mandrake.dis@gmail.com.
 Los 34 mails de la etiqueta quedaron con `Resuelto`.
@@ -142,6 +155,11 @@ PRH Labati (cuerpo del mail), Konemann, Carbono. `RESULTADO_FINAL_1804.csv` 9.79
 `herramientas/tandas.py`, sin filtrar por lo ya cargado) → `planeta_nov2026/` 2 tandas: 6.857 vinculadas, casi todas
 iguales; **32 aplicados** (20 + 12). No aplicados: 5 saldos a $2.500 (MILEI y 4 más) → `RAROS_planeta_nov2026.csv` y
 `SALDOS_Planeta_nov2026_costo_2500.xlsx` (7 títulos; 2 no están en Fierro como LINEA).
+- **Segunda pantalla `:6`** ("Fierro (Claude 2)", Xephyr 1340x690) para no chocar con otra sesión que use `:5`:
+  `Xephyr :6 -screen 1340x690 ...` + `DISPLAY=:6 /opt/bin/fierro`, login del usuario, `cu.py fit`. Los scripts
+  (`cargar_fierro.py`, `quitar_bloques.py`, `quitar_ceros_rapido.py`, `cargar_tandas.py`, `cu.py`) usan
+  `CU_DISPLAY` (por defecto `:5`): correrlos con `CU_DISPLAY=:6`. Antes de usar Fierro, mirar con ListAgents si otra
+  sesión lo está usando (pasó el 1/12/2026 con "Revisión de solapas" en `:5`).
 - Fierro (Claude) en `:5` puede cerrarse: `~/fierro-claude/iniciar_fierro.sh`, pedirle al usuario el login (lo único que
   se le pide), luego `iniciar_fierro.sh ajustar` y Ventas > Listas de precios > LISTA MOSTRADOR > Precios.
 - **El usuario NO quiere que se le pida autorización ni confirmación**: da la orden y espera solo el aviso final.
