@@ -1,0 +1,57 @@
+# Actualización de precios 2026-12 (corrida adelantada 30/11/2026)
+
+## Estado: **CARGADO EN FIERRO** (15/15 tandas, 30/11/2026)
+Primera corrida sin consola en la PC; la carga se hizo después en la PC Linux con `cargar_tandas.py` (ver "Carga en Fierro").
+
+## Mails y listas
+- 30 hilos con la etiqueta "PRECIOS PARA ACTUALIZAR". Se procesaron 21 listas adjuntas (agente2.py --auto, una pasada):
+  Carbono (2), Ciraolo (consolidado + EDUNGS), Quipu, Colibrí Viajera, Blatt & Ríos (2), Big Sur, J. Ossanna, Continente,
+  Riverside, Grupo Planeta, El Ateneo (lista de ERRATAS que reemplaza a las anteriores), Gárgola-OVNI, Librum,
+  Herramienta, 6 de Enero/La Cebra, Entropía, WHR, Galerna (solo el Unificado, según aviso del proveedor).
+- Fe de erratas en cuerpo de mail incorporadas: Librum (2 títulos Catapulta), La Coop (Aguas turbias $28.000).
+- Ossanna: "Precio ambiguo" en agente2 → se usó "Nvo. Precio" (regla: PVP nuevo).
+- El Ateneo: 7 precios < $1.000 (descatalogados) no se cargan, según regla.
+- Sin lista adjunta (pendientes): Siglo XXI y Abrazandocuentos (solo link).
+
+## Resultado
+- RESULTADO_FINAL_2026-12.csv: **76.813 precios** (ISBN único, precio más alto), de los cuales **47 de promoción** (El Ateneo "Promo Nov-Dic 2026").
+- Las 16 tandas originales quedaron en `sin_filtrar/`. Se rearmaron sin los precios < $1.000
+  (`~/fierro-claude/importaciones/precios_dic2026/EXCLUIDOS_precio_menor_1000.xlsx`): **15 tandas, 71.993 filas**
+  (`carga_parte01..15.csv` = `precios_dic2026_tanda1..15.csv`).
+- ISBN_INVALIDOS_2107.xlsx: 1.521 filas. DUDAS_2107.xlsx: 6 (hojas vacías + Ossanna, resuelto).
+
+## Promociones
+- 47 con precio promo (El Ateneo, vigencia Nov-Dic 2026). Precio regular: no informado en la lista.
+- Oferta no-precio: Continente "Títulos Outlet" (descuento a conversar con el vendedor).
+
+## Pendientes: 158 filas + 5 consultas generales (PENDIENTES_2026-12.xlsx)
+- 112 precios < $1.000 o > $500.000; 14 Quipu hoja "EN DISTRIBUCIÓN"; 10 Carbono-Leteo ("PVP NOV");
+  15 Big Sur/Ossanna con bajas o subas > 50%; 1 El Ateneo "Promo Noviembre 2026".
+- Más la hoja **"Quitados en Fierro"** (393 filas, ver abajo), agregada con `herramientas/pendientes_quitados.py`.
+
+## Mail de promociones
+- Enviado 30/11 a mandrake.dis, mandrakelibros y Hola.mandrakelibros, con PROMOCIONES_2026-12.xlsx adjunto.
+
+## Gmail
+- 30/11: pasaron a **Resuelto** (y sin "PRECIOS PARA ACTUALIZAR") los 4 hilos cargados completos y sin pendientes:
+  Blatt & Ríos (reenvío, 2 listas), Entropía, Carbono 30/11 (0Carbono Precios DIC; el mail también pide las ventas de
+  noviembre, eso sigue aparte) y la fe de erratas de La Coop (Aguas turbias no está en Fierro como LINEA).
+- Quedan con la etiqueta los 26 restantes: tienen filas en PENDIENTES (hoja 1 o "Quitados en Fierro"), no traen lista
+  (Siglo XXI ×2, Abrazandocuentos) o no son listas (Continente "Metadatos ECO647").
+  El Ateneo (3 hilos) tiene solo 1 pendiente (Vuelta al mundo en 80 días, ¿promo noviembre?).
+- `token.json` venció (invalid_grant): las etiquetas se cambiaron con el conector de Gmail. Hay que reautorizarlo.
+
+## Carga en Fierro (30/11/2026, LISTA MOSTRADOR, filtro LINEA)
+- `cargar_tandas.py` sobre `~/fierro-claude/importaciones/precios_dic2026/`. Tandas 1-14 cargadas entre las 18:48 y las
+  21:15; la corrida se cortó en la 15 (grilla abierta sin aplicar, "El final no quedó seleccionado"). Retomada a las 23:42:
+  grilla descartada y tanda 15 recargada y aplicada (798 filas, 23:47). No hubo FALLIDAS.
+- Las tandas 3, 6, 10, 11 y 12 fallaron en el primer intento y se completaron en el reintento o a mano.
+- **35.689 filas vinculadas** a fichas LINEA (36.304 no vinculadas: libro inexistente o no LINEA, en
+  `errores_precios_dic2026_tandaN.csv`). Las de 0 % se quitaron antes de aplicar.
+- **Quitados (no aplicados), 393**: 172 subas > 50 %, 221 bajas, 4 sin precio en Fierro → `QUITADOS_precios_dic2026.csv`
+  y hoja **"Quitados en Fierro"** de PENDIENTES_2026-12.xlsx. Por lista: WHR 60, Librum 54, Riverside 53, Ciraolo 51 +
+  EDUNGS 32, Continente 44, Gárgola 34, Galerna 19, Colibrí 18, Planeta 14 (todas bajas), La Cebra 13, Big Sur 3,
+  Ossanna 1, Herramienta 1.
+- **Verificación**: 60 ISBN al azar (4 por tanda, `VERIFICACION_precios_dic2026.csv`) + 12 con cambio real en las tandas
+  que fallaron (1, 3, 6, 10, 11, 12, 15) + 2 quitados (siguen con el precio viejo): todo bien. Los 3 "DISTINTO" del
+  archivo son falsos: dos por ISBN-10 con el precio correcto y 9789507540417, que tiene 2 fichas (la LINEA quedó en $40.990).

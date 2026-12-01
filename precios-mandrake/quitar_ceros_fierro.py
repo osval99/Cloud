@@ -26,8 +26,8 @@ def leer():
         nuevo = ocr(im.crop((785, y - 11, 905, y + 11)))
         viejo = ocr(im.crop((665, y - 11, 785, y + 11)))
         tit = ocr(im.crop((318, y - 11, 665, y + 11)))
-        px = im.getpixel((20, y))
-        naranja = px[0] > 200 and px[1] < 140
+        pts = [im.getpixel((x, y + dy)) for x in range(5, 1220, 15) for dy in (-9, 9)]
+        naranja = sum(1 for q in pts if q[0] > 200 and q[1] < 140) > len(pts) * 0.5   # fila seleccionada
         m = re.search(r'-?\d+[.,]\d{2}', var.replace(' ', ''))
         v = float(m.group().replace(',', '.')) if m else None
         out.append(dict(y=y, var=v, txt=var, isbn=isbn, nuevo=nuevo, viejo=viejo, tit=tit, sel=naranja))
