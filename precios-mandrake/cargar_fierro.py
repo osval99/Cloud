@@ -90,11 +90,13 @@ def errores(n):
     cu('fit', wid); time.sleep(1.5)
     cu('click', 700, 27); time.sleep(0.5)
     ruta = f'{DIR}/errores_{NOM}_tanda{n}.csv'
+    if os.path.exists(ruta): os.remove(ruta)          # si no, Fierro pide confirmar el reemplazo
     escribir(ruta)
     cu('shot', f'/tmp/fierro_tandas/t{n}_7.png', 0, 0, 1340, 60)
     if 'Guardar archivo de errores' not in ventanas().values():
         raise SystemExit('El diálogo de guardar se cerró solo: revisar')
     cu('key', 'Return'); time.sleep(3)
+    if 'Guardar archivo de errores' in ventanas().values(): raise SystemExit('El diálogo de guardar sigue abierto')
     if not os.path.exists(ruta): raise SystemExit('No se guardó el archivo de errores')
     print('  errores guardados:', ruta)
     esperar('Resultados de la importación de precios', 10)
