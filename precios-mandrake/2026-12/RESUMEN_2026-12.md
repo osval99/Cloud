@@ -24,8 +24,8 @@ Primera corrida sin consola en la PC; la carga se hizo después en la PC Linux c
 - 47 con precio promo (El Ateneo, vigencia Nov-Dic 2026). Precio regular: no informado en la lista.
 - Oferta no-precio: Continente "Títulos Outlet" (descuento a conversar con el vendedor).
 
-## Pendientes: 148 filas + 5 consultas generales (PENDIENTES_2026-12.xlsx)
-- 112 precios < $1.000 o > $500.000; 14 Quipu hoja "EN DISTRIBUCIÓN";
+## Pendientes: 134 filas + 5 consultas generales (PENDIENTES_2026-12.xlsx)
+- 112 precios < $1.000 o > $500.000;
   15 Big Sur/Ossanna con bajas o subas > 50%; 1 El Ateneo "Promo Noviembre 2026".
 - Más la hoja **"Quitados en Fierro"** (393 filas, ver abajo), agregada con `herramientas/pendientes_quitados.py`.
 
@@ -60,5 +60,6 @@ Primera corrida sin consola en la PC; la carga se hizo después en la PC Linux c
 - Carbono-Leteo: Osvaldo confirmó que la columna "PVP NOV" es el precio correcto. Los 10 cargados como tanda 16
   (`precios_dic2026_tanda16.csv`): 10 vinculados, subas de 10 a 12 %, aplicados y verificados 10/10.
   Se sacaron de PENDIENTES. Hilo Carbono 19/11 → Resuelto (quedan 25 con la etiqueta).
-- Quipu "EN DISTRIBUCIÓN": columnas H (sin título, debajo de "Lista N 647 PVP JUNIO 2026") e I (sin título), ej. 5.500 y 5.000.
-  Esperando respuesta de Osvaldo.
+- Quipu "EN DISTRIBUCIÓN" (Pocket, lista de junio, $5.500/$5.000): no se carga. 14 de los 15 no existen en Fierro y
+  El desertor ya está a $5.500. Los Caídos del Mapa normales están en la hoja "PVP DICIEMBRE 2026" a $25.100 y ya se
+  cargaron (tanda 6; verificado en Fierro). Filas sacadas de PENDIENTES; los 2 hilos de Quipu → Resuelto (quedan 23).

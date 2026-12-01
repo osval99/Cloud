@@ -89,6 +89,7 @@ OUTLET, USADO…). Al terminar, "Guardar errores..." como `errores_<nombre de la
    (pasó el 2/11/2026 y hubo que revertir).
 - **Periférica**: no manda mail. Una vez por mes bajar `https://www.laperiferica.com.ar/catalogo.xls` (catálogo
   completo; la página es https://www.laperiferica.com.ar/catalogos/, botón "Catálogo"). Columnas ISBN (0) y PVP $ (10).
+- Quipu: la hoja "EN DISTRIBUCIÓN" (Pocket y distribuidos, lista vieja) no se carga; vale la hoja "PVP <mes>".
 - La Coop siempre adjunta "Lista de precios…"/"Aumentos…" (el "SN …" son solo novedades); la web www.lacoop.com.ar
   está deshabilitada. Columnas: EAN13 (4), Precio 1 (5), Desde (fecha de vigencia).
   Nov. 2026: la lista llegó el 4/11 como respuesta al pedido ("Lista de precios - La Coop - Noviembre 2026.xlsx",
@@ -121,7 +122,7 @@ Se guardan en `Procesados/` como `2026-10-31 [link] <nombre>.xlsx` y se procesan
 - Carpeta `2026-12/` (ver `RESUMEN_2026-12.md`). 30 mails, 76.813 precios procesados → 15 tandas (71.993 filas) en
   `~/fierro-claude/importaciones/precios_dic2026/`. **Cargadas las 15** con `cargar_tandas.py` (LISTA MOSTRADOR, LINEA):
   35.689 vinculadas (+10 Carbono-Leteo en la tanda 16, 1/12, confirmados por Osvaldo); 393 quitados (subas > 50 %, bajas, sin precio) en PENDIENTES_2026-12.xlsx, hoja "Quitados en Fierro".
-- 5 hilos → Resuelto (B&R, Entropía, Carbono 30/11 y 19/11, fe de erratas La Coop); 25 siguen con la etiqueta hasta que Osvaldo
+- 7 hilos → Resuelto (B&R, Entropía, Carbono 30/11 y 19/11, Quipu ×2, fe de erratas La Coop); 23 siguen con la etiqueta hasta que Osvaldo
   conteste PENDIENTES. `token.json` venció (invalid_grant): reautorizar o usar el conector de Gmail.
 
 ## Estado actual (31/10/2026) — tanda noviembre 2026
