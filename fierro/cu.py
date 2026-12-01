@@ -11,12 +11,21 @@ Uso:
   cu.py soltar                            suelta Alt/Ctrl/Shift trabadas (click/move/type/key/scroll
                                           ya lo hacen antes de actuar; CU_NO_SOLTAR=1 lo desactiva)
 
+  cu.py ventanas                          lista las ventanas de Fierro/evince (ids para fit/shotwin)
+  cu.py esperar [seg]                     pausa (por defecto 1 s)
+  cu.py --display :7 <comando> ...        trabaja en otra pantalla (usar esto, no CU_DISPLAY=)
+
 Por defecto trabaja en la pantalla virtual :5 (Xephyr), donde solo corre Fierro.
 CU_DISPLAY=:1 para el escritorio real (ahí guard() exige que la ventana activa sea Fierro).
 """
 import ctypes, os, struct, subprocess, sys, time, zlib
 
 DISPLAY = os.environ.get("CU_DISPLAY", ":5")
+# `--display :7` (o `-d :7`) como primer argumento: mejor que CU_DISPLAY porque así el comando empieza
+# siempre con `python3 -I cu.py` y entra en la regla de permisos de la PC (las reglas con prefijo de variable no coinciden).
+if len(sys.argv) > 2 and sys.argv[1] in ("--display", "-d"):
+    DISPLAY = sys.argv[2]
+    del sys.argv[1:3]
 os.environ["DISPLAY"] = DISPLAY  # también para xwd y xprop
 
 X11 = ctypes.cdll.LoadLibrary("libX11.so.6")
@@ -251,6 +260,13 @@ if __name__ == "__main__":
         shot(a[2] if len(a) > 2 else "/home/oficina1/fierro-claude/capturas/ventana.png")
     elif cmd == "active":
         print(active_class() or "desconocida")
+    elif cmd == "ventanas":  # ventanas con nombre de Fierro/evince (reemplaza `DISPLAY=:N xwininfo -root -tree | grep`)
+        arbol = subprocess.run(["xwininfo", "-root", "-tree"], capture_output=True, text=True).stdout
+        for linea in arbol.splitlines():
+            if '"fierro"' in linea.lower() or "evince" in linea.lower():
+                print(linea.strip())
+    elif cmd == "esperar":
+        time.sleep(float(a[1]) if len(a) > 1 else 1)
     elif cmd in ("click", "move", "type", "key", "scroll"):
         guard()
         soltar_trabadas()
