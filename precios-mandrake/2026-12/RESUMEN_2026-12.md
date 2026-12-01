@@ -24,8 +24,8 @@ Primera corrida sin consola en la PC; la carga se hizo después en la PC Linux c
 - 47 con precio promo (El Ateneo, vigencia Nov-Dic 2026). Precio regular: no informado en la lista.
 - Oferta no-precio: Continente "Títulos Outlet" (descuento a conversar con el vendedor).
 
-## Pendientes: 158 filas + 5 consultas generales (PENDIENTES_2026-12.xlsx)
-- 112 precios < $1.000 o > $500.000; 14 Quipu hoja "EN DISTRIBUCIÓN"; 10 Carbono-Leteo ("PVP NOV");
+## Pendientes: 148 filas + 5 consultas generales (PENDIENTES_2026-12.xlsx)
+- 112 precios < $1.000 o > $500.000; 14 Quipu hoja "EN DISTRIBUCIÓN";
   15 Big Sur/Ossanna con bajas o subas > 50%; 1 El Ateneo "Promo Noviembre 2026".
 - Más la hoja **"Quitados en Fierro"** (393 filas, ver abajo), agregada con `herramientas/pendientes_quitados.py`.
 
@@ -55,3 +55,10 @@ Primera corrida sin consola en la PC; la carga se hizo después en la PC Linux c
 - **Verificación**: 60 ISBN al azar (4 por tanda, `VERIFICACION_precios_dic2026.csv`) + 12 con cambio real en las tandas
   que fallaron (1, 3, 6, 10, 11, 12, 15) + 2 quitados (siguen con el precio viejo): todo bien. Los 3 "DISTINTO" del
   archivo son falsos: dos por ISBN-10 con el precio correcto y 9789507540417, que tiene 2 fichas (la LINEA quedó en $40.990).
+
+## 1/12/2026
+- Carbono-Leteo: Osvaldo confirmó que la columna "PVP NOV" es el precio correcto. Los 10 cargados como tanda 16
+  (`precios_dic2026_tanda16.csv`): 10 vinculados, subas de 10 a 12 %, aplicados y verificados 10/10.
+  Se sacaron de PENDIENTES. Hilo Carbono 19/11 → Resuelto (quedan 25 con la etiqueta).
+- Quipu "EN DISTRIBUCIÓN": columnas H (sin título, debajo de "Lista N 647 PVP JUNIO 2026") e I (sin título), ej. 5.500 y 5.000.
+  Esperando respuesta de Osvaldo.
