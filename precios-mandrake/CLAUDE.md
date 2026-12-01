@@ -150,6 +150,11 @@ PRH Labati (cuerpo del mail), Konemann, Carbono. `RESULTADO_FINAL_1804.csv` 9.79
 `herramientas/tandas.py`, sin filtrar por lo ya cargado) → `planeta_nov2026/` 2 tandas: 6.857 vinculadas, casi todas
 iguales; **32 aplicados** (20 + 12). No aplicados: 5 saldos a $2.500 (MILEI y 4 más) → `RAROS_planeta_nov2026.csv` y
 `SALDOS_Planeta_nov2026_costo_2500.xlsx` (7 títulos; 2 no están en Fierro como LINEA).
+- **Segunda pantalla `:6`** ("Fierro (Claude 2)", Xephyr 1340x690) para no chocar con otra sesión que use `:5`:
+  `Xephyr :6 -screen 1340x690 ...` + `DISPLAY=:6 /opt/bin/fierro`, login del usuario, `cu.py fit`. Los scripts
+  (`cargar_fierro.py`, `quitar_bloques.py`, `quitar_ceros_rapido.py`, `cargar_tandas.py`, `cu.py`) usan
+  `CU_DISPLAY` (por defecto `:5`): correrlos con `CU_DISPLAY=:6`. Antes de usar Fierro, mirar con ListAgents si otra
+  sesión lo está usando (pasó el 1/12/2026 con "Revisión de solapas" en `:5`).
 - Fierro (Claude) en `:5` puede cerrarse: `~/fierro-claude/iniciar_fierro.sh`, pedirle al usuario el login (lo único que
   se le pide), luego `iniciar_fierro.sh ajustar` y Ventas > Listas de precios > LISTA MOSTRADOR > Precios.
 - **El usuario NO quiere que se le pida autorización ni confirmación**: da la orden y espera solo el aviso final.

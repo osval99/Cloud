@@ -24,8 +24,8 @@ Primera corrida sin consola en la PC; la carga se hizo después en la PC Linux c
 - 47 con precio promo (El Ateneo, vigencia Nov-Dic 2026). Precio regular: no informado en la lista.
 - Oferta no-precio: Continente "Títulos Outlet" (descuento a conversar con el vendedor).
 
-## Pendientes: 30 filas + 5 consultas generales (PENDIENTES_2026-12.xlsx)
-- 3 precios < $1.000 (Ciraolo $960, Continente $940 y $890);
+## Pendientes: 27 filas + 5 consultas generales (PENDIENTES_2026-12.xlsx)
+
   15 Big Sur/Ossanna con bajas o subas > 50%; 1 El Ateneo "Promo Noviembre 2026".
 - Más la hoja **"Quitados en Fierro"** (393 filas, ver abajo), agregada con `herramientas/pendientes_quitados.py`.
 
@@ -66,3 +66,5 @@ Primera corrida sin consola en la PC; la carga se hizo después en la PC Linux c
 - Precios > $500.000 (Riverside 104, WHR 4, Continente 1): Osvaldo confirmó que son correctos. Tanda 17 (109 filas):
   73 vinculadas, subas de 2,9 % a 7,3 %, aplicadas; verificadas 6/6. Sacadas de PENDIENTES. Riverside, WHR y Continente
   siguen con la etiqueta por sus filas en "Quitados en Fierro".
+- Precios < $1.000 confirmados (tanda 18, cargada en el Fierro de la pantalla :6): los 2 de Continente ya tenían ese
+  precio (0 %) y el de Ciraolo (9789503902196, $960) no está en Fierro como LINEA. No se aplicó nada; sacados de PENDIENTES.

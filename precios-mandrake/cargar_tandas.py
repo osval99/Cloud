@@ -9,7 +9,7 @@ sys.path.insert(0, '/home/oficina1/Cloud/precios-mandrake')
 import cargar_fierro as ft, quitar_bloques as qb, verificar_precios as vp
 
 def caps_off():
-    out = subprocess.run('DISPLAY=:5 xset q', shell=True, capture_output=True, text=True).stdout
+    out = subprocess.run(f'DISPLAY={ft.DISP} xset q', shell=True, capture_output=True, text=True).stdout
     if 'Caps Lock:   on' in out: ft.cu('key', 'Caps_Lock'); print('  [Caps Lock desactivado]')
 
 def orden_desc():
