@@ -341,6 +341,18 @@ eligiendo Sucursal y Depósito en cada remito (no hace falta loguearse en LIBRER
 - 24/11/2026: cargadas FC B 0027-32003, 32127, 32204, 32380, 32383, 32502, 32731 (firme) y 32563, 32704 (baja consig.).
   En SINLI quedan sin cargar 32097 (22/09), 32479 (03/11) y 32713 (12/11), que no figuran en el resumen.
 
+## Feria Avellaneda = proveedor Almar (`alm`), La Mandrágora
+
+- LIBROS ALMAR SRL (CUIT 30-71785379-9) manda "Resumen de cuenta" en xls con dos solapas: cuenta 3282 COOP LA MANDRAGORA
+  (remito de consignación 0001-00001478 = en Fierro **RE 05000-00260725**, 26/07/2025, 743 ej.) y cuenta 1225824 OSVALDO
+  SHCOLER (remito 0001-00001533, **no está en Fierro**). Libros infantiles a $2.000/3.500/4.000/4.900 con 20 % de descuento.
+- Facturas = **Baja Consignación** en La Mandrágora: Compras > Facturas > FC, `alm` + Tab, tipo Baja Consignación, renglones
+  importados del CSV (`almar_parse.py <pdf>` saca los renglones; el PDF trae original/duplicado/triplicado), letra B,
+  número, fecha y vencimiento = fecha de la factura, cuenta corriente. Precios: **Nunca** (bajan de $5.000 a $2.000).
+  Avisos: "pasaje a firme" → Continuar/Crear paquete; precio distinto al del pedido de baja → Sí.
+- 01/12/2026: cargada FC B 00004-00002036 ($62.960, 31 ej.; 1 Tres cerditos pasó a firme). La 5095 (07/08/2026, $669.280,
+  338 ej.) factura 13 Dina en la ciudad (9786078524815) y el remito tiene 12 pendientes → aviso de crédito: no se guardó.
+
 ## Imprenta de ediciones propias (GRAFICA LAF)
 
 - Criterio del usuario (12/11/2026): las facturas de imprenta van como **proveedor normal** en Compras > Facturas >
