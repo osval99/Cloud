@@ -24,8 +24,8 @@ Primera corrida sin consola en la PC; la carga se hizo después en la PC Linux c
 - 47 con precio promo (El Ateneo, vigencia Nov-Dic 2026). Precio regular: no informado en la lista.
 - Oferta no-precio: Continente "Títulos Outlet" (descuento a conversar con el vendedor).
 
-## Pendientes: 134 filas + 5 consultas generales (PENDIENTES_2026-12.xlsx)
-- 112 precios < $1.000 o > $500.000;
+## Pendientes: 30 filas + 5 consultas generales (PENDIENTES_2026-12.xlsx)
+- 3 precios < $1.000 (Ciraolo $960, Continente $940 y $890);
   15 Big Sur/Ossanna con bajas o subas > 50%; 1 El Ateneo "Promo Noviembre 2026".
 - Más la hoja **"Quitados en Fierro"** (393 filas, ver abajo), agregada con `herramientas/pendientes_quitados.py`.
 
@@ -63,3 +63,6 @@ Primera corrida sin consola en la PC; la carga se hizo después en la PC Linux c
 - Quipu "EN DISTRIBUCIÓN" (Pocket, lista de junio, $5.500/$5.000): no se carga. 14 de los 15 no existen en Fierro y
   El desertor ya está a $5.500. Los Caídos del Mapa normales están en la hoja "PVP DICIEMBRE 2026" a $25.100 y ya se
   cargaron (tanda 6; verificado en Fierro). Filas sacadas de PENDIENTES; los 2 hilos de Quipu → Resuelto (quedan 23).
+- Precios > $500.000 (Riverside 104, WHR 4, Continente 1): Osvaldo confirmó que son correctos. Tanda 17 (109 filas):
+  73 vinculadas, subas de 2,9 % a 7,3 %, aplicadas; verificadas 6/6. Sacadas de PENDIENTES. Riverside, WHR y Continente
+  siguen con la etiqueta por sus filas en "Quitados en Fierro".
