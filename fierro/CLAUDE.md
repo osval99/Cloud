@@ -189,6 +189,14 @@ Método acordado con el usuario (comando `/reposicion`):
   690 ej., rem. 1338), 8561 (24/07, $995.800, 766 ej., rem. 1344), 8562 ($1.296.100, 997 ej., rem. 1345), todas vto 15/11 y
   descripción "saldos, cuotas 15/11 15/12 15/01 15/02", y NG 0032-5160 (14/08, $421.200, 324 ej., Faltantes de la FB 8562).
   PDFs en `facturas/planeta/dis_2511/`. La FG 0028-46505 (16/11) no figura en ese resumen.
+- 01/12/2026 (resumen 6187 del 1/12, `~/Descargas/UMSF6A (33).PDF`): cargadas FG B 0028-46505, 46527, 46558, 46559, 46584
+  y NG B 0032-5114, 5159, 5183, 5244, 5260 (faltantes de ago/sep sobre FB 8412/8414/8413/8561/8410; PDFs en `facturas/planeta/dis_0112/`,
+  detalle en `Cargado DIS 01-12-2026.csv`). **RC 1332** de Planeta (28/09, $7.000.000 en dos e-cheques Galicia de $3,5 M, "cancela vto.
+  noviembre y a cuenta diciembre") **no está en Fierro**: con él Planeta canceló la cuota de noviembre de los saldos 0032 (8410 4,9 M, 8412,
+  8413, 8414, 8561, 8562 = $6.013.450) y le quedan $986.550 a cuenta. RC 1403+1407 ($6.563.000) = OP 4949 ($6.472.000) + $91.000 que
+  Planeta tiene a favor (los cheques de la OP 4949 suman $4.882.000 en Fierro y $4.973.000 en el RC 1403).
+  **OP 4985 de conciliación 6187** armada y **sin guardar** en :7: FG 45072 (376.300), cuotas nov. de 8410/8412/8413/8414/8561/8562
+  (parciales, 6.013.450) y créditos OP 4339 (58.259,60), OP 4698 (18.500), OP 4897 (3.101.550). Importe $3.211.440,40. Fuera: FG 8577 (ver arriba).
 
 ## Facturas de Planeta (SINLI) en LIBRERIA
 
