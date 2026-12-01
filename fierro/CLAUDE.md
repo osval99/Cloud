@@ -27,14 +27,14 @@ Fierro se abre en una pantalla virtual propia (Xephyr `:5`, 1340×690) para no t
 
 ## Herramienta `cu.py`
 
-Ejecutar siempre como `python3 -I /home/oficina1/fierro-claude/cu.py …` (trabaja en `:5`):
+Ejecutar siempre como `python3 -I cu.py …` desde `~/fierro-claude` (trabaja en `:5`; otra pantalla: `python3 -I cu.py --display :7 …`):
 
 - `shot [salida.png] [x0 y0 x1 y1]` → captura (por defecto `capturas/pantalla.png`); mirarla con Read.
 - `click X Y [botón] [veces]` (botón 3 = derecho), `move X Y`, `scroll X Y up|down [n]`
 - `type "texto"` (acentos ok), `key Return Escape Down ctrl+b …`
 - `fit <id>` estira una ventana a la pantalla; `shotwin <id>` captura una ventana.
 - **Alt trabada**: `click`/`move`/`type`/`key`/`scroll` sueltan solos Alt/Ctrl/Shift trabadas antes de actuar (solo en `:5`/`:6`); `soltar` lo hace a mano. Para Ctrl+clic con Ctrl apretado aparte: `CU_NO_SOLTAR=1`.
-- Ids de ventanas: `DISPLAY=:5 xwininfo -root -tree | grep '"fierro" "Fierro"'`
+- Ids de ventanas: `python3 -I cu.py [--display :7] ventanas` (lista Fierro/evince).
 
 Consejos:
 - **Capturar antes de cada clic** y verificar después. Recortar las capturas a la zona que importa.
@@ -115,7 +115,7 @@ Método acordado con el usuario (comando `/reposicion`):
 - Formas de Pago → ícono "Ingresar pago de cuenta corriente" → Aceptar → Aceptar de la factura. Avisos: ARCA "39:
   IMPORTANTE…" (ventana aparte, Aceptar) → ticket de cambio **No** → "¿Desea imprimirla?" **Sí** (abre evince en :7
   con `/tmp/tmpXXXX.pdf`; no se puede cerrar ni matar: bajarlo con `XLowerWindow` vía ctypes).
-- Las ventanas de diálogo no se ven en `shot` (sin gestor de ventanas): listarlas con xwininfo y usar `shotwin`.
+- Las ventanas de diálogo no se ven en `shot` (sin gestor de ventanas): listarlas con `cu.py ventanas` y usar `shotwin`.
 - PDF → `~/fierro-claude/facturas/rc/<Cliente> Factura 14-xxxxxxxx.pdf`. Envío: cargar en `RESPUESTAS` de
   `rc_borradores.py` (id del mail de RC, PDF, texto "Ricardo:\nTe adjunto la factura FG 14-… de <cliente> por $ X.\n
   Abrazo\nOsvaldo") y `python3 -I rc_borradores.py --enviar` (responde en el hilo por SMTP; `--probar` antes).
@@ -146,13 +146,18 @@ Método acordado con el usuario (comando `/reposicion`):
   Massarino (`MASS`) $191.640, 6 ej. Todas contado, cta. cte., enviadas a RC.
 - **El usuario dijo (19/11): "emití y mandá a RC como siempre, no me preguntes más".** Objetivo: Claude hace todo solo.
 - **Permisos (01/12/2026)**: en modo **Auto** el clasificador bloqueaba el Aceptar que emite ("Real-World Transactions")
-  y el `--enviar`, aun con el ok del usuario y con `cu.py` permitido; no esquivarlo. Por eso el usuario pasó la sesión a
-  **"Aceptar ediciones"** (desplegable de modo junto a la caja de texto) y pegó en `~/fierro-claude/.claude/settings.json`
-  de la PC reglas para `CU_DISPLAY=:5/:6/:7 python3 -I cu.py`, `DISPLAY=:5/:6/:7 xwininfo`, `python3 -I rc_borradores.py`,
-  `pdftotext`, `sleep` (una sesión de la nube no puede editar ese archivo: se le da al usuario un `cat > … <<'EOF'`).
-  **Pendiente**: recién pegadas, igual pidieron aprobación (quizá hay que reiniciar Claude en la PC). Verificar en la
-  próxima factura; escribir los comandos **de a uno** y con esas formas exactas para que coincidan con las reglas.
-  Si sigue preguntando, el usuario hace Aceptar en Fierro y Claude carga, guarda el PDF y envía.
+  y el `--enviar`, aun con el ok del usuario; no esquivarlo. El usuario pasó la sesión a **"Aceptar ediciones"**
+  (desplegable de modo junto a la caja de texto). Comprobado:
+  - Las reglas de `~/fierro-claude/.claude/settings.json` **no se aplican**; las de **`settings.local.json`** sí
+    (y se leen al arrancar Claude en la PC: tras cambiarlas, el usuario reinicia Claude y se pide la carpeta de nuevo).
+  - Reglas con prefijo de variable (`CU_DISPLAY=:7 python3 …`, `DISPLAY=:7 xwininfo`) **no coinciden nunca**.
+  - Una sesión de la nube no puede editar esos archivos: darle al usuario un `cat > … <<'EOF'` para pegar.
+  - `settings.local.json` permite: `python3 -I cu.py *`, `python3 -I rc_borradores.py *`, `pdftotext *`, `cp /tmp/tmp*`,
+    `ls *`, leer `~/fierro-claude/**`, editar `rc_borradores.py` (enlace y destino en `~/Cloud/fierro/`).
+  - **Escribir los comandos de a uno y con esas formas exactas** (sin `&&`, sin variables): `python3 -I cu.py --display :7
+    click X Y`, `… ventanas` (en vez de xwininfo), `… esperar 2` (en vez de sleep). Probado sin preguntar: `cu.py`.
+  - **Pendiente**: tras pegar `settings.local.json`, `rc_borradores.py` y `pdftotext` aún preguntaban (faltaba reiniciar
+    Claude en la PC). Verificar en la próxima factura, incluido el Aceptar que emite. Si algo pregunta, anotarlo.
 - `rc_borradores.py --enviar` con 3 mails tarda > 2 min: correrlo con timeout largo (no reenvía los ya respondidos).
 - **Pedidos pendientes**: un mail de RC sin respuesta en su hilo puede estar ya facturado (a veces se mandó como
   "Fwd: Factura C 0014-…" en otro hilo). Antes de facturar, buscar en Enviados a RC por el nombre del cliente.
