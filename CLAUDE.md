@@ -10,9 +10,9 @@ Cada carpeta puede tener su propio `CLAUDE.md` con el detalle; leerlo antes de t
 - Si no se conoce una respuesta, buscar en fuentes confiables de internet.
 - Ante una tarea nueva, hacer primero las preguntas necesarias para realizarla bien.
 - Al terminar un trabajo, enviar notificación a la app del celular.
-- Cada archivo que se le nombra al usuario para revisar (PENDIENTES, RAROS, SALDOS…) va siempre con link de
-  descarga (adjuntarlo con SendUserFile), sin que lo pida.
-- Para mostrarle un archivo, pasar siempre el link al archivo original: nunca imágenes, capturas ni tablas en el chat.
+- **En CADA mensaje que nombra un archivo** (PENDIENTES, RAROS, SALDOS, listas…) adjuntarlo con SendUserFile, aunque
+  sea un cierre corto o ya se haya mandado antes. Un link markdown solo no alcanza. Nunca imágenes, capturas ni
+  tablas en el chat para mostrar un archivo: siempre el archivo original. (Lo pidió varias veces; no hacérselo repetir.)
 
 ## Mantener el contexto al día
 Al terminar cada tarea, antes del commit final:
