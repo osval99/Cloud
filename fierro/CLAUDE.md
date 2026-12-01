@@ -144,12 +144,15 @@ Método acordado con el usuario (comando `/reposicion`):
 - 19/11/2026 (noche): FG 14-00000465 Manuel Buján (`Runa`, Runa Pacha; ficha Exento aunque RC dice Monotributista)
   $357.597, 16 ej.; FG 14-00000466 Bardini (`Bard`, Fahrenheit Libros) $455.455, 19 ej., 45 %; FG 14-00000467
   Massarino (`MASS`) $191.640, 6 ej. Todas contado, cta. cte., enviadas a RC.
-- **El usuario dijo (19/11): "emití y mandá a RC como siempre, no me preguntes más".** Aun así el modo auto de la PC
-  bloquea clics de Fierro y el envío a RC; no esquivarlo. **Desde el 01/12/2026 bloquea siempre el Aceptar que emite
-  la factura** ("Real-World Transactions"), aun con el ok del usuario, y también `rc_borradores.py --enviar`.
-  Permitir `cu.py` no sirve: ya está permitido en `.claude/settings.json`, `settings.local.json` y `~/.claude/settings.json`
-  de la PC y el modo auto igual lo frena. Flujo actual: Claude carga todo; **el usuario hace Aceptar** (pago cta. cte.
-  y factura, avisos ARCA / ticket No / imprimir Sí); Claude guarda el PDF y prepara el envío (`--probar`).
+- **El usuario dijo (19/11): "emití y mandá a RC como siempre, no me preguntes más".** Objetivo: Claude hace todo solo.
+- **Permisos (01/12/2026)**: en modo **Auto** el clasificador bloqueaba el Aceptar que emite ("Real-World Transactions")
+  y el `--enviar`, aun con el ok del usuario y con `cu.py` permitido; no esquivarlo. Por eso el usuario pasó la sesión a
+  **"Aceptar ediciones"** (desplegable de modo junto a la caja de texto) y pegó en `~/fierro-claude/.claude/settings.json`
+  de la PC reglas para `CU_DISPLAY=:5/:6/:7 python3 -I cu.py`, `DISPLAY=:5/:6/:7 xwininfo`, `python3 -I rc_borradores.py`,
+  `pdftotext`, `sleep` (una sesión de la nube no puede editar ese archivo: se le da al usuario un `cat > … <<'EOF'`).
+  **Pendiente**: recién pegadas, igual pidieron aprobación (quizá hay que reiniciar Claude en la PC). Verificar en la
+  próxima factura; escribir los comandos **de a uno** y con esas formas exactas para que coincidan con las reglas.
+  Si sigue preguntando, el usuario hace Aceptar en Fierro y Claude carga, guarda el PDF y envía.
 - `rc_borradores.py --enviar` con 3 mails tarda > 2 min: correrlo con timeout largo (no reenvía los ya respondidos).
 - **Pedidos pendientes**: un mail de RC sin respuesta en su hilo puede estar ya facturado (a veces se mandó como
   "Fwd: Factura C 0014-…" en otro hilo). Antes de facturar, buscar en Enviados a RC por el nombre del cliente.
