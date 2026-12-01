@@ -128,7 +128,8 @@ Método acordado con el usuario (comando `/reposicion`):
   950 Mendoza, **sin verificar en ARCA**) $278.400, 10 ej. Ambas contado, cta. cte., enviadas a RC.
 - 27/11/2026: FG 14-00000470 GROV (Groverman Daireaux F, Exento) $1.763.700, 77 ej., contado, enviada a RC.
 - 01/12/2026: FG 14-00000471 **DOCE** (Doce Letras = Benedetti Eduardo Angel, Exento, Salta) $1.005.095, 43 ej., 40 y 45 %,
-  **vto 30/12/2026** (no contado: se cambia la fecha de vencimiento), cta. cte., CAE 86485551593651.
+  **vto 30/12/2026** (no contado: se cambia la fecha de vencimiento), cta. cte., CAE 86485551593651; enviada a RC
+  (el `--enviar` pasó tras el "mandalo" del usuario).
   Hecha en `:7` (en `:5` había trabajo abierto en La Mandrágora); el login de `:7` ya trae usuario y clave guardados.
 - Cliente **Persona** (CUIT 20-/27-): el asistente no tiene nombre de fantasía ni contacto (la descripción queda
   "Nombre Apellido"). Pasos: Persona + Con cuenta corriente → nombre, apellido, DNI, IVA, CUIT → dirección → Condición
