@@ -68,3 +68,11 @@ Primera corrida sin consola en la PC; la carga se hizo después en la PC Linux c
   siguen con la etiqueta por sus filas en "Quitados en Fierro".
 - Precios < $1.000 confirmados (tanda 18, cargada en el Fierro de la pantalla :6): los 2 de Continente ya tenían ese
   precio (0 %) y el de Ciraolo (9789503902196, $960) no está en Fierro como LINEA. No se aplicó nada; sacados de PENDIENTES.
+- **Tanda 19** (Osvaldo: "todos esos precios están bien"): los 22 de la hoja 1 con precio (Big Sur 18, Ossanna 3, El Ateneo
+  promo 1) + los 393 de "Quitados en Fierro" = 415 (3 ISBN-10 leídos de la grilla pasados a 13). Cargada en el Fierro de
+  la pantalla :6: 413 filas en la grilla, 4 no vinculadas; aplicada y verificada 8/8. PENDIENTES queda con las 5 consultas
+  generales (sin precio); la hoja de quitados se renombró "Quitados (cargados 1-12)".
+- Gmail 1/12: 19 hilos más → Resuelto (Riverside, Herramienta, La Cebra, Ciraolo ×2, Ossanna, Colibrí ×2, Planeta, Big Sur,
+  WHR, El Ateneo ×3, Continente circular, Gárgola, Librum ×2, Galerna). Quedan 9 con la etiqueta: Siglo XXI ×4 (por link
+  y fe de erratas), Abrazandocuentos (por link), Continente Metadatos (no es lista) y 3 que llegaron el 1/12 sin procesar:
+  PRH Labati "Cambio PVP 1-12", Navarro "Promoción Oráculos y Tarots" y La Coop "Novedades + Cambio de precios".

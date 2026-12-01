@@ -61,6 +61,10 @@ OUTLET, USADO…). Al terminar, "Guardar errores..." como `errores_<nombre de la
   Para quitar una fila hay que **seleccionarla con clic** (queda naranja): Ctrl+Home/End mueve el foco, no la selección.
   La carpeta de las tandas se pone en `/tmp/fierro_tandas/dir.txt` (los archivos se llaman `<carpeta>_tandaN.csv`,
   `errores_<carpeta>_tandaN.csv`, `RAROS_<carpeta>.csv`). Si Fierro pide "Reconectar", el script responde Sí.
+- **Quitados con proveedor**: `herramientas/pendientes_quitados.py` agrega la columna **Proveedor** (mapeo por nombre de
+  archivo en `herramientas/proveedores.json`; los que no encuentra salen con "?": agregarlos al json) y deja
+  `QUITADOS_<carpeta>_con_proveedor.csv`. Ese es el archivo que se le manda a Osvaldo (el `QUITADOS_<carpeta>.csv` crudo
+  no tiene proveedor y no sirve para revisar).
 - **Filas con variación 0%: quitarlas todas juntas antes de Aplicar** (pedido del usuario 2/11/2026).
   Grilla ordenada por Variación **descendente** (si `tN_9` muestra ▲, hacer clic en el encabezado Variación (960,539)).
   `quitar_ceros_rapido.py quitar`: clic en la primera fila en 0, rueda del mouse hasta abajo, **Shift+clic** en la
@@ -122,8 +126,9 @@ Se guardan en `Procesados/` como `2026-10-31 [link] <nombre>.xlsx` y se procesan
 - Carpeta `2026-12/` (ver `RESUMEN_2026-12.md`). 30 mails, 76.813 precios procesados → 15 tandas (71.993 filas) en
   `~/fierro-claude/importaciones/precios_dic2026/`. **Cargadas las 15** con `cargar_tandas.py` (LISTA MOSTRADOR, LINEA):
   35.689 vinculadas (+10 Carbono-Leteo en la tanda 16 y 73 de > $500.000 en la tanda 17, 1/12, confirmados por Osvaldo); 393 quitados (subas > 50 %, bajas, sin precio) en PENDIENTES_2026-12.xlsx, hoja "Quitados en Fierro".
-- 7 hilos → Resuelto (B&R, Entropía, Carbono 30/11 y 19/11, Quipu ×2, fe de erratas La Coop); 23 siguen con la etiqueta hasta que Osvaldo
-  conteste PENDIENTES. `token.json` venció (invalid_grant): reautorizar o usar el conector de Gmail.
+- 1/12: Osvaldo confirmó TODO lo pendiente (tandas 16-19, en el Fierro de `:6`). 26 hilos → Resuelto. Quedan 9 con la
+  etiqueta: Siglo XXI ×4 y Abrazandocuentos (listas por link, sin bajar), Continente Metadatos (no es lista) y 3 nuevos del
+  1/12 sin procesar (PRH Labati, Navarro Oráculos, La Coop Novedades). `token.json` venció (invalid_grant): reautorizar o usar el conector de Gmail.
 
 ## Estado actual (31/10/2026) — tanda noviembre 2026
 Corrida en la PC Linux `/home/oficina1/Cloud/precios-mandrake/`, cuenta mandrake.dis@gmail.com.
