@@ -362,7 +362,11 @@ eligiendo Sucursal y Depósito en cada remito (no hace falta loguearse en LIBRER
   número, fecha y vencimiento = fecha de la factura, cuenta corriente. Precios: **Nunca** (bajan de $5.000 a $2.000).
   Avisos: "pasaje a firme" → Continuar/Crear paquete; precio distinto al del pedido de baja → Sí.
 - 01/12/2026: cargada FC B 00004-00002036 ($62.960, 31 ej.; 1 Tres cerditos pasó a firme). La 5095 (07/08/2026, $669.280,
-  338 ej.) factura 13 Dina en la ciudad (9786078524815) y el remito tiene 12 pendientes → aviso de crédito: no se guardó.
+  338 ej.) facturaba 13 Dina en la ciudad (9786078524815) y el remito tenía 12 pendientes: con el OK del usuario ("la
+  diferencia es menor") se contestó **Sí** al aviso de crédito → guardada, CD 528 $1.600 "Error de facturación", saldo
+  $667.680; paquete "FC B 00004-00005095 (Prov: alm)…" (Pasaje a firme, 78 ej., 19 renglones). "Crear paquete" crea el
+  paquete aunque después se cancele el guardado (quedó uno duplicado). Sin cargar (no hay remito 1533): 1965, 1979,
+  2032 y 5096 de la cuenta Osvaldo Shcoler ($1.016.320).
 
 ## Imprenta de ediciones propias (GRAFICA LAF)
 
