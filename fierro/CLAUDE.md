@@ -148,16 +148,16 @@ Método acordado con el usuario (comando `/reposicion`):
 - **Permisos (01/12/2026)**: en modo **Auto** el clasificador bloqueaba el Aceptar que emite ("Real-World Transactions")
   y el `--enviar`, aun con el ok del usuario; no esquivarlo. El usuario pasó la sesión a **"Aceptar ediciones"**
   (desplegable de modo junto a la caja de texto). Comprobado:
-  - Las reglas de `~/fierro-claude/.claude/settings.json` **no se aplican**; las de **`settings.local.json`** sí
-    (y se leen al arrancar Claude en la PC: tras cambiarlas, el usuario reinicia Claude y se pide la carpeta de nuevo).
+  - Las reglas de `~/fierro-claude/.claude/settings.json` **y de `settings.local.json` no se aplican** a la sesión de la
+    nube (probado con reinicio de Claude en la PC: `pdftotext` y `rc_borradores.py` preguntan igual). Solo `python3 -I
+    cu.py …` pasa sin preguntar, por un permiso de origen no identificado (quizá un "Permitir siempre" en un aviso).
+    Para sumar comandos: que el usuario elija **"Permitir siempre"** cuando aparezca el aviso, si la opción está.
   - Reglas con prefijo de variable (`CU_DISPLAY=:7 python3 …`, `DISPLAY=:7 xwininfo`) **no coinciden nunca**.
   - Una sesión de la nube no puede editar esos archivos: darle al usuario un `cat > … <<'EOF'` para pegar.
-  - `settings.local.json` permite: `python3 -I cu.py *`, `python3 -I rc_borradores.py *`, `pdftotext *`, `cp /tmp/tmp*`,
-    `ls *`, leer `~/fierro-claude/**`, editar `rc_borradores.py` (enlace y destino en `~/Cloud/fierro/`).
   - **Escribir los comandos de a uno y con esas formas exactas** (sin `&&`, sin variables): `python3 -I cu.py --display :7
     click X Y`, `… ventanas` (en vez de xwininfo), `… esperar 2` (en vez de sleep). Probado sin preguntar: `cu.py`.
-  - **Pendiente**: tras pegar `settings.local.json`, `rc_borradores.py` y `pdftotext` aún preguntaban (faltaba reiniciar
-    Claude en la PC). Verificar en la próxima factura, incluido el Aceptar que emite. Si algo pregunta, anotarlo.
+  - **Pendiente**: ver si el Aceptar que emite pasa sin preguntar (va por `cu.py`). El envío (`rc_borradores.py --enviar`)
+    pide aprobación al usuario: avisarle al celular y esperar. Leer el PDF con Read (no `pdftotext`) evita otro aviso.
 - `rc_borradores.py --enviar` con 3 mails tarda > 2 min: correrlo con timeout largo (no reenvía los ya respondidos).
 - **Pedidos pendientes**: un mail de RC sin respuesta en su hilo puede estar ya facturado (a veces se mandó como
   "Fwd: Factura C 0014-…" en otro hilo). Antes de facturar, buscar en Enviados a RC por el nombre del cliente.
