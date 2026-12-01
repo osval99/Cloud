@@ -57,7 +57,7 @@ OUTLET, USADO…). Al terminar, "Guardar errores..." como `errores_<nombre de la
 - **Script `cargar_fierro.py`** (PC Linux, hace todo lo anterior): `preparar N` → `finish N` → `errores N` (guarda
   errores y deja capturas de los extremos de la grilla en `/tmp/fierro_tandas/tN_9.png` y `tN_10.png`) → revisar →
   `quitar N arriba|abajo K` + `registrar "tanda|isbn|titulo|precio|nuevo|var|motivo"` → `aplicar N` (~4-7 min por
-  tanda de 4.500). Criterio de raro: precio nuevo < $1.000 o > $500.000, variación > +500% o < −70%.
+  tanda de 4.500). Criterio de raro: precio nuevo < $1.000 o > $500.000 (los > $500.000 de Riverside/WHR son libros de arte Taschen y suelen estar bien), variación > +500% o < −70%.
   Para quitar una fila hay que **seleccionarla con clic** (queda naranja): Ctrl+Home/End mueve el foco, no la selección.
   La carpeta de las tandas se pone en `/tmp/fierro_tandas/dir.txt` (los archivos se llaman `<carpeta>_tandaN.csv`,
   `errores_<carpeta>_tandaN.csv`, `RAROS_<carpeta>.csv`). Si Fierro pide "Reconectar", el script responde Sí.
@@ -121,7 +121,7 @@ Se guardan en `Procesados/` como `2026-10-31 [link] <nombre>.xlsx` y se procesan
 ## Estado actual (30/11/2026) — tanda diciembre 2026
 - Carpeta `2026-12/` (ver `RESUMEN_2026-12.md`). 30 mails, 76.813 precios procesados → 15 tandas (71.993 filas) en
   `~/fierro-claude/importaciones/precios_dic2026/`. **Cargadas las 15** con `cargar_tandas.py` (LISTA MOSTRADOR, LINEA):
-  35.689 vinculadas (+10 Carbono-Leteo en la tanda 16, 1/12, confirmados por Osvaldo); 393 quitados (subas > 50 %, bajas, sin precio) en PENDIENTES_2026-12.xlsx, hoja "Quitados en Fierro".
+  35.689 vinculadas (+10 Carbono-Leteo en la tanda 16 y 73 de > $500.000 en la tanda 17, 1/12, confirmados por Osvaldo); 393 quitados (subas > 50 %, bajas, sin precio) en PENDIENTES_2026-12.xlsx, hoja "Quitados en Fierro".
 - 7 hilos → Resuelto (B&R, Entropía, Carbono 30/11 y 19/11, Quipu ×2, fe de erratas La Coop); 23 siguen con la etiqueta hasta que Osvaldo
   conteste PENDIENTES. `token.json` venció (invalid_grant): reautorizar o usar el conector de Gmail.
 
