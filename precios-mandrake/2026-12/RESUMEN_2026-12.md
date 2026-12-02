@@ -101,3 +101,10 @@ Primera corrida sin consola en la PC; la carga se hizo después en la PC Linux c
   Verificado 8/8. La carga la terminó la sesión "Cargá en Fierro las 16 tandas" en `:6` (chocamos en la pantalla).
 - Los 21 quitados (Periférica 18, Ciraolo 3; subas > 50 % y bajas > 5 %) los confirmó Osvaldo el 2/12 → tanda 3, aplicados y verificados 21/21.
 - Los 5 hilos (Ciraolo, Siglo XXI ×4) → Resuelto. Queda solo Continente Metadatos (no es lista).
+
+## 2/12/2026 — Ossanna, Libros Silvestres → `precios_dic2026_d/`
+- Lista con "Precio" y "Nvo Precio" (vale el nuevo); fuentes en `2026-12/fuentes_2dic/`. 68 ISBN (Paren de pisar a ese gato
+  trae dos pegados: 9789873399206 y 9789874659378). Dos tapa dura sin ISBN, no cargadas.
+- Aplicados y verificados: Los Raros $28.000, Qué es la poesía $19.500 y, confirmadas por Osvaldo, Los Raros vol. II $24.000 y
+  Paren de pisar a ese gato $22.000. El resto ya estaba igual; 11 no están como LINEA. Hilo → Resuelto.
+- `cargar_tandas.py` falló en esta tanda chica (OCR del final de la grilla): se cargaron tandas 2 y 3 sin quitar filas.
