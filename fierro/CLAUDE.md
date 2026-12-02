@@ -200,7 +200,7 @@ Método acordado con el usuario (comando `/reposicion`):
   **OP 4897 = RC 1330** de Planeta (22/09, 6187, mismos e-cheques 51 y 6600075 + transferencia 2.085.550), "cancela vencimiento agosto":
   Planeta ya la imputó (entre otras, a la FG 45072). Otros recibos 6187 sin OP en DISTRIBUIDORA: RC 1334 (28/09, $3.035.150, a cuenta sept.)
   y RC 1338 (29/09, $2.527.050, cancela sept.; igual a la transferencia de la OP 4915, cargada en LIBRERIA). PDFs en `facturas/planeta/recibos/`.
-  **Facturas 6187 de mayo-junio 2026 que no están en Fierro** (ninguna sucursal; PDFs en `facturas/planeta/jun2026/`):
+  **Facturas 6187 de mayo-junio 2026 que no estaban en Fierro**, cargadas el 01/12/2026 como FG B en DISTRIBUIDORA (pendientes; PDFs en `facturas/planeta/jun2026/`, detalle en `Cargado DIS 01-12-2026 jun.csv`):
   vto 15/07: 0028-44719 ($498.750), 44844 ($174.500); vto agosto: 44702 ($1.346.900), 44704 ($966.000), 44867 ($149.500,
   vto 24/08) → pagadas con RC 1330/OP 4897; vto 15/09: 44712 ($670.500), 44848 ($1.605.550), 44868 ($759.100), 44945
   ($1.654.400), 44953 ($436.800) = $5.126.350 → pagadas con RC 1334 + 1338 ($5.562.200; $435.850 sin explicar). La 44795
