@@ -94,6 +94,8 @@ OUTLET, USADO…). Al terminar, "Guardar errores..." como `errores_<nombre de la
 - **Periférica**: no manda mail. Una vez por mes bajar `https://www.laperiferica.com.ar/catalogo.xls` (catálogo
   completo; la página es https://www.laperiferica.com.ar/catalogos/, botón "Catálogo"). Columnas ISBN (0) y PVP $ (10).
 - Quipu: la hoja "EN DISTRIBUCIÓN" (Pocket y distribuidos, lista vieja) no se carga; vale la hoja "PVP <mes>".
+- Navarro "Baja de precios" de tarots y oráculos = promo: cargar en tanda aparte y aplicar sin quitar bajas.
+- PRH: no cargar los Bluey (precio de lista de PRH; Osvaldo los dejó afuera en dic. 2026).
 - La Coop siempre adjunta "Lista de precios…"/"Aumentos…" (el "SN …" son solo novedades); la web www.lacoop.com.ar
   está deshabilitada. Columnas: EAN13 (4), Precio 1 (5), Desde (fecha de vigencia).
   Nov. 2026: la lista llegó el 4/11 como respuesta al pedido ("Lista de precios - La Coop - Noviembre 2026.xlsx",
@@ -128,7 +130,7 @@ Se guardan en `Procesados/` como `2026-10-31 [link] <nombre>.xlsx` y se procesan
   35.689 vinculadas (+10 Carbono-Leteo en la tanda 16 y 73 de > $500.000 en la tanda 17, 1/12, confirmados por Osvaldo); 393 quitados (subas > 50 %, bajas, sin precio) en PENDIENTES_2026-12.xlsx, hoja "Quitados en Fierro".
 - 1/12: Osvaldo confirmó TODO lo pendiente (tandas 16-19, en el Fierro de `:6`). 26 hilos → Resuelto. Quedan 9 con la
   etiqueta: Siglo XXI ×4 y Abrazandocuentos (listas por link, sin bajar), Continente Metadatos (no es lista) y 3 nuevos del
-  1/12 sin procesar (PRH Labati, Navarro Oráculos, La Coop Novedades). `token.json` venció (invalid_grant): reautorizar o usar el conector de Gmail.
+  1/12 (PRH Labati, Navarro Oráculos, La Coop), procesados y cargados el mismo día (`precios_dic2026_b/`, 5 tandas) → Resuelto; quedan 6. `token.json` venció (invalid_grant): reautorizar o usar el conector de Gmail.
 
 ## Estado actual (31/10/2026) — tanda noviembre 2026
 Corrida en la PC Linux `/home/oficina1/Cloud/precios-mandrake/`, cuenta mandrake.dis@gmail.com.
