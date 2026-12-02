@@ -134,7 +134,7 @@ Se guardan en `Procesados/` como `2026-10-31 [link] <nombre>.xlsx` y se procesan
   35.689 vinculadas (+10 Carbono-Leteo en la tanda 16 y 73 de > $500.000 en la tanda 17, 1/12, confirmados por Osvaldo); 393 quitados (subas > 50 %, bajas, sin precio) en PENDIENTES_2026-12.xlsx, hoja "Quitados en Fierro".
 - 1/12: Osvaldo confirmó TODO lo pendiente (tandas 16-19, en el Fierro de `:6`). 26 hilos → Resuelto. Quedan 9 con la
   etiqueta: Siglo XXI ×4 y Abrazandocuentos (listas por link, sin bajar), Continente Metadatos (no es lista) y 3 nuevos del
-  1/12 (PRH Labati, Navarro Oráculos, La Coop), procesados y cargados el mismo día (`precios_dic2026_b/`, 5 tandas) → Resuelto; quedan 6. `token.json` venció (invalid_grant): reautorizar o usar el conector de Gmail.
+  1/12 (PRH Labati, Navarro Oráculos, La Coop), procesados y cargados el mismo día (`precios_dic2026_b/`, 5 tandas) → Resuelto; quedan 6. `token.json` venció (invalid_grant); reautorizado el 1/12/2026 con mandrake.dis (borrar token.json y correr `bajar_adjuntos.py`; el usuario hace el login).
 
 ## Estado actual (31/10/2026) — tanda noviembre 2026
 Corrida en la PC Linux `/home/oficina1/Cloud/precios-mandrake/`, cuenta mandrake.dis@gmail.com.
