@@ -61,6 +61,10 @@ OUTLET, USADO…). Al terminar, "Guardar errores..." como `errores_<nombre de la
   Para quitar una fila hay que **seleccionarla con clic** (queda naranja): Ctrl+Home/End mueve el foco, no la selección.
   La carpeta de las tandas se pone en `/tmp/fierro_tandas/dir.txt` (los archivos se llaman `<carpeta>_tandaN.csv`,
   `errores_<carpeta>_tandaN.csv`, `RAROS_<carpeta>.csv`). Si Fierro pide "Reconectar", el script responde Sí.
+- **Bajas de menos del 5 % son normales** (Osvaldo 1/12/2026): no son raras. `quitar_bloques.py` igual las saca de la
+  grilla junto con los ceros; `pendientes_quitados.py` las separa en `BAJAS_CHICAS_<carpeta>.csv`: copiarlo como una
+  tanda más y aplicarlo sin preguntar (no van a PENDIENTES).
+- **Precios < $1.000 de PRH se cargan** (saldos de PRH, ej. $499/$999; Osvaldo 1/12/2026). El Ateneo < $1.000 sigue sin cargarse.
 - **Quitados con proveedor**: `herramientas/pendientes_quitados.py` agrega la columna **Proveedor** (mapeo por nombre de
   archivo en `herramientas/proveedores.json`; los que no encuentra salen con "?": agregarlos al json) y deja
   `QUITADOS_<carpeta>_con_proveedor.csv`. Ese es el archivo que se le manda a Osvaldo (el `QUITADOS_<carpeta>.csv` crudo

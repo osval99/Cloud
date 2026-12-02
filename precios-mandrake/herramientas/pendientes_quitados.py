@@ -36,7 +36,8 @@ for _, r in q.iterrows():
         'ISBN': r.ISBN,
         'Título': (x.Titulo if x is not None and isinstance(x.Titulo, str) and x.Titulo else r.tit),
         'Precio actual en Fierro': viejo, 'Precio nuevo': nuevo, 'Variación %': var,
-        'Motivo de la duda': ('Baja de precio (no es promoción)' if baja else
+        'Motivo de la duda': ('Baja chica (< 5 %): normal, se carga sin preguntar' if baja and var is not None and var > -5 else
+                              'Baja de precio (no es promoción)' if baja else
                               'Sin precio en Fierro ($0)' if 'sin precio' in r.motivo else
                               'Suba mayor al 50% respecto de Fierro')
                              + f' — {r.motivo.split(":")[0]}',
@@ -46,6 +47,13 @@ for _, r in q.iterrows():
     })
 df = pd.DataFrame(filas).sort_values(['Proveedor', 'Variación %'])
 df.to_csv(f'{DIR}/QUITADOS_{nom}_con_proveedor.csv', index=False, encoding='utf-8-sig')   # para mandarle al usuario
+chicas = df[df['Motivo de la duda'].str.startswith('Baja chica')]
+if len(chicas):   # Osvaldo 1/12/2026: las bajas de menos del 5 % son normales -> tanda aparte para cargarlas
+    pd.DataFrame({'ISBN': chicas.ISBN, 'Precio': chicas['Precio nuevo'], 'Titulo': '',
+                  'Origen': chicas.Proveedor + ' (baja < 5 %)'}).to_csv(
+        f'{DIR}/BAJAS_CHICAS_{nom}.csv', index=False, encoding='utf-8-sig', lineterminator='\r\n')
+    print('bajas chicas (< 5 %) para cargar:', len(chicas), f'-> {DIR}/BAJAS_CHICAS_{nom}.csv')
+df = df[~df['Motivo de la duda'].str.startswith('Baja chica')]
 hojas = pd.read_excel(PEND, sheet_name=None, dtype=str)
 hojas['Quitados en Fierro'] = df
 with pd.ExcelWriter(PEND) as w:
