@@ -85,3 +85,9 @@ Primera corrida sin consola en la PC; la carga se hizo después en la PC Linux c
   Tanda 4 (Navarro, baja de precios = promo, 787): 552 vinculadas, aplicadas todas sin quitar bajas.
   Tanda 5: los 72 quitados menos 13 de Bluey (PRH) que Osvaldo dijo NO cargar → 59 aplicados, verificados 4/4.
   Los 13 de Bluey quedan en PENDIENTES, hoja "Bluey PRH (no cargar)". Los 3 hilos → Resuelto.
+
+## Listas por link + Ciraolo + Periférica (1-2/12) → `precios_dic2026_c/`
+- Siglo XXI (lista de la fe de erratas) y Abrazandocuentos bajados de sus links (`2026-12/links_1dic/`). La tanda final la
+  armó otra sesión: Ciraolo (mail 1/12) + Siglo XXI + Periférica diciembre, 1.718 precios; Abrazandocuentos descartado.
+- Tanda 1: 1.467 vinculadas, 15 subas > 50 % y 772 ceros/bajas quitados → 680 aplicados (4/4 verificados).
+  Tanda 2 = bajas chicas < 5 % (385): aplicadas (4/4). Sin aplicar: 21 en `QUITADOS_precios_dic2026_c_con_proveedor.csv`.
