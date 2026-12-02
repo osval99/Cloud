@@ -76,3 +76,12 @@ Primera corrida sin consola en la PC; la carga se hizo después en la PC Linux c
   WHR, El Ateneo ×3, Continente circular, Gárgola, Librum ×2, Galerna). Quedan 9 con la etiqueta: Siglo XXI ×4 (por link
   y fe de erratas), Abrazandocuentos (por link), Continente Metadatos (no es lista) y 3 que llegaron el 1/12 sin procesar:
   PRH Labati "Cambio PVP 1-12", Navarro "Promoción Oráculos y Tarots" y La Coop "Novedades + Cambio de precios".
+
+## Mails del 1/12 (PRH Labati, Navarro tarots/oráculos, La Coop + Partícula) → `precios_dic2026_b/`
+- Adjuntos en `2026-12/fuentes_1dic/`. `RESULTADO_FINAL_2026-12_1dic.csv`: 13.112 precios (PRH "PVP Nuevo" solo filas
+  CAMBIO; Navarro hoja "Tarot y Oráculos" col. PVP; La Coop "Precio 1"; Partícula "PVP DIC"). `ISBN_INVALIDOS_1dic.xlsx`: 105.
+- 27 de PRH < $1.000: después Osvaldo pidió cargarlos → tanda 6: 20 vinculados (varios de $35 a $499), aplicados, verificados 3/3.
+- Tandas 1-3 (PRH + La Coop, 12.297) con `cargar_tandas.py` en `:6`: aplicadas, 72 quitados (22 subas > 50 %, 50 bajas).
+  Tanda 4 (Navarro, baja de precios = promo, 787): 552 vinculadas, aplicadas todas sin quitar bajas.
+  Tanda 5: los 72 quitados menos 13 de Bluey (PRH) que Osvaldo dijo NO cargar → 59 aplicados, verificados 4/4.
+  Los 13 de Bluey quedan en PENDIENTES, hoja "Bluey PRH (no cargar)". Los 3 hilos → Resuelto.
