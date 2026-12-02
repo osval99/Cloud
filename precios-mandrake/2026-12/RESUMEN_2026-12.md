@@ -99,5 +99,5 @@ Primera corrida sin consola en la PC; la carga se hizo después en la PC Linux c
 - Abrazandocuentos: descartada por Osvaldo (archivo en `Descartados/`, hilo → Resuelto).
 - 4.601 precios, 2.883 ya cargados igual → tanda 1 (1.718): 680 aplicados; tanda 2 = bajas < 5 % (385) aplicadas.
   Verificado 8/8. La carga la terminó la sesión "Cargá en Fierro las 16 tandas" en `:6` (chocamos en la pantalla).
-- 21 sin aplicar en `QUITADOS_precios_dic2026_c_con_proveedor.csv` (Periférica 18: subas > 50 %; Ciraolo 3).
+- Los 21 quitados (Periférica 18, Ciraolo 3; subas > 50 % y bajas > 5 %) los confirmó Osvaldo el 2/12 → tanda 3, aplicados y verificados 21/21.
 - Los 5 hilos (Ciraolo, Siglo XXI ×4) → Resuelto. Queda solo Continente Metadatos (no es lista).
