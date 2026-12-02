@@ -367,6 +367,10 @@ eligiendo Sucursal y Depósito en cada remito (no hace falta loguearse en LIBRER
   $667.680; paquete "FC B 00004-00005095 (Prov: alm)…" (Pasaje a firme, 78 ej., 19 renglones). "Crear paquete" crea el
   paquete aunque después se cancele el guardado (quedó uno duplicado). Sin cargar (no hay remito 1533): 1965, 1979,
   2032 y 5096 de la cuenta Osvaldo Shcoler ($1.016.320).
+- Pagos: OP 4429 (FC 1957), OP 4590 (FC 2006 + 1978) y **OP 4919** ($1.000.000, transferencia MP 01/10/2026) que estaba
+  "A cuenta". Se aplicó con la **OP 4985** de compensación (01/12/2026, importe $0, sin forma de pago): débitos 2031, 2036,
+  2052, 2050, 5031 y 5095 parcial $617.360, crédito OP 4919. Queda pendiente la 5095 por **$50.320** (cuenta Coop).
+  Para aplicar un pago "a cuenta": nueva OP, agregar la OP vieja de la lista de débitos junto con las facturas.
 
 ## Imprenta de ediciones propias (GRAFICA LAF)
 
