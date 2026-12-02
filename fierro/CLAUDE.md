@@ -132,6 +132,9 @@ Método acordado con el usuario (comando `/reposicion`):
   **vto 30/12/2026** (no contado: se cambia la fecha de vencimiento), cta. cte., CAE 86485551593651; enviada a RC
   (el `--enviar` pasó tras el "mandalo" del usuario).
   También en `:7`, que hubo que reabrir (Xephyr :7 + `/opt/bin/fierro`) y **pidió la clave**: la cargó el usuario.
+- 02/12/2026: FG 14-00000472 **Ludditas** (cliente `11216`, Arenas Cristian Alejandro, Monotributista; buscar por CUIT
+  20-30536354-6) $560.340, 21 ej., 40 %, contado (liquidación final feria de Mendoza), cta. cte., CAE 86485779542114;
+  enviada a RC. Con la PC conectada por Remote Control (`_host`), en `:7` (Fierro pidió reconectar al servidor: Sí).
 - Cliente **Persona** (CUIT 20-/27-): el asistente no tiene nombre de fantasía ni contacto (la descripción queda
   "Nombre Apellido"). Pasos: Persona + Con cuenta corriente → nombre, apellido, DNI, IVA, CUIT → dirección → Condición
   Base → límites 0 → Tipo CLIENTE MAYORISTA → grupo GPO.CLIENTES DISTRIBUIDORA → Finish.
@@ -158,6 +161,13 @@ Método acordado con el usuario (comando `/reposicion`):
     click X Y`, `… ventanas` (en vez de xwininfo), `… esperar 2` (en vez de sleep). Probado sin preguntar: `cu.py`.
   - **Pendiente**: ver si el Aceptar que emite pasa sin preguntar (va por `cu.py`). El envío (`rc_borradores.py --enviar`)
     pide aprobación al usuario: avisarle al celular y esperar. Leer el PDF con Read (no `pdftotext`) evita otro aviso.
+- **02/12/2026, PC conectada a la sesión de la nube (`_host`)**: en modo Auto se bloquea hasta `cu.py shot`; en "Aceptar
+  ediciones" `cu.py` y `ls` dentro del proyecto pasan, pero `cp /tmp/…`, Read/Edit fuera del proyecto y `rc_borradores.py`
+  piden aprobación aunque estén en `.claude/settings*.json` del proyecto. La nube **no puede** editar los settings de la PC.
+  Se le dio al usuario un comando para sumar las reglas a `~/.claude/settings.json` (usuario) en la PC: **verificar en la
+  próxima sesión si ya no pregunta**. El usuario está harto de aprobar cada paso: es prioridad.
+  `~/fierro-claude/rc_borradores.py` es enlace a `~/Cloud/fierro/rc_borradores.py` (editar el destino; esa copia de la PC
+  está más adelantada que la del repo).
 - `rc_borradores.py --enviar` con 3 mails tarda > 2 min: correrlo con timeout largo (no reenvía los ya respondidos).
 - **Pedidos pendientes**: un mail de RC sin respuesta en su hilo puede estar ya facturado (a veces se mandó como
   "Fwd: Factura C 0014-…" en otro hilo). Antes de facturar, buscar en Enviados a RC por el nombre del cliente.
