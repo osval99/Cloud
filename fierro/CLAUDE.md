@@ -323,6 +323,9 @@ eligiendo Sucursal y Depósito en cada remito (no hace falta loguearse en LIBRER
 - En los remitos de compra, **Enter en Cantidad agrega el renglón y abre "¿guardar?"**: usar el botón Agregar.
 - 10/11/2026: RE 00014-00186011 (Planeta, 27/10, 50 ej. 9786310200217 LA HORA ANTES DEL ALBA) recargado en LIBRERIA →
   RE venta 1-1855 a mandrag → RE compra 00001-00001855 de OS en La Mandrágora.
+- 03/12/2026: RE 00030-00706853 (PRH/`SUD`, 28/11, LIBRERIA, 327 ej., 20 renglones, libros de Lyna) → RE venta 1-1861 a
+  mandrag → RE compra 00001-00001861 de OS en La Mandrágora. Renglones importados en los dos remitos con Ventana Activa >
+  Importar documento desde CSV (Excel, línea 2, Código col. 1 ISBN, Cantidad col. 2), `importaciones/reconsig_prh_706853.csv`.
 
 ## Libros duplicados (mismo ISBN y mismo carácter)
 
