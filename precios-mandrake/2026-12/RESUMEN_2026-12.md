@@ -91,3 +91,25 @@ Primera corrida sin consola en la PC; la carga se hizo después en la PC Linux c
   armó otra sesión: Ciraolo (mail 1/12) + Siglo XXI + Periférica diciembre, 1.718 precios; Abrazandocuentos descartado.
 - Tanda 1: 1.467 vinculadas, 15 subas > 50 % y 772 ceros/bajas quitados → 680 aplicados (4/4 verificados).
   Tanda 2 = bajas chicas < 5 % (385): aplicadas (4/4). Sin aplicar: 21 en `QUITADOS_precios_dic2026_c_con_proveedor.csv`.
+
+## 2/12/2026 — Ciraolo II, Siglo XXI (fe de erratas) y La Periférica → `precios_dic2026_c/`
+- Fuentes en `2026-12/fuentes_1dic_b/`. Siglo XXI: vale la lista de la **fe de erratas** (`...pesos-1.xlsx`, 662 precios
+  distintos de la primera). La sábana "(AUMENTO DE PRECIOS)" trae los precios de la primera lista: **no se carga**
+  (`fuentes_1dic_b/no_cargar/`). Ciraolo coincide con Siglo XXI en los 541 que comparten. Periférica: catálogo de diciembre.
+- Abrazandocuentos: descartada por Osvaldo (archivo en `Descartados/`, hilo → Resuelto).
+- 4.601 precios, 2.883 ya cargados igual → tanda 1 (1.718): 680 aplicados; tanda 2 = bajas < 5 % (385) aplicadas.
+  Verificado 8/8. La carga la terminó la sesión "Cargá en Fierro las 16 tandas" en `:6` (chocamos en la pantalla).
+- Los 21 quitados (Periférica 18, Ciraolo 3; subas > 50 % y bajas > 5 %) los confirmó Osvaldo el 2/12 → tanda 3, aplicados y verificados 21/21.
+- Los 5 hilos (Ciraolo, Siglo XXI ×4) → Resuelto. Queda solo Continente Metadatos (no es lista).
+
+## 2/12/2026 — Ossanna, Libros Silvestres → `precios_dic2026_d/`
+- Lista con "Precio" y "Nvo Precio" (vale el nuevo); fuentes en `2026-12/fuentes_2dic/`. 68 ISBN (Paren de pisar a ese gato
+  trae dos pegados: 9789873399206 y 9789874659378). Dos tapa dura sin ISBN, no cargadas.
+- Aplicados y verificados: Los Raros $28.000, Qué es la poesía $19.500 y, confirmadas por Osvaldo, Los Raros vol. II $24.000 y
+  Paren de pisar a ese gato $22.000. El resto ya estaba igual; 11 no están como LINEA. Hilo → Resuelto.
+- `cargar_tandas.py` falló en esta tanda chica (OCR del final de la grilla): se cargaron tandas 2 y 3 sin quitar filas.
+- 3/12: Osvaldo confirmó los 21 quitados (Ciraolo 3, Periférica 18) → tanda 3: 21 aplicados, verificados 21/21.
+  Regla nueva: Siglo XXI y Capital Intelectual solo de la lista del editor. Los 1.040 precios de esas editoriales ya
+  aplicados en las tandas 1-2 coinciden con la lista de Siglo XXI: nada que corregir.
+- Ojo: el 3/12 otra sesión dejó `dir.txt` en `precios_dic2026_d` y se re-aplicó su tanda 3 (2 precios de Libros Silvestres
+  del 2/12, sin cambios). Antes de cargar, revisar siempre `/tmp/fierro_tandas/dir.txt`.

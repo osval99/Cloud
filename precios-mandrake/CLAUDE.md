@@ -64,6 +64,10 @@ OUTLET, USADO…). Al terminar, "Guardar errores..." como `errores_<nombre de la
 - **Bajas de menos del 5 % son normales** (Osvaldo 1/12/2026): no son raras. `quitar_bloques.py` igual las saca de la
   grilla junto con los ceros; `pendientes_quitados.py` las separa en `BAJAS_CHICAS_<carpeta>.csv`: copiarlo como una
   tanda más y aplicarlo sin preguntar (no van a PENDIENTES).
+- **Siglo XXI y Capital Intelectual (978-987-614): solo el precio de la lista del editor** (Osvaldo 3/12/2026), nunca
+  el de un distribuidor (Ciraolo manda "CAMBIO DE PRECIOS SIGLO XXI Y C. INTELECTUAL"). `herramientas/solo_editor.py`
+  (prefijos de ISBN) lo aplica en `agente2.py` antes de elegir el precio más alto y en `solo_cambios.py`. En dic. 2026 los
+  precios de Ciraolo ya aplicados para esas editoriales eran iguales a los del editor: no hubo que corregir nada.
 - **Precios < $1.000 de PRH se cargan** (saldos de PRH, ej. $499/$999; Osvaldo 1/12/2026). El Ateneo < $1.000 sigue sin cargarse.
 - **Quitados con proveedor**: `herramientas/pendientes_quitados.py` agrega la columna **Proveedor** (mapeo por nombre de
   archivo en `herramientas/proveedores.json`; los que no encuentra salen con "?": agregarlos al json) y deja
