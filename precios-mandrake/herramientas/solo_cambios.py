@@ -10,6 +10,10 @@ prev = {}
 for f in pv:                                   # el más reciente pisa al anterior
     d = pd.read_csv(f, dtype={'ISBN': str}); prev.update(zip(d.ISBN, d.Precio))
 r = pd.read_csv(NUEVO, dtype={'ISBN': str})
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from solo_editor import filtrar                 # Siglo XXI / Capital Intelectual: solo de la lista del editor
+r, _ = filtrar(r)   # agente2 ya filtra antes de elegir el precio más alto; esto cubre RESULTADOS armados a mano
+                    # (armarlos con el filtro ANTES de deduplicar, para no perder el precio del editor en empates)
 r['Prev'] = r.ISBN.map(prev)
 igual = r.Prev == r.Precio
 print('registros:', len(r), '| ya cargados igual:', igual.sum(),
