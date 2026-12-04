@@ -64,6 +64,10 @@ OUTLET, USADO…). Al terminar, "Guardar errores..." como `errores_<nombre de la
 - **Bajas de menos del 5 % son normales** (Osvaldo 1/12/2026): no son raras. `quitar_bloques.py` igual las saca de la
   grilla junto con los ceros; `pendientes_quitados.py` las separa en `BAJAS_CHICAS_<carpeta>.csv`: copiarlo como una
   tanda más y aplicarlo sin preguntar (no van a PENDIENTES).
+- **Siglo XXI y Capital Intelectual (978-987-614): solo el precio de la lista del editor** (Osvaldo 3/12/2026), nunca
+  el de un distribuidor (Ciraolo manda "CAMBIO DE PRECIOS SIGLO XXI Y C. INTELECTUAL"). `herramientas/solo_editor.py`
+  (prefijos de ISBN) lo aplica en `agente2.py` antes de elegir el precio más alto y en `solo_cambios.py`. En dic. 2026 los
+  precios de Ciraolo ya aplicados para esas editoriales eran iguales a los del editor: no hubo que corregir nada.
 - **Precios < $1.000 de PRH se cargan** (saldos de PRH, ej. $499/$999; Osvaldo 1/12/2026). El Ateneo < $1.000 sigue sin cargarse.
 - **Quitados con proveedor**: `herramientas/pendientes_quitados.py` agrega la columna **Proveedor** (mapeo por nombre de
   archivo en `herramientas/proveedores.json`; los que no encuentra salen con "?": agregarlos al json) y deja
@@ -127,6 +131,11 @@ El script solo baja adjuntos. Las listas por link se bajan resolviendo el link d
 (curl -L; los de Brevo/sendibm redirigen con JavaScript: buscar la URL dentro del HTML).
 Google Sheets: `.../export?format=xlsx`; Drive: `drive.google.com/uc?export=download&id=<ID>`.
 Se guardan en `Procesados/` como `2026-10-31 [link] <nombre>.xlsx` y se procesan junto con los adjuntos.
+- **Bajarlas siempre, sin preguntar** (Osvaldo 1/12/2026), y cargarlas con el flujo normal.
+- Siglo XXI: `sigloxxieditores.com.ar/wp-content/uploads/<año>/<mes>/Lista-de-Precios-<Mes>-<año>-pesos*.xlsx`
+  (si hay fe de erratas, vale el link de la fe de erratas). Columnas ISBN (0, con guiones) y PVP (3).
+- Abrazandocuentos: link Doppler `lt.mydplr.com/...` → carpeta de Drive; el id del xlsx ("Titulos distribución …")
+  está en el HTML de la carpeta (`data-id="…"`). Columnas ISBN (1) y PVP (4). Dic. 2026: no se cargó (lo descartó Osvaldo).
 
 ## Estado actual (30/11/2026) — tanda diciembre 2026
 - Carpeta `2026-12/` (ver `RESUMEN_2026-12.md`). 30 mails, 76.813 precios procesados → 15 tandas (71.993 filas) en

@@ -686,6 +686,10 @@ def procesar(modo_auto=False, archivos_especificos=None):
 
     if lista_final:
         resultado = pd.concat(lista_final, ignore_index=True).drop_duplicates()
+        # Siglo XXI y Capital Intelectual: solo el precio del editor, nunca el de un distribuidor
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'herramientas'))
+        from solo_editor import filtrar
+        resultado, _ = filtrar(resultado)
 
         # Tomar siempre el precio más alto para cada ISBN
         # Orden de columnas: ISBN, Precio, Titulo, Origen

@@ -27,14 +27,14 @@ Fierro se abre en una pantalla virtual propia (Xephyr `:5`, 1340×690) para no t
 
 ## Herramienta `cu.py`
 
-Ejecutar siempre como `python3 -I /home/oficina1/fierro-claude/cu.py …` (trabaja en `:5`):
+Ejecutar siempre como `python3 -I cu.py …` desde `~/fierro-claude` (trabaja en `:5`; otra pantalla: `python3 -I cu.py --display :7 …`):
 
 - `shot [salida.png] [x0 y0 x1 y1]` → captura (por defecto `capturas/pantalla.png`); mirarla con Read.
 - `click X Y [botón] [veces]` (botón 3 = derecho), `move X Y`, `scroll X Y up|down [n]`
 - `type "texto"` (acentos ok), `key Return Escape Down ctrl+b …`
 - `fit <id>` estira una ventana a la pantalla; `shotwin <id>` captura una ventana.
 - **Alt trabada**: `click`/`move`/`type`/`key`/`scroll` sueltan solos Alt/Ctrl/Shift trabadas antes de actuar (solo en `:5`/`:6`); `soltar` lo hace a mano. Para Ctrl+clic con Ctrl apretado aparte: `CU_NO_SOLTAR=1`.
-- Ids de ventanas: `DISPLAY=:5 xwininfo -root -tree | grep '"fierro" "Fierro"'`
+- Ids de ventanas: `python3 -I cu.py [--display :7] ventanas` (lista Fierro/evince).
 
 Consejos:
 - **Capturar antes de cada clic** y verificar después. Recortar las capturas a la zona que importa.
@@ -109,6 +109,78 @@ Método acordado con el usuario (comando `/reposicion`):
   sin el visto bueno del usuario (con su ok, `send_message` con el `draftId`).
 - Una vez enviado, poner al mail de RC la etiqueta **Resuelto** (`Label_7027701249900588394`) para saber que ya se pasó.
 - 12/11/2026: enviado a Mariana el pedido de RC del 11/11 (`PEDIDO 11112026 PRH.xlsx`); mail de RC marcado Resuelto.
+
+## Pedidos de RC "PEDIDO A FACTURAR - <cliente>" (novedades, no saldos): modelo fijo
+
+- RC manda a mandrake.dis los datos del cliente (razón social, CUIT, IVA, dirección), **Total**, **Ejemplares**,
+  **Descuento** y vencimiento (normalmente CONTADO), con un Excel del pedido (los totales siempre coincidieron).
+- Criterio del usuario (16/11/2026): **emitir sin preguntar y mandar a RC**. Sucursal **DISTRIBUIDORA** (si :5/:6 están
+  en otras sucursales, abrir `:7` "Fierro (Claude 3)"; el usuario se loguea, puede hacerlo desde el celu con AnyDesk).
+- Ventas > Facturas de venta > ícono **FG** → Cliente (código + Tab) → **Punto de Venta "14 - Fac. Distribución
+  Mayorista"** (Fierro pone FC Electrónica) → Tipo **"Factura con leyenda"** → vencimiento = fecha (contado; lo pone
+  solo) → Importe total = Total del mail, IVA 0 → Descripción, una línea:
+  `Ejemplares: 8 - Descuento: 40 % - Total: $ 225.120,00` (modelo FG 14-00000455 Bardini).
+- Formas de Pago → ícono "Ingresar pago de cuenta corriente" → Aceptar → Aceptar de la factura. Avisos: ARCA "39:
+  IMPORTANTE…" (ventana aparte, Aceptar) → ticket de cambio **No** → "¿Desea imprimirla?" **Sí** (abre evince en :7
+  con `/tmp/tmpXXXX.pdf`; no se puede cerrar ni matar: bajarlo con `XLowerWindow` vía ctypes).
+- Las ventanas de diálogo no se ven en `shot` (sin gestor de ventanas): listarlas con `cu.py ventanas` y usar `shotwin`.
+- PDF → `~/fierro-claude/facturas/rc/<Cliente> Factura 14-xxxxxxxx.pdf`. Envío: cargar en `RESPUESTAS` de
+  `rc_borradores.py` (id del mail de RC, PDF, texto "Ricardo:\nTe adjunto la factura FG 14-… de <cliente> por $ X.\n
+  Abrazo\nOsvaldo") y `python3 -I rc_borradores.py --enviar` (responde en el hilo por SMTP; `--probar` antes).
+- Cliente: buscar en Ventas > Clientes por CUIT (con guiones) y por nombre. Si no existe: ícono "Crear un nuevo
+  cliente" → Organización (CUIT 30-) o Persona, con cuenta corriente; nombre fantasía, razón social, IVA, CUIT,
+  contacto `RC`; domicilio, provincia, localidad, teléfono, mail; Condición Base; Tipo de cliente CLIENTE MAYORISTA;
+  grupo GPO.CLIENTES DISTRIBUIDORA. (Regla ARCA de abajo; el 16/11 el usuario autorizó crear sin verificar.)
+- 16/11/2026: FG 14-00000461 MATTIA (Mariano Alejandro Mattia, Exento) $225.120, 8 ej.; FG 14-00000462 Le Club
+  (cliente nuevo **17750**, LE CLUB de Osvaldo Osorio y Beatriz Leda, CUIT 30-64863692-6, Resp. inscripto, San Martín
+  950 Mendoza, **sin verificar en ARCA**) $278.400, 10 ej. Ambas contado, cta. cte., enviadas a RC.
+- 27/11/2026: FG 14-00000470 GROV (Groverman Daireaux F, Exento) $1.763.700, 77 ej., contado, enviada a RC.
+  Hecha en `:7` (en `:5` había trabajo abierto en La Mandrágora).
+- 01/12/2026: FG 14-00000471 **DOCE** (Doce Letras = Benedetti Eduardo Angel, Exento, Salta) $1.005.095, 43 ej., 40 y 45 %,
+  **vto 30/12/2026** (no contado: se cambia la fecha de vencimiento), cta. cte., CAE 86485551593651; enviada a RC
+  (el `--enviar` pasó tras el "mandalo" del usuario).
+  También en `:7`, que hubo que reabrir (Xephyr :7 + `/opt/bin/fierro`) y **pidió la clave**: la cargó el usuario.
+- 02/12/2026: FG 14-00000472 **Ludditas** (cliente `11216`, Arenas Cristian Alejandro, Monotributista; buscar por CUIT
+  20-30536354-6) $560.340, 21 ej., 40 %, contado (liquidación final feria de Mendoza), cta. cte., CAE 86485779542114;
+  enviada a RC. Con la PC conectada por Remote Control (`_host`), en `:7` (Fierro pidió reconectar al servidor: Sí).
+- Cliente **Persona** (CUIT 20-/27-): el asistente no tiene nombre de fantasía ni contacto (la descripción queda
+  "Nombre Apellido"). Pasos: Persona + Con cuenta corriente → nombre, apellido, DNI, IVA, CUIT → dirección → Condición
+  Base → límites 0 → Tipo CLIENTE MAYORISTA → grupo GPO.CLIENTES DISTRIBUIDORA → Finish.
+- **Vendedor: OSVALDO** en todo cliente nuevo (paso "Datos de distribución"; botón "..." para elegirlo). Pedido del
+  usuario, 17/11/2026.
+- 17/11/2026: cliente nuevo **17767 KARLOVICH MAXIMILIANO ABEL** (Persona, CUIT 20-34139048-7, DNI 34139048, Resp.
+  inscripto según constancia ARCA, Mompox 1710, CP 1134, C.A.B.A.), sin teléfono ni mail.
+- 19/11/2026: FG 14-00000464 Malapalabra (`Mala`, Exento, CUIT 30-71677975-7) $1.228.800, 50 ej., 40 %, contado,
+  cta. cte., CAE 86473473553462; enviada a RC.
+- 19/11/2026 (noche): FG 14-00000465 Manuel Buján (`Runa`, Runa Pacha; ficha Exento aunque RC dice Monotributista)
+  $357.597, 16 ej.; FG 14-00000466 Bardini (`Bard`, Fahrenheit Libros) $455.455, 19 ej., 45 %; FG 14-00000467
+  Massarino (`MASS`) $191.640, 6 ej. Todas contado, cta. cte., enviadas a RC.
+- **El usuario dijo (19/11): "emití y mandá a RC como siempre, no me preguntes más".** Objetivo: Claude hace todo solo.
+- **Permisos (01/12/2026)**: en modo **Auto** el clasificador bloqueaba el Aceptar que emite ("Real-World Transactions")
+  y el `--enviar`, aun con el ok del usuario; no esquivarlo. El usuario pasó la sesión a **"Aceptar ediciones"**
+  (desplegable de modo junto a la caja de texto). Comprobado:
+  - Las reglas de `~/fierro-claude/.claude/settings.json` **y de `settings.local.json` no se aplican** a la sesión de la
+    nube (probado con reinicio de Claude en la PC: `pdftotext` y `rc_borradores.py` preguntan igual). Solo `python3 -I
+    cu.py …` pasa sin preguntar, por un permiso de origen no identificado (quizá un "Permitir siempre" en un aviso).
+    Para sumar comandos: que el usuario elija **"Permitir siempre"** cuando aparezca el aviso, si la opción está.
+  - Reglas con prefijo de variable (`CU_DISPLAY=:7 python3 …`, `DISPLAY=:7 xwininfo`) **no coinciden nunca**.
+  - Una sesión de la nube no puede editar esos archivos: darle al usuario un `cat > … <<'EOF'` para pegar.
+  - **Escribir los comandos de a uno y con esas formas exactas** (sin `&&`, sin variables): `python3 -I cu.py --display :7
+    click X Y`, `… ventanas` (en vez de xwininfo), `… esperar 2` (en vez de sleep). Probado sin preguntar: `cu.py`.
+  - **Pendiente**: ver si el Aceptar que emite pasa sin preguntar (va por `cu.py`). El envío (`rc_borradores.py --enviar`)
+    pide aprobación al usuario: avisarle al celular y esperar. Leer el PDF con Read (no `pdftotext`) evita otro aviso.
+- **02/12/2026, PC conectada a la sesión de la nube (`_host`)**: en modo Auto se bloquea hasta `cu.py shot`; en "Aceptar
+  ediciones" `cu.py` y `ls` dentro del proyecto pasan, pero `cp /tmp/…`, Read/Edit fuera del proyecto y `rc_borradores.py`
+  piden aprobación aunque estén en `.claude/settings*.json` del proyecto. La nube **no puede** editar los settings de la PC.
+  Se le dio al usuario un comando para sumar las reglas a `~/.claude/settings.json` (usuario) en la PC: **verificar en la
+  próxima sesión si ya no pregunta**. El usuario está harto de aprobar cada paso: es prioridad.
+  `~/fierro-claude/rc_borradores.py` es enlace a `~/Cloud/fierro/rc_borradores.py` (editar el destino; esa copia de la PC
+  está más adelantada que la del repo).
+- `rc_borradores.py --enviar` con 3 mails tarda > 2 min: correrlo con timeout largo (no reenvía los ya respondidos).
+- **Pedidos pendientes**: un mail de RC sin respuesta en su hilo puede estar ya facturado (a veces se mandó como
+  "Fwd: Factura C 0014-…" en otro hilo). Antes de facturar, buscar en Enviados a RC por el nombre del cliente.
+  Ej.: pedidos del 28/10 → FG 14-00000445 Malapalabra ($1.721.760) y FG 14-00000446 Fantasía Libros SRL ($495.318),
+  enviadas el 30/10.
 
 ## Facturas de venta de saldos (Planeta) a clientes de RC
 

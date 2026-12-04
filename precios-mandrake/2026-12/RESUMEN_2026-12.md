@@ -108,3 +108,8 @@ Primera corrida sin consola en la PC; la carga se hizo después en la PC Linux c
 - Aplicados y verificados: Los Raros $28.000, Qué es la poesía $19.500 y, confirmadas por Osvaldo, Los Raros vol. II $24.000 y
   Paren de pisar a ese gato $22.000. El resto ya estaba igual; 11 no están como LINEA. Hilo → Resuelto.
 - `cargar_tandas.py` falló en esta tanda chica (OCR del final de la grilla): se cargaron tandas 2 y 3 sin quitar filas.
+- 3/12: Osvaldo confirmó los 21 quitados (Ciraolo 3, Periférica 18) → tanda 3: 21 aplicados, verificados 21/21.
+  Regla nueva: Siglo XXI y Capital Intelectual solo de la lista del editor. Los 1.040 precios de esas editoriales ya
+  aplicados en las tandas 1-2 coinciden con la lista de Siglo XXI: nada que corregir.
+- Ojo: el 3/12 otra sesión dejó `dir.txt` en `precios_dic2026_d` y se re-aplicó su tanda 3 (2 precios de Libros Silvestres
+  del 2/12, sin cambios). Antes de cargar, revisar siempre `/tmp/fierro_tandas/dir.txt`.
