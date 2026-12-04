@@ -544,5 +544,40 @@
     "isbn": 4,
     "precio": 5,
     "titulo": 0
+  },
+  "2026-12-01T19-36 [ciraololibros@gmail.com] 2026.12 - AUMENTOS DE PRECIOS II - CIRAOLO LIBROS - 12.26 - CAMBIO DE PRECIOS DE LA CAMPANA - CIRAOLO LIBROS.xlsx|CAMBIO DE PRECIOS": {
+    "isbn": 2,
+    "precio": 3,
+    "titulo": null
+  },
+  "2026-12-01T19-36 [ciraololibros@gmail.com] 2026.12 - AUMENTOS DE PRECIOS II - CIRAOLO LIBROS - 12.26 - CAMBIO DE PRECIOS SIGLO XXI Y C. INTELECTUAL - CIRAOLO LIBROS.xlsx|CAMBIO DE PRECIOS": {
+    "isbn": 2,
+    "precio": 3,
+    "titulo": null
+  },
+  "2026-12-01T19-36 [ciraololibros@gmail.com] 2026.12 - AUMENTOS DE PRECIOS II - CIRAOLO LIBROS - 12.26 - CAMBIO PARCIAL DE PRECIOS PLANETA - CIRAOLO LIBROS.xlsx|CAMBIO DE PRECIOS": {
+    "isbn": 2,
+    "precio": 3,
+    "titulo": null
+  },
+  "2026-12-01T19-36 [ciraololibros@gmail.com] 2026.12 - AUMENTOS DE PRECIOS II - CIRAOLO LIBROS - 2026.12 - AUMENTOS DE PRECIOS - CIRAOLO LIBROS.xlsx|CAMBIO DE PRECIOS": {
+    "isbn": 2,
+    "precio": 3,
+    "titulo": null
+  },
+  "2026-12-01T09-53 [ventas@sigloxxieditores.com.ar] (AUMENTO DE PRECIOS) Sabana consignación  Siglo XXI - reporte.xlsx|Sheet1": {
+    "isbn": 0,
+    "precio": 6,
+    "titulo": null
+  },
+  "2026-12-02 [link] La Periferica catalogo.xls|Hoja1": {
+    "isbn": 0,
+    "precio": 10,
+    "titulo": null
+  },
+  "Siglo XXI link - Lista-de-Precios-Diciembre-2026-pesos-1.xlsx|EXTENDIDO": {
+    "isbn": 0,
+    "precio": 3,
+    "titulo": 2
   }
 }

@@ -32,8 +32,8 @@ RC_MAIL = "rcquilmes@hotmail.com"
 RESPUESTAS = [
     # Id None = mail nuevo (no respuesta), con el asunto del 4.º elemento; 5.º opcional = destinatario (por defecto RC,
     # y si es otro va con copia a RC). El 2.º elemento puede ser un archivo o una lista (PDF, xlsx…).
-    ("1a22ebefadd91a4e", Path.home() / "fierro-claude" / "facturas" / "rc" / "Benedetti Factura 14-00000471.pdf",
-     "Ricardo:\nTe adjunto la factura FG 14-00000471 de Benedetti Eduardo Angel (Doce Letras) por $ 1.005.095,00.\nAbrazo\nOsvaldo\n"),
+    ("1a238459c262ca20", Path.home() / "fierro-claude" / "facturas" / "rc" / "Arenas Factura 14-00000472.pdf",
+     "Ricardo:\nTe adjunto la factura FG 14-00000472 de Cristian Arenas (Ludditas) por $ 560.340,00.\nAbrazo\nOsvaldo\n"),
 ]
 
 
