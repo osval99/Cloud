@@ -9,3 +9,6 @@ DUDAS/
 __pycache__/
 logs/
 *.bin
+*.XLS
+*.XLSX
+*.CSV

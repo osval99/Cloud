@@ -163,7 +163,8 @@ Los 34 mails de la etiqueta quedaron con `Resuelto`.
   7.691 filas no vinculadas (libro inexistente o no LINEA) en `errores_precios_nov2026_tandaN.csv` (falta el de la tanda 1).
 - `RAROS_precios_nov2026.csv` (misma carpeta): 7 casos NO aplicados para revisar a mano (subas > 500%, un ISBN
   múltiple en Fierro y "Atlas descrito por el cielo" 9789685679091, quitado por error: cargar $9.000 si corresponde).
-- `Descartados/`: corridas anteriores con errores. No usar.
+- `Descartados/`: corridas anteriores con errores y adjuntos que no son listas (ej. Continente "Sábana de consignación"
+  y "Material solicitado y no devuelto", bajados al reautorizar el token el 1/12/2026). No usar.
 
 ### Segunda tanda (2/11/2026)
 16 mails. Repetidos → Resuelto: Herramienta, UNL, AKAL. Nuevos: Hule, Bikini Ninja/Zindo, La Coop, Ciraolo III,
