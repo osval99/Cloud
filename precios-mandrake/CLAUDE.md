@@ -137,6 +137,13 @@ Se guardan en `Procesados/` como `2026-10-31 [link] <nombre>.xlsx` y se procesan
 - Abrazandocuentos: link Doppler `lt.mydplr.com/...` → carpeta de Drive; el id del xlsx ("Titulos distribución …")
   está en el HTML de la carpeta (`data-id="…"`). Columnas ISBN (1) y PVP (4). Dic. 2026: no se cargó (lo descartó Osvaldo).
 
+## Corrida mensual automática (cron de la PC)
+- `precios_mensual.sh` (crontab `56 21 28-31 * *`): el último día del mes corre `claude -p` con `prompt_precios_mensual.md`
+  (AAAA-MM = mes siguiente) si Fierro tiene sesión en `:5`. Log en `logs/precios_<mes>.log` (no versionado). Manual:
+  `./precios_mensual.sh forzar`. El 30/11/2026 falló dos veces por el límite de uso de 5 h (se hizo a mano después).
+- `repasar_sin_precio.py <desde> <hasta>`: reimporta tandas ya aplicadas solo para anotar las filas con precio $0 en Fierro
+  (se habían quitado junto con los ceros); no aplica nada, Cancela la grilla al final.
+
 ## Estado actual (30/11/2026) — tanda diciembre 2026
 - Carpeta `2026-12/` (ver `RESUMEN_2026-12.md`). 30 mails, 76.813 precios procesados → 15 tandas (71.993 filas) en
   `~/fierro-claude/importaciones/precios_dic2026/`. **Cargadas las 15** con `cargar_tandas.py` (LISTA MOSTRADOR, LINEA):

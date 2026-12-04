@@ -7,3 +7,5 @@ token.json
 Procesados/
 DUDAS/
 __pycache__/
+logs/
+*.bin

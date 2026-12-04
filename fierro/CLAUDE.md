@@ -470,6 +470,11 @@ Si otra sesión está usando `:5`, se puede abrir `:6` (Xephyr con título "Fier
 manejarla con `CU_DISPLAY=:6 python3 -I cu.py …`. El usuario tiene que iniciar sesión ahí. Si las teclas no entran o
 el menú muestra letras subrayadas, quedó **Alt trabada**: soltarla con XTest (keycode 64, presionar y soltar).
 
+## Comisiones mensuales (cron de la PC)
+- `comisiones_mensual.sh` (crontab `0 1 10 * *`) corre `claude -p` con `prompt_comisiones_mensual.md`: comisiones de
+  Male y Lautaro del mes anterior desde el Reporte de ventas (solo consulta) → `comisiones/comisiones_<mes>.xlsx` y
+  `RESUMEN_comisiones_<mes>.md`. Manual: `./comisiones_mensual.sh 2026-11`. Primera corrida: 10/12/2026 (sin probar).
+
 ## Carpetas
 
 - `exportaciones/` CSV que salen de Fierro · `pedidos/` resultados (`anteriores/` versiones viejas)
