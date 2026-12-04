@@ -88,6 +88,14 @@ Método acordado con el usuario (comando `/reposicion`):
   **un dígito por vez** (con `type` de varios dígitos se pierden): borrar con Ctrl+A/BackSpace, Home, `0 0 0 1 6`;
   después **clic en el segundo tramo** y escribir `8 1 4 6 2`. Verificar con captura (Home y End).
 - Cargada así: FG B 00016-00081462 (24/08/2026, $877.939,70, 46 ej.) el 3/11/2026.
+- 20/11/2026 (resumen de cuenta de Camila Andrada): FG B 00016-00081809 ($965.827,50, 50 ej.), 00016-00082548
+  ($1.133.520,30, 54 ej.) y 00016-00082964 ($845.053,55, 39 ej.). Quilmes se ve en "Domicilio/Localidad" del PDF.
+- **Resumen de cuenta PRH** (Camila Andrada, Cobranzas, imagen adjunta): se paga lo vencido del mes. OP en Compras >
+  Órdenes de Pago/Recibos > ícono OP, **Sucursal** según la factura (DISTRIBUIDORA = Quilmes, LIBRERIA = Rosario),
+  `SUD` + Enter. Se guardan **sin asignar pagos** si el usuario no da la transferencia.
+  Noviembre 2026: FG 81809 (DIS) pagada con OP 4951; **OP 4968** (25/11, LIBRERIA, sin asignar pagos, $7.364.965,50:
+  FC 81634, 82441, 82052, 82061). PRH pide $9.299,40 más por la 82441 (crédito CD 526, Pokemon sin remito, a la espera
+  de NC): se paga el total de PRH y el sobrante queda a favor en la OP.
 
 ## Pedidos de RC para PRH (DISTRIBUIDORA): reenvío por mail
 
@@ -203,6 +211,11 @@ Método acordado con el usuario (comando `/reposicion`):
   Al crear un cliente nuevo, Fierro le asigna código numérico (no se puede elegir).
 - 17/11/2026: FG 14-00000463 Karlovich (`17767`, MAXIMILIANO ABEL KARLOVICH, Resp. inscripto) 369 ej × **$3.500** =
   $1.291.500, vto 17/12/2026. El remito no trae precio: si no está claro, preguntarlo (Malapalabra y Karlovich: $3.500).
+- 21/11/2026: FG 14-00000468 Bardini (`Bard`, Fahrenheit Libros, CUIT 20-17569391-3, sin mail) 345 ej × $3.000 =
+  $1.035.000, vto 21/12/2026, e-cheq 30/60/90. Vino como escaneo del remito Planeta 0027-00001389 (353 ej.) + nota de
+  faltante Interbook 144363 (−8: Jurame que nunca 5, Automatizados 3). Detalle sin precio con el formato de
+  `Remito_Saldos_<cliente><dd-mm-aa>.xlsx` (copiando el de Karlovich), mandado a RC junto con el PDF con
+  `rc_borradores.py --enviar` (mail nuevo; ahora adjunta también xlsx).
 - **Antes de crear un cliente o proveedor, verificar en ARCA** (Constancia de inscripción,
   seti.afip.gob.ar/padron-puc-constancia-internet; pide CAPTCHA: lo resuelve el usuario en el navegador integrado)
   la razón social y la condición de IVA ("IVA" en impuestos registrados = Resp. inscripto; "IVA EXENTO" = Exento).
@@ -229,6 +242,41 @@ Método acordado con el usuario (comando `/reposicion`):
 - 4/11/2026: cargadas 23 FG (07/09 a 29/10, 0028-45692 … 0028-46258) y 10 NG (hasta 0032-5473, diferencia de precios
   → motivo "Error de facturación"), más FG 0032-8410 (16/07, saldos, $19.600.000, vto 1ª cuota 15/11). Detalle en `facturas/planeta/Cargado DIS 04-11-2026.xlsx`.
 - 13/11/2026: FG 0028-46350, 46375, 46473 y NG 0032-5503, 0028-10240 (faltantes) en `Cargado DIS 13-11-2026.csv`.
+- **No hace falta sesión en DISTRIBUIDORA**: en la FG se elige **Sucursal DISTRIBUIDORA** antes del proveedor (indicación del
+  usuario, 24/11/2026). Declaraciones de ventas (DV): aclarar en la descripción que es **baja de consignación**, p. ej.
+  `Baja de consignación - Declaración de ventas junio 2026 (DV0626). 24 ej. 376.300,00 06/07/2026 15/08/2026`
+  (FG B 0028-45072, cargada el 24/11/2026; venc. 15/08/2026, quedó pendiente).
+- 20/11/2026: NG 0028-10241 (13/11, $253.755,20, "Error de facturación", precio octubre de la FB 0028-46375) y NG 0032-5545 (18/11, $10.400, 8 ej., faltantes de la FB 0032-8667). Sin cargar: FG 0028-46505 (16/11, $1.022.150, 37 ej., remito 20-000186854).
+- **Resumen de cuenta y pago mensual**: Mariano Fucile (fucilemariano@yahoo.com.ar) manda cerca del día 13 "Resumen de cuenta
+  Planeta" con dos PDF `Resumen<mm-aa>.PDF` (uno por cuenta; el de 1006187 dice "(DISTRIBUIDORA)"). Se paga el día 15.
+  Verificar que todo lo del mes esté cargado (Facturas de compra y Créditos, PLA, sucursal DISTRIBUIDORA) y armar la OP:
+  Compras > Órdenes de Pago/Recibos > ícono **OP**, proveedor `PLA` + **Enter** (Tab no lo toma). La lista de débitos trae
+  todas las sucursales; seleccionar una fila y **Agregar** (la siguiente queda seleccionada). Dejarla abierta si el usuario no da
+  la forma de pago.
+- 20/11/2026: faltaban FG 0028-45479, 45537, 45547, 45563 y NG 9920, 9943, 9980, 10001 (agosto) → cargadas
+  (`Cargado DIS 20-11-2026.csv`). OP 4949 (vto. noviembre, $6.472.000) guardada **sin asignar pagos** (Fierro lo permite: estado
+  "Sin asignar pagos"). Cuando el usuario paga: Órdenes de pago/Recibos > buscar la OP > ícono **$** "Asignar la forma de pago a la Orden de Pago".
+- 25/11/2026 (contra el resumen 1006187 del 13/11): faltaban las FG de saldos 0032 de julio, que no tenían cargadas sus cuotas →
+  cargadas FG B 0032-8412 (20/07, $637.000, 490 ej., remito 22-000001336), 8413 ($627.900, 483 ej., rem. 1337), 8414 ($897.000,
+  690 ej., rem. 1338), 8561 (24/07, $995.800, 766 ej., rem. 1344), 8562 ($1.296.100, 997 ej., rem. 1345), todas vto 15/11 y
+  descripción "saldos, cuotas 15/11 15/12 15/01 15/02", y NG 0032-5160 (14/08, $421.200, 324 ej., Faltantes de la FB 8562).
+  PDFs en `facturas/planeta/dis_2511/`. La FG 0028-46505 (16/11) no figura en ese resumen.
+- 01/12/2026 (resumen 6187 del 1/12, `~/Descargas/UMSF6A (33).PDF`): cargadas FG B 0028-46505, 46527, 46558, 46559, 46584
+  y NG B 0032-5114, 5159, 5183, 5244, 5260 (faltantes de ago/sep sobre FB 8412/8414/8413/8561/8410; PDFs en `facturas/planeta/dis_0112/`,
+  detalle en `Cargado DIS 01-12-2026.csv`). **RC 1332** de Planeta (28/09, $7.000.000 en dos e-cheques Galicia de $3,5 M, "cancela vto.
+  noviembre y a cuenta diciembre") **no está en Fierro**: con él Planeta canceló la cuota de noviembre de los saldos 0032 (8410 4,9 M, 8412,
+  8413, 8414, 8561, 8562 = $6.013.450) y le quedan $986.550 a cuenta. RC 1403+1407 ($6.563.000) = OP 4949 ($6.472.000) + $91.000 que
+  Planeta tiene a favor (los cheques de la OP 4949 suman $4.882.000 en Fierro y $4.973.000 en el RC 1403).
+  **OP 4985 de conciliación 6187** armada y **sin guardar** en :7: FG 45072 (376.300), cuotas nov. de 8410/8412/8413/8414/8561/8562
+  (parciales, 6.013.450) y créditos OP 4339 (58.259,60), OP 4698 (18.500), OP 4897 (3.101.550). Importe $3.211.440,40. Fuera: FG 8577 (ver arriba).
+  **OP 4897 = RC 1330** de Planeta (22/09, 6187, mismos e-cheques 51 y 6600075 + transferencia 2.085.550), "cancela vencimiento agosto":
+  Planeta ya la imputó (entre otras, a la FG 45072). Otros recibos 6187 sin OP en DISTRIBUIDORA: RC 1334 (28/09, $3.035.150, a cuenta sept.)
+  y RC 1338 (29/09, $2.527.050, cancela sept.; igual a la transferencia de la OP 4915, cargada en LIBRERIA). PDFs en `facturas/planeta/recibos/`.
+  **Facturas 6187 de mayo-junio 2026 que no estaban en Fierro**, cargadas el 01/12/2026 como FG B en DISTRIBUIDORA (pendientes; PDFs en `facturas/planeta/jun2026/`, detalle en `Cargado DIS 01-12-2026 jun.csv`):
+  vto 15/07: 0028-44719 ($498.750), 44844 ($174.500); vto agosto: 44702 ($1.346.900), 44704 ($966.000), 44867 ($149.500,
+  vto 24/08) → pagadas con RC 1330/OP 4897; vto 15/09: 44712 ($670.500), 44848 ($1.605.550), 44868 ($759.100), 44945
+  ($1.654.400), 44953 ($436.800) = $5.126.350 → pagadas con RC 1334 + 1338 ($5.562.200; $435.850 sin explicar). La 44795
+  (6187, $282.500) está cargada por error en LIBRERIA (FC C 00000-00044795, Cancelada). La 44874 es de la 5707 (bien).
 
 ## Facturas de Planeta (SINLI) en LIBRERIA
 
@@ -271,10 +319,60 @@ Método acordado con el usuario (comando `/reposicion`):
   desde el PDF con `pdftotext`).
 - Pendiente (13/11/2026): FC B 00028-00046456 (12/11, $5.980.245, 286 ej.), declaración de ventas del PB 8684 (rotulada
   "DV0926" igual que la 46099, pero es otra). Esperar el mensaje SINLI y cargarla en LIBRERIA.
-- 11/11/2026: FC B 00028-00046338 (05/11, $1.172.500, SINLI). Sin cargar 0028-46331 (remito 20-000186290) y
-  0028-46382 (remito 20-000186584): remitos no ingresados.
+- 11/11/2026: FC B 00028-00046338 (05/11, $1.172.500, SINLI). 0028-46331 y 46382 quedaron sin cargar hasta que entraron
+  sus remitos (ver abajo).
+- **Factura en firme sobre remito ya ingresado** (30/11/2026): Compras > Facturas > ícono FC, **Sucursal LIBRERIA**, `PLA` + Tab
+  → bandeja SINLI → **Cancelar** (las firmes no vienen) → Tipo **Firme** (recién ahí se habilita) → Ventana Activa > **Agregar
+  remito** (Ctrl+R) → **doble clic** en el remito (el botón Aceptar no responde). Trae renglones, precios y 50 % del remito.
+  **Comparar el total con el PDF**: el remito puede traer precios viejos; corregir el Precio en la celda (doble clic, Ctrl+A,
+  valor, Enter) y al aviso de LISTA MOSTRADOR contestar No (subas: consultar). Después letra B, número, fecha y vencimiento del
+  PDF, Formas de Pago → cuenta corriente, Aceptar → Sí. El remito queda "Cerrado".
+  Así se cargaron FC B 00028-00046382 (06/11, vto 15/01/2027, $177.300, 4 ej., RE 186584) y FC B 00028-00046331 (04/11, vto
+  15/01/2027, $2.668.050, 99 ej., 73 renglones, RE 186290, depósito Sucursal3). En la 46331 el remito traía No hay padres
+  perfectos a $36.900 (factura $40.900) y El hombre que nunca existió a $42.900 (factura $45.900): corregidos en la factura;
+  con el ok del usuario se subió la LISTA MOSTRADOR a $40.900 y $45.900 (importación desde archivo,
+  `importaciones/precios_lm_46331_30-11-26.csv`).
 - 5/11/2026: FC B 00028-00046099 (13/10, $4.697.445,00, 242 ej.) y FC B 00028-00046234 (28/10, $2.274.600,00,
   108 ej., generó crédito CD 523, saldo $2.118.000). La 00028-00045701 ya estaba.
+- **Resumen de cuenta 1005707 y OP** (mismo mail de Mariano Fucile que el de DIS; el PDF sin "(DISTRIBUIDORA)"). Tiene dos
+  partes: LIB.TRADICIONAL (cierre 15) y NUEVOS NEGOCIOS (saldos 0032, **en cuotas**, cierre 20: la misma factura se repite
+  en cada período; se paga con **Pago parcial** por la suma de las cuotas vencidas). OP con Sucursal LIBRERIA, `PLA` + Enter.
+  Para encontrar filas en la lista de débitos: clic en una fila y bajar con Down (la rueda saltea filas).
+  25/11/2026: OP 4970 (borrada y rehecha como **OP 4971**, ver abajo) sin asignar pagos, $7.266.495 (FC 46099 4.697.445; FR 8411 parcial 1.956.250; FR 8415 parcial
+  397.800; FC 8445 225.000; NG 5487 −10.000). El resumen pedía $7.298.195: faltan en Fierro FC 32-8577 y NC 28-10181,
+  32-5474, 32-5475, 32-5488, 32-5489; la 8445 tiene aplicado nuestro CD 513 ($90.000) que Planeta no reconoce.
+  Ese día se cargaron (Sucursal LIBRERIA, `PLA` + Tab): **NC con sus libros** (ícono NC, a mano; el usuario pidió que en
+  LIBRERIA las NC vayan **tal como vienen**, no como NG): 28-10181 (22/10, $27.350, devolución 155862; Fierro la vinculó a
+  nuestro CD 520), 32-5488 ($12.500, 5 ej.) y 32-5489 ($2.500, 1 ej.) (03/11, "Derecho devolución" a $2.500; se les quitó la
+  autoasignación al CD 523, que es otra cosa). Como **NG** (no traen libros, "DIFERENCIA DE PRECIO"): 32-5474 (29/10,
+  $122.400, FB 8445) y 32-5475 (29/10, $1.804.800, FB 8411). PDFs en `facturas/planeta/lib_2511/`. **FC 32-8577**
+  (24/07, $475.800, 366 ej., saldos, remito 22-000001361): **no falta**. Planeta la facturó por error a la cuenta 5707
+  (LIBRERIA) siendo de DISTRIBUIDORA; criterio acordado: está cargada como **FG B 00032-00008577 en sucursal DISTRIBUIDORA**
+  (pendiente) y se cuenta como deuda de la 6187, aunque figure en el resumen de la 5707. No pagarla en la OP de LIBRERIA ni
+  reclamar su remito. Una OP guardada no se puede modificar (solo eliminar y rehacer).
+  **OP 4971** (25/11, sin asignar pagos, **$7.123.445**): la 4970 + NC 10181 (saldo $5.650: el resto ya compensó nuestros
+  CD 520 y 516), NG 5474, NC 5488 y 5489. Contra los $7.298.195 del resumen faltan $174.750 = cuota FC 8577 118.950 +
+  CD 513 90.000 − parte de la 10181 ya usada 21.700 − RC 1380 12.500.
+  La 4971 se reemplazó por **OP 4980** (27/11, $7.123.445, transferencia Galicia): FC 46099, FR 8411 1.956.250, FR 8415
+  **198.900**, FC 8445 225.000, NG 5487, NG 5474 y $178.250 a cuenta (sin NC 10181/5488/5489). Resumen del 30/11
+  (`~/Descargas/UMSF6A (32).PDF`): Planeta lo tomó como RC 1416 y lo aplicó a 46099 + cuotas oct y nov de 8411/8415 +
+  $111.800 de diciembre (cuadra con 7.123.445 usando la NC 10181). Sigue reclamando 8445 $315.000 (la cuota de la 8577 se paga por DISTRIBUIDORA, ver arriba). Nuevas: FC 28-46550
+  (24/11, $62.350) y 28-46608 (27/11, $213.550).
+  30/11/2026: cargadas por SINLI (sesión en La Mandrágora, **Sucursal LIBRERIA** elegida en la FC antes de `PLA` + Tab;
+  funciona igual que logueado en LIBRERIA) FC B 28-46550 (24/11, vto 15/01/2027, $62.350, 3 ej., "liquidación por pérdida de
+  derechos") y FC B 28-46608 (27/11, vto 15/03/2027, $213.550, 9 ej., "material solicitado en devolución no devuelto"), tipo Baja
+  Consignación, cuenta corriente; precios: No a las 5 bajas. No hubo aviso de "ítems no asignados". PDFs en
+  `facturas/planeta/lib_3011/`. Paquete **"Libros de facturas de baja ingresadas el 30-11-26"** (Pasaje a firme, 8 líneas,
+  12 ej., PVP $551.800) importado de `importaciones/paquete_bajas_30-11-26.csv`.
+- **OP 4983 de conciliación 5707** (30/11/2026, LIBRERIA, armada y **sin guardar**, para que el usuario la cierre con otros
+  pagos): lo pendiente en Fierro pero saldado según el resumen del 30/11. Débitos FC C 39941, 41234, 41281, 7550, 7623, 42013,
+  42581, 7866, 44795, FG C 45336 y FR 8415 parcial 198.900; créditos OP 4625, 4677, 4715, 4980 (178.250), NC 10181, 5488,
+  5489. Importe $3.713.545,03. Fuera: lo que Planeta sigue reclamando (8597, 8411, 46234, 46338, 46331, 46382, 46456, 46550,
+  46608, NG 5475) y todo lo de DISTRIBUIDORA (OP 4339, 4698, 4897; se concilia aparte).
+- **Corregir el número de un crédito guardado**: Compras > Créditos, seleccionarlo y Ventana Activa > **Modificar número de
+  crédito** (Ctrl+J); escribir `00032-00005168` y Aceptar. Mantiene los vínculos (CD, CR, asignación a facturas). 30/11/2026:
+  la NC B 0032-5168 (19/08, $120.000, 48 ej., faltantes de la FB 8411) estaba cargada como "NC B 00032-00008411" (el número
+  de "Comprobantes asociados"); corregida. Sigue vinculada a CD 507 y CR 664.
 
 ## Remitos de consignación de Planeta, PRH y Santillana: LIBRERIA → La Mandrágora
 
@@ -297,6 +395,9 @@ eligiendo Sucursal y Depósito en cada remito (no hace falta loguearse en LIBRER
 - En los remitos de compra, **Enter en Cantidad agrega el renglón y abre "¿guardar?"**: usar el botón Agregar.
 - 10/11/2026: RE 00014-00186011 (Planeta, 27/10, 50 ej. 9786310200217 LA HORA ANTES DEL ALBA) recargado en LIBRERIA →
   RE venta 1-1855 a mandrag → RE compra 00001-00001855 de OS en La Mandrágora.
+- 03/12/2026: RE 00030-00706853 (PRH/`SUD`, 28/11, LIBRERIA, 327 ej., 20 renglones, libros de Lyna) → RE venta 1-1861 a
+  mandrag → RE compra 00001-00001861 de OS en La Mandrágora. Renglones importados en los dos remitos con Ventana Activa >
+  Importar documento desde CSV (Excel, línea 2, Código col. 1 ISBN, Cantidad col. 2), `importaciones/reconsig_prh_706853.csv`.
 
 ## Libros duplicados (mismo ISBN y mismo carácter)
 
@@ -318,6 +419,39 @@ eligiendo Sucursal y Depósito en cada remito (no hace falta loguearse en LIBRER
   ficha en "Selección de libros" (el detalle muestra el código interno). Aunque se seleccionen varias, Aceptar agrega
   **solo una**: repetir por ficha. Al guardar, Fierro exige elegir un tipo de paquete.
 
+## Facturas de Riverside (RIV) en La Mandrágora
+
+- Llega un resumen "Pendientes de imputación de ventas" (PDF de Riverside Agency): FVF = factura en firme, FVC = de
+  consignación (en Fierro: tipo **Baja Consignación**). Todo se carga en La Mandrágora y viene por **SINLI**.
+- Compras > Facturas > ícono **FC**, proveedor `RIV` + Tab → bandeja SINLI → elegir "Factura B0027000xxxxx" → Aceptar.
+  Fierro trae los renglones de a poco: esperar a que termine y comparar el total con el resumen.
+- Precios de LISTA MOSTRADOR: **No a las bajas, Sí a las subas** (criterio del usuario, 24/11/2026).
+- Revisar que todos los renglones tengan RE verde (y PB verde en las de consignación). Corregir **letra B** (SINLI pone C)
+  y **vencimiento = el del resumen**. Formas de Pago → "Ingresar pago de cuenta corriente". Aceptar → aviso de precio
+  distinto al del pedido de baja: Sí → guardar: Sí → marcar mensaje procesado: Sí.
+- 24/11/2026: cargadas FC B 0027-32003, 32127, 32204, 32380, 32383, 32502, 32731 (firme) y 32563, 32704 (baja consig.).
+  En SINLI quedan sin cargar 32097 (22/09), 32479 (03/11) y 32713 (12/11), que no figuran en el resumen.
+
+## Feria Avellaneda = proveedor Almar (`alm`), La Mandrágora
+
+- LIBROS ALMAR SRL (CUIT 30-71785379-9) manda "Resumen de cuenta" en xls con dos solapas: cuenta 3282 COOP LA MANDRAGORA
+  (remito de consignación 0001-00001478 = en Fierro **RE 05000-00260725**, 26/07/2025, 743 ej.) y cuenta 1225824 OSVALDO
+  SHCOLER (remito 0001-00001533, **no está en Fierro**). Libros infantiles a $2.000/3.500/4.000/4.900 con 20 % de descuento.
+- Facturas = **Baja Consignación** en La Mandrágora: Compras > Facturas > FC, `alm` + Tab, tipo Baja Consignación, renglones
+  importados del CSV (`almar_parse.py <pdf>` saca los renglones; el PDF trae original/duplicado/triplicado), letra B,
+  número, fecha y vencimiento = fecha de la factura, cuenta corriente. Precios: **Nunca** (bajan de $5.000 a $2.000).
+  Avisos: "pasaje a firme" → Continuar/Crear paquete; precio distinto al del pedido de baja → Sí.
+- 01/12/2026: cargada FC B 00004-00002036 ($62.960, 31 ej.; 1 Tres cerditos pasó a firme). La 5095 (07/08/2026, $669.280,
+  338 ej.) facturaba 13 Dina en la ciudad (9786078524815) y el remito tenía 12 pendientes: con el OK del usuario ("la
+  diferencia es menor") se contestó **Sí** al aviso de crédito → guardada, CD 528 $1.600 "Error de facturación", saldo
+  $667.680; paquete "FC B 00004-00005095 (Prov: alm)…" (Pasaje a firme, 78 ej., 19 renglones). "Crear paquete" crea el
+  paquete aunque después se cancele el guardado (quedó uno duplicado). Sin cargar (no hay remito 1533): 1965, 1979,
+  2032 y 5096 de la cuenta Osvaldo Shcoler ($1.016.320).
+- Pagos: OP 4429 (FC 1957), OP 4590 (FC 2006 + 1978) y **OP 4919** ($1.000.000, transferencia MP 01/10/2026) que estaba
+  "A cuenta". Se aplicó con la **OP 4985** de compensación (01/12/2026, importe $0, sin forma de pago): débitos 2031, 2036,
+  2052, 2050, 5031 y 5095 parcial $617.360, crédito OP 4919. Queda pendiente la 5095 por **$50.320** (cuenta Coop).
+  Para aplicar un pago "a cuenta": nueva OP, agregar la OP vieja de la lista de débitos junto con las facturas.
+
 ## Imprenta de ediciones propias (GRAFICA LAF)
 
 - Criterio del usuario (12/11/2026): las facturas de imprenta van como **proveedor normal** en Compras > Facturas >
@@ -335,6 +469,11 @@ eligiendo Sucursal y Depósito en cada remito (no hace falta loguearse en LIBRER
 Si otra sesión está usando `:5`, se puede abrir `:6` (Xephyr con título "Fierro (Claude 2)" + `/opt/bin/fierro`) y
 manejarla con `CU_DISPLAY=:6 python3 -I cu.py …`. El usuario tiene que iniciar sesión ahí. Si las teclas no entran o
 el menú muestra letras subrayadas, quedó **Alt trabada**: soltarla con XTest (keycode 64, presionar y soltar).
+
+## Comisiones mensuales (cron de la PC)
+- `comisiones_mensual.sh` (crontab `0 1 10 * *`) corre `claude -p` con `prompt_comisiones_mensual.md`: comisiones de
+  Male y Lautaro del mes anterior desde el Reporte de ventas (solo consulta) → `comisiones/comisiones_<mes>.xlsx` y
+  `RESUMEN_comisiones_<mes>.md`. Manual: `./comisiones_mensual.sh 2026-11`. Primera corrida: 10/12/2026 (sin probar).
 
 ## Carpetas
 

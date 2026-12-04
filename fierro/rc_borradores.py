@@ -13,6 +13,7 @@ Uso:  python3 -I rc_borradores.py [--probar] [--enviar] [--etiqueta "Facturas de
 import email
 import email.policy
 import imaplib
+import mimetypes
 import re
 import smtplib
 import sys
@@ -30,13 +31,9 @@ RC_MAIL = "rcquilmes@hotmail.com"
 # Id de Gmail del mail de RC (hex, como lo muestra la API) → factura y texto de la respuesta.
 RESPUESTAS = [
     # Id None = mail nuevo (no respuesta), con el asunto del 4.º elemento; 5.º opcional = destinatario (por defecto RC,
-    # y si es otro va con copia a RC). El 2.º elemento puede ser un PDF o una lista de PDFs.
-    ("1a1f611a4bab1cf6", Path.home() / "fierro-claude" / "facturas" / "rc" / "Manuel Bujan Factura 14-00000465.pdf",
-     "Ricardo:\nTe adjunto la factura FG 14-00000465 de Manuel Buján por $ 357.597,00.\nAbrazo\nOsvaldo\n"),
-    ("1a1f60f942d4ff81", Path.home() / "fierro-claude" / "facturas" / "rc" / "Bardini Factura 14-00000466.pdf",
-     "Ricardo:\nTe adjunto la factura FG 14-00000466 de Bardini Gabriel Oscar por $ 455.455,00.\nAbrazo\nOsvaldo\n"),
-    ("1a1f60de1ab35649", Path.home() / "fierro-claude" / "facturas" / "rc" / "Massarino Factura 14-00000467.pdf",
-     "Ricardo:\nTe adjunto la factura FG 14-00000467 de Sergio Marcelo Massarino por $ 191.640,00.\nAbrazo\nOsvaldo\n"),
+    # y si es otro va con copia a RC). El 2.º elemento puede ser un archivo o una lista (PDF, xlsx…).
+    ("1a238459c262ca20", Path.home() / "fierro-claude" / "facturas" / "rc" / "Arenas Factura 14-00000472.pdf",
+     "Ricardo:\nTe adjunto la factura FG 14-00000472 de Cristian Arenas (Ludditas) por $ 560.340,00.\nAbrazo\nOsvaldo\n"),
 ]
 
 
@@ -125,7 +122,8 @@ def main():
         r.set_content(cuerpo)
         pdfs = pdf if isinstance(pdf, list) else [pdf]
         for x in pdfs:
-            r.add_attachment(x.read_bytes(), maintype="application", subtype="pdf", filename=x.name)
+            tipo = (mimetypes.guess_type(x.name)[0] or "application/octet-stream").split("/")
+            r.add_attachment(x.read_bytes(), maintype=tipo[0], subtype=tipo[1], filename=x.name)
 
         print(f"{'(prueba) ' if probar else ''}→ {r['To']} | {r['Subject']} | adjuntos " + ", ".join(f"{x.name} ({x.stat().st_size // 1024} KB)" for x in pdfs))
         if probar:
