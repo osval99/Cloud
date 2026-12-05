@@ -31,8 +31,8 @@ PWA de metrónomo configurable. HTML + JS puro, sin dependencias ni build (misma
 - Deploy de GitHub Pages: "success"; la URL pública no se pudo abrir desde la sesión (proxy).
 
 ## Dónde se usa
-- **Público (para terceros, sin barra de Claude):** https://osval99.github.io/metronomo/
-  Servido por GitHub Pages desde el repo público `osval99/metronomo` (rama `main`, raíz),
+- **Público (para terceros, sin barra de Claude):** https://osval99.github.io/Metronomo/
+  Servido por GitHub Pages desde el repo público `osval99/Metronomo` (con M mayúscula: la URL de Pages distingue mayúsculas) (rama `main`, raíz),
   que contiene una copia de `index.html`, `manifest.json`, `sw.js`, `icon.svg` + README.
   Se usó un repo aparte para no exponer el resto de `Cloud` por Pages.
   Al cambiar la app aquí, copiar los archivos a ese repo y hacer push a `main` (Pages se redespliega solo).
