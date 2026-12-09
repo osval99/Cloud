@@ -93,6 +93,11 @@ Método acordado con el usuario (comando `/reposicion`):
   `reposicion.py` → `pedidos/reposicion_<prov>_<fecha>_detalle.xlsx` y con `--paquete` crea el paquete (tipo Grupos).
   Santillana (47 títulos) tardó 19 s. Primera prueba: paquete **24726** "Reposición Santillana 09-12-2026 (v2)"
   (20 títulos, 52 ej.); el 24725 es la versión vieja (por ejemplares).
+- **Pedido a partir del paquete**: Compras > Pedidos > Pedidos > Ctrl+N, proveedor + Tab, Tipo, Ventana Activa >
+  **Agregar paquete** (tildar "Los últimos días" + nombre, Buscar, elegir, Aceptar) → **"Solo cantidades"** (precios del
+  proveedor). **Planeta (`PLA`), PRH (`SUD`) y Santillana (`san`/`gs`) se piden con Sucursal LIBRERIA** (CUIT OS),
+  porque después se reconsignan a La Mandrágora (ver "Remitos de consignación… LIBRERIA → La Mandrágora"); el resto, La
+  Mandrágora. Corrección del usuario, 09/12/2026.
 - Con exportación de pantalla: `python3 -I reposicion.py exportaciones/<archivo>.csv --desde dd/mm/aaaa --hasta dd/mm/aaaa`
   (sin columna Operaciones cuenta ejemplares).
 
