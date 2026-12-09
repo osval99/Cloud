@@ -482,6 +482,35 @@ eligiendo Sucursal y Depósito en cada remito (no hace falta loguearse en LIBRER
   2052, 2050, 5031 y 5095 parcial $617.360, crédito OP 4919. Queda pendiente la 5095 por **$50.320** (cuenta Coop).
   Para aplicar un pago "a cuenta": nueva OP, agregar la OP vieja de la lista de débitos junto con las facturas.
 
+## Facturas de Santillana (Business@Mail) en LIBRERIA
+
+- Llegan a mandrake.dis como "Documentos pendientes de leer de Ediciones Santillana S.A. (AR.20137882214.000)" desde
+  notificaciones@businessmail.net. El link del mail entra directo al portal Edicom (ediwin.edicomgroup.com, carpeta
+  Recibidos), sin clave: el parámetro `pa` del link es el token (`tokena`).
+- Lista: POST `/api/documents/getDocumentsHeaders?page=0&size=100&folder=24765863` (REFERENCIA = `06` FC B / `08` NC B +
+  `0019` + número; `xdoc.BM_ESTADO` NOT = sin leer). PDF: POST `/api/documents/print/export` con `{list:[{id:UUID,report:
+  {name:'PRISA_ARG/SANTILLANA/LISTADO_XML_COMPROBANTE_AFIP_NEW_LANZADOR',xpath:'ASPBM01/EDIWIN/DOMINIOS/BUSINESSMAIL/
+  INFORMES/PRISA_ARG/SANTILLANA/'}}],config:{filename:'@REFERENCIA',imprimirAgrupado:2,reportGeneration:'download',
+  enabled:true},volumeId:'100',securityAccessCode:null,base64:true}` → `content` en base64.
+- **Descargas desde el navegador integrado abren un "Guardar como" en el escritorio del usuario** (cu.py no puede clicar
+  fuera de Fierro): bajar todo junto (un ZIP) o, mejor, pedir los PDF por la API y guardarlos directo en
+  `facturas/santillana/`.
+- Son **liquidaciones de consignación** → Compras > Facturas > FC, **Sucursal LIBRERIA** primero, `san` + Tab (no vienen
+  por SINLI), tipo **Baja Consignación**, letra B, número `00019-…`, fecha y vencimiento (= fecha + 10) del PDF, cuenta
+  corriente. Modelo: FC B 00019-00118106.
+- Renglones: el código de artículo de Santillana (8 dígitos, 61…) está como **código de proveedor** en la ficha
+  (`book search --filter provider_code=61071774`); los que no, buscarlos en los remitos de consignación de `san`.
+  CSV ISBN/Cant/Precio/Descuento → Importar documento desde CSV (Excel, línea 2, Cantidad 2, Código 1 ISBN, Precio 3,
+  Descuento 4, decimal "."). Precios de LISTA MOSTRADOR: **Nunca** (los de la factura son viejos).
+- ISBN con ficha LINEA y gemela USADO (no son duplicadas: distinto carácter): el importador las rechaza. Apagar
+  **Ventana Activa > Buscar usados** (ícono U, Ctrl+Alt+U) en la factura y agregarlas a mano (ISBN + Enter toma la LINEA).
+- Aviso "precio distinto al liquidado en el pedido de baja" → Sí. **Solo cargar si todos los renglones tienen RE verde**
+  (remito ingresado); si no, cancelar y avisar.
+- 09/12/2026: cargadas FC B 00019-00118489 ($271.433,50), 118525 ($219.625), 118606 ($75.140), 118799 ($193.775), 118851
+  ($182.875), 119024 ($816.400), 119169 ($451.490). **Sin cargar 00019-00119442** (26/11/2026, $2.942.225, 155 ej.,
+  vto 06/12/2026): sus remitos Santillana 2140608225–2140608237 no están en Fierro (el último remito `san` es
+  00001-00316959 del 08/07/2026). PDFs y CSV en `facturas/santillana/`.
+
 ## Imprenta de ediciones propias (GRAFICA LAF)
 
 - Criterio del usuario (12/11/2026): las facturas de imprenta van como **proveedor normal** en Compras > Facturas >
