@@ -19,7 +19,7 @@ python3 -I reposicion_cli.py --desde dd/mm/aaaa --hasta dd/mm/aaaa [--proveedor 
 - Si fierro-cli dice que falta sesión o la clave es inválida: pedirle al usuario `/opt/bin/fierro-cli config login`
   (nunca escribir la clave).
 - El script: trae libros LINEA vendidos en La Mandrágora, cuenta **operaciones** (días distintos con venta), descuenta
-  solo lo pendiente de pedidos **enviados** (nota "Enviado el…") de los últimos 30 días, aplica **mínimo 2 si no hay stock**, corre `reposicion.py` y deja
+  solo lo pendiente de pedidos **enviados** (nota "Enviado el…") de los últimos 30 días y **sin ninguna entrega**, aplica **mínimo 2 si no hay stock**, corre `reposicion.py` y deja
   `pedidos/reposicion_<prov>_<fecha>_detalle.xlsx` y `…_resumen.xlsx`. Con `--paquete` crea el paquete
   "Reposición <prov> <fecha>" (tipo Grupos). Los paquetes se crean sin preguntar.
 
