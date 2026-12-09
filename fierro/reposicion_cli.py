@@ -4,7 +4,7 @@
 Trae los libros LINEA vendidos en La Mandrágora en el período (opcionalmente de uno o más
 proveedores principales), con stock, ventas, días con stock y cantidad pedida; cuenta las
 operaciones de venta (días distintos con salida por factura) de los libros con 2 o más ventas;
-descarta la cantidad pedida de pedidos de hace más de --pedidos-dias; arma un CSV con las
+descuenta solo lo pendiente de pedidos enviados (nota "Enviado el…") de los últimos --pedidos-dias; arma un CSV con las
 columnas de la vista "Reposicion" y llama a reposicion.py. Con --paquete crea además un paquete
 (tipo Grupos) con lo que hay que pedir.
 
@@ -48,13 +48,35 @@ def operaciones(book_id, d0, d1, suc):
     return len({m["date"] for m in d["items"]})
 
 
+def pedido_enviado(d0, d1, suc):
+    """Cantidad pendiente por libro en pedidos pendientes de la sucursal entre d0 y d1 que se mandaron al proveedor
+    (Fierro les deja la nota "Enviado el dd-mm-aaaa" al mandarlos por mail; los que no la tienen no se descuentan)."""
+    pend, offset = {}, 0
+    while True:
+        d = cli("buy", "order", "search", "--filter", f"date={d0}..{d1}", "--filter", f"sucursal={suc}",
+                "--with-object", "--limit", "200", "--offset", str(offset))
+        for o in d["items"]:
+            if o["status"] != 0 or not any("Enviado" in (n.get("body") or "") for n in o.get("notes") or []):
+                continue
+            for it in o["items"]:
+                if it["product"].get("entity") != "book" or it.get("status", 0) != 0:
+                    continue
+                q = (it["quantity"] - sum(r["quantity"] for r in it.get("assignedRemits") or [])
+                     - sum(t.get("quantity", 0) for t in it.get("assignedStockTransfers") or []))
+                if q > 0:
+                    pend[it["product"]["id"]] = pend.get(it["product"]["id"], 0) + q
+        if not d.get("next_offset"):
+            return pend
+        offset = d["next_offset"]
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--desde", required=True)
     ap.add_argument("--hasta", required=True)
     ap.add_argument("--proveedor", action="append", default=[], help="código de proveedor principal (repetible)")
     ap.add_argument("--sucursal", default="SUC3")
-    ap.add_argument("--pedidos-dias", type=int, default=30, help="solo se descuenta lo pedido en los últimos N días")
+    ap.add_argument("--pedidos-dias", type=int, default=30, help="solo se descuenta lo pedido y enviado en los últimos N días")
     ap.add_argument("--paquete", action="store_true", help="crear el paquete con lo que hay que pedir")
     a = ap.parse_args()
     d0, d1 = (datetime.strptime(x, "%d/%m/%Y").date() for x in (a.desde, a.hasta))
@@ -72,7 +94,7 @@ if __name__ == "__main__":
     multi = [x for x in libros if (x["sales_between_dates"] or 0) >= 2]
     with ThreadPoolExecutor(6) as ex:
         ops = dict(zip([x["id"] for x in multi], ex.map(lambda x: operaciones(x["id"], d0, d1, a.sucursal), multi)))
-    limite = d1 - timedelta(days=a.pedidos_dias)
+    enviados = pedido_enviado(d1 - timedelta(days=a.pedidos_dias), d1, a.sucursal)
     nombre = "_".join(a.proveedor) or "todos"
     csv_path = os.path.join(TRABAJO, "exportaciones", f"reposicion_cli_{nombre}_{d1:%Y-%m-%d}.csv")
     with open(csv_path, "w", newline="", encoding="utf-8") as fh:
@@ -82,11 +104,11 @@ if __name__ == "__main__":
                     "Pedido sin descontar", "Fecha últ. pedido", "Consignado", "Fecha últ. venta", "Carácter"])
         for x in libros:
             ped, f = x["ordered_quantity_this_suc"] or 0, x["last_order_date_this_suc"]
-            viejo = bool(ped and f and datetime.strptime(f, "%d-%m-%Y").date() < limite)
+            env = min(enviados.get(x["id"], 0), ped) if ped > 0 else 0
             w.writerow([x["id"], x["isbn"], x["title"], x["author"], x["editorial"], x["main_provider"],
                         str(precios.get(x["id"], 0)).replace(".", ","), x["stock_sucursal"], x["sales_between_dates"],
-                        ops.get(x["id"], ""), x["stock_available_days_between_dates"], 0 if viejo else ped,
-                        ped if viejo else "", f or "", x["consigned_this_suc"], x["last_sale_date"] or "", x["character"]])
+                        ops.get(x["id"], ""), x["stock_available_days_between_dates"], env,
+                        (ped - env) or "", f or "", x["consigned_this_suc"], x["last_sale_date"] or "", x["character"]])
     salida = os.path.join(TRABAJO, "pedidos", f"reposicion_{nombre}_{d1:%d-%m-%Y}")
     subprocess.run([sys.executable, "-I", os.path.join(DIR, "reposicion.py"), csv_path, "--desde", a.desde,
                     "--hasta", a.hasta, "--salida", salida], check=True)
