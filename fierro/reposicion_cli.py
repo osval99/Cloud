@@ -91,7 +91,7 @@ if __name__ == "__main__":
     subprocess.run([sys.executable, "-I", os.path.join(DIR, "reposicion.py"), csv_path, "--desde", a.desde,
                     "--hasta", a.hasta, "--salida", salida], check=True)
     if a.paquete:
-        ids = {x["isbn"]: x["id"] for x in libros}
+        ids = {str(x["isbn"]): x["id"] for x in libros}  # el CSV guarda str() del ISBN (a veces es una lista)
         items = [{"product": ids[r["ISBN"]], "quantity": int(float(r["A pedir"])), "price": precios[ids[r["ISBN"]]]}
                  for r in csv.DictReader(open(f"{salida}_detalle.csv", encoding="utf-8")) if float(r["A pedir"]) > 0]
         tmp = os.path.join("/tmp", f"paquete_{nombre}.json")
