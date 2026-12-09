@@ -82,9 +82,19 @@ Método acordado con el usuario (comando `/reposicion`):
 - Velocidad real = ventas ÷ días con stock. **Curva de confianza** (sin topes fijos; el usuario rechazó el tope "2× ventas"): confianza = días con stock ÷ (días con stock + 15); velocidad usada = confianza × real + (1 − confianza) × ventas ÷ días del período.
 - Necesidad = velocidad usada × (**90 días de cobertura** + **10 de demora**). La demora es un supuesto: confirmar si el usuario da otro valor.
 - A pedir = necesidad − stock − cantidad ya pedida. 1 venta en el período → mantener 1 ejemplar.
+- **Ventas = operaciones** (días distintos con venta), no ejemplares: un cliente que lleva 2 cuenta como 1 compra
+  (regla del usuario, 09/12/2026; Tonio y Tux, 2 ej. en una factura y 4 días con stock, daba 13 a pedir).
+- **Libro vendido y sin stock (stock ≤ 0): pedir para que queden al menos 2 ejemplares** (usuario, 09/12/2026).
+- Cantidad pedida: solo se descuenta si el último pedido es de los últimos 30 días.
 - Stock negativo (vendido sin ingresar) → usar el promedio del período y marcar "Revisar".
 - Se excluyen sin ISBN, usados, gift cards, bolsas.
-- Script: `python3 -I reposicion.py exportaciones/<archivo>.csv --desde dd/mm/aaaa --hasta dd/mm/aaaa` → `pedidos/…_detalle.xlsx` y `…_resumen.xlsx`.
+- **Con fierro-cli (preferido)**: `python3 -I reposicion_cli.py --desde dd/mm/aaaa --hasta dd/mm/aaaa [--proveedor san]
+  [--paquete]` → trae todo sin pantalla, cuenta operaciones, arma `exportaciones/reposicion_cli_…csv`, corre
+  `reposicion.py` → `pedidos/reposicion_<prov>_<fecha>_detalle.xlsx` y con `--paquete` crea el paquete (tipo Grupos).
+  Santillana (47 títulos) tardó 19 s. Primera prueba: paquete **24726** "Reposición Santillana 09-12-2026 (v2)"
+  (20 títulos, 52 ej.); el 24725 es la versión vieja (por ejemplares).
+- Con exportación de pantalla: `python3 -I reposicion.py exportaciones/<archivo>.csv --desde dd/mm/aaaa --hasta dd/mm/aaaa`
+  (sin columna Operaciones cuenta ejemplares).
 
 ## Facturas de compra de Penguin Random House
 

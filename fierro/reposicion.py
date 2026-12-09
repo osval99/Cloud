@@ -7,6 +7,8 @@ con confianza = días con stock / (días con stock + K): con pocos días con sto
 proyección se acerca al promedio del período; con muchos, a la velocidad real.
 Necesidad = velocidad usada × (días de cobertura + días de demora) + stock de seguridad.
 A pedir = necesidad − stock actual − cantidad ya pedida (redondeado hacia arriba).
+Si el CSV trae la columna "Operaciones" (reposicion_cli.py), las ventas se cuentan como días
+distintos con venta, no como ejemplares. Libros sin stock: necesidad mínima de 2 ejemplares.
 
 Uso: python3 -I reposicion.py exportaciones/<export.csv> --desde dd/mm/aaaa --hasta dd/mm/aaaa [--cobertura 90] [--demora 10]
 """
@@ -21,6 +23,7 @@ SEGURIDAD_DIAS = 0       # colchón extra en días de venta
 MIN_DIAS_CON_STOCK = 7   # con menos días la velocidad no es confiable → revisar a mano
 PERIODO_DIAS = 93        # se recalcula con --desde/--hasta
 K_CONFIANZA = 15         # días con stock en los que la confianza en la velocidad real llega al 50 %
+MIN_SIN_STOCK = 2        # libro vendido y hoy sin stock: pedir para que queden al menos 2 (usuario, 09/12/2026)
 
 
 def confianza(dias):
@@ -82,12 +85,17 @@ def calcular(rows):
     for r in rows:
         if excluir(r):
             continue
-        ventas = num(col(r, "Ventas en el periodo"))
+        ejemplares = num(col(r, "Ventas en el periodo"))
         dias = num(col(r, "Días con stock", "Dias con stock"))
         stock = num(col(r, "Stock (esta suc"))
         pedida = num(col(r, "Cant. Pedida"))
-        if ventas <= 0:
+        if ejemplares <= 0:
             continue
+        # Operaciones = días distintos con venta (columna que agrega reposicion_cli.py). Un cliente
+        # que lleva varios ejemplares cuenta como una compra: si no, con pocos días con stock la
+        # proyección se dispara (Tonio y Tux, 2 ej. en una factura → 13 a pedir; regla del 09/12/2026).
+        ops = col(r, "Operaciones")
+        ventas = min(num(ops), ejemplares) if ops.strip() else ejemplares
         estado = "ok"
         if dias <= 0:
             vel = ventas / PERIODO_DIAS
@@ -108,6 +116,8 @@ def calcular(rows):
         necesidad = vel_usada * (COBERTURA_DIAS + DEMORA_DIAS + SEGURIDAD_DIAS)
         if ventas <= 1:
             necesidad = 1.0  # una sola venta: mantener 1 ejemplar, no proyectar
+        if stock <= 0:
+            necesidad = max(necesidad, MIN_SIN_STOCK)  # sin stock: que queden al menos 2
         disponible = max(stock, 0) + pedida
         a_pedir = max(0, math.ceil(necesidad - disponible - 1e-9))
         out.append({
@@ -116,7 +126,7 @@ def calcular(rows):
             "Carácter": col(r, "Carácter", "Caracter"),
             "Precio": num(col(r, "Precio")), "Stock": stock, "Ya pedido": pedida,
             "Consignado": num(col(r, "Consignado")), "Firme": num(col(r, "Firme")),
-            "Ventas 3m": ventas, "Días con stock": dias,
+            "Ventas 3m": ejemplares, "Operaciones": ventas, "Días con stock": dias,
             "Ventas/día real": round(vel, 4),
             "Ventas/día ingenua": round(ventas / PERIODO_DIAS, 4),
             "Confianza": round(conf, 2), "Ventas/día usada": round(vel_usada, 4),
