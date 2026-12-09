@@ -50,7 +50,9 @@ def operaciones(book_id, d0, d1, suc):
 
 def pedido_enviado(d0, d1, suc):
     """Cantidad pendiente por libro en pedidos pendientes de la sucursal entre d0 y d1 que se mandaron al proveedor
-    (Fierro les deja la nota "Enviado el dd-mm-aaaa" al mandarlos por mail; los que no la tienen no se descuentan)."""
+    (Fierro les deja la nota "Enviado el dd-mm-aaaa" al mandarlos por mail; los que no la tienen no se descuentan)
+    y que todavía no tuvieron ninguna entrega: si el proveedor ya sirvió el pedido (algún remito asignado), lo que
+    faltó es que no lo tiene y no se descuenta (regla del usuario, 09/12/2026)."""
     pend, offset = {}, 0
     while True:
         d = cli("buy", "order", "search", "--filter", f"date={d0}..{d1}", "--filter", f"sucursal={suc}",
@@ -58,6 +60,8 @@ def pedido_enviado(d0, d1, suc):
         for o in d["items"]:
             if o["status"] != 0 or not any("Enviado" in (n.get("body") or "") for n in o.get("notes") or []):
                 continue
+            if any(it.get("assignedRemits") or it.get("assignedStockTransfers") for it in o["items"]):
+                continue  # ya servido: lo que falta no lo tienen
             for it in o["items"]:
                 if it["product"].get("entity") != "book" or it.get("status", 0) != 0:
                     continue

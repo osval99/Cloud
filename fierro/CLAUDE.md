@@ -86,7 +86,8 @@ Método acordado con el usuario (comando `/reposicion`):
   (regla del usuario, 09/12/2026; Tonio y Tux, 2 ej. en una factura y 4 días con stock, daba 13 a pedir).
 - **Libro vendido y sin stock (stock ≤ 0): pedir para que queden al menos 2 ejemplares** (usuario, 09/12/2026).
 - Cantidad pedida: solo se descuenta lo pendiente de pedidos **enviados** (Fierro les pone la nota "Enviado el dd-mm-aaaa"
-  al mandarlos por mail) de los últimos 30 días. Un pedido guardado y no enviado no cuenta (regla del usuario, 09/12/2026).
+  al mandarlos por mail) de los últimos 30 días **sin ninguna entrega**. Un pedido guardado y no enviado no cuenta; si ya llegó un remito del
+  pedido, lo que faltó no se descuenta (el proveedor no lo tiene). Regla del usuario, 09/12/2026.
 - Stock negativo (vendido sin ingresar) → usar el promedio del período y marcar "Revisar".
 - Se excluyen sin ISBN, usados, gift cards, bolsas.
 - **Con fierro-cli (preferido)**: `python3 -I reposicion_cli.py --desde dd/mm/aaaa --hasta dd/mm/aaaa [--proveedor san]
