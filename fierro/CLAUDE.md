@@ -17,6 +17,19 @@ Editar siempre en `Cloud/fierro/` (o por el enlace) y subir los cambios al repo.
 - **No clicar íconos de la barra sin leer antes su descripción**: en Catálogo > Libros están "Eliminar el libro seleccionado" y "Desactivar libros". Preferir los menús (Ventana Activa, etc.).
 - Solo una sesión de Claude maneja Fierro a la vez (hay una sola pantalla virtual).
 
+## fierro-cli y Cruz (Fierro 1.70.1, desde el 9/12/2026)
+
+- **`/opt/bin/fierro-cli`** consulta Fierro directo, sin pantalla. Login hecho por el usuario (`fierro-cli config login`,
+  guardado en `~/.config/fierro/config.yaml`: usuario OS, sucursal SUC3 = La Mandrágora). Skill `fierro-cli` instalada en
+  `~/.claude/skills/fierro-cli` (leer sus `references/`). **Preferirlo a `cu.py` para consultas**; para escribir solo existe
+  `packet create`, y cualquier escritura sigue necesitando el visto bueno del usuario.
+- Probado: `fierro-cli book search --identifier <ISBN> --output json` (id, stock_current, precio);
+  `book get <id> --columns 'sales_between_dates={"fromDate":"2026-11-09","toDate":"2026-12-09"}'` → `columns` (sin sucursal
+  da el total de todas); `buy bill search --identifier "B 00028-00046608"` (estado, importe). Correr con `cd /tmp`.
+- **Cruz** = chat de IA dentro de Fierro (ícono azul de la barra). Usa el Claude Code del usuario (login aparte del de Claude
+  Desktop: `~/.config/Claude/claude-code/<ver>/…/claude auth login`). "Entorno de Cruz" = solo herramientas de Fierro; por
+  debajo corre `fierro-cli` y pide aprobación para comandos que no reconoce (esas aprobaciones las da el usuario).
+
 ## Arranque: pantalla virtual dedicada
 
 Fierro se abre en una pantalla virtual propia (Xephyr `:5`, 1340×690) para no tocar el escritorio del usuario:
