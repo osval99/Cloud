@@ -535,13 +535,18 @@ manejarla con `CU_DISPLAY=:6 python3 -I cu.py …`. El usuario tiene que iniciar
 el menú muestra letras subrayadas, quedó **Alt trabada**: soltarla con XTest (keycode 64, presionar y soltar).
 
 ## Comisiones mensuales (cron de la PC)
-- `comisiones_mensual.sh` (crontab `0 1 10 * *`) corre `claude -p` con `prompt_comisiones_mensual.md`: comisiones de
-  Male y Lautaro del mes anterior desde el Reporte de ventas (solo consulta) → `comisiones/comisiones_<mes>.xlsx` y
-  `RESUMEN_comisiones_<mes>.md`. Manual: `./comisiones_mensual.sh 2026-11`. Primera corrida: 10/12/2026 con fierro-cli.
-- Male y Lautaro **no son vendedores en Fierro** (todo va "SIN VENDEDOR"): se toma el **usuario** que cargó el comprobante
-  (`Malena Richiger`, `Lautaro Gomez`): `sale bill|creditnote search --filter 'and=[{"date":"AAAA-MM-01..AAAA-MM-30"},
-  {"cancelled":false},{"transaction":{"user_name":"Lautaro Gomez"}}]' --columns amount,sale_point,client,number,salesman`.
-  Dudas abiertas en el RESUMEN de 2026-11: si cuentan las FC mayoristas (pto. 0003) y las del punto "Interno cooperativa".
+- `comisiones_mensual.sh` (crontab `0 1 10 * *`) corre **`comisiones.py`** (desde 10/12/2026; antes `claude -p`): dos
+  reportes de fierro-cli (`saleBills`, vista `resumedSaleBillsByDay`, total de comprobantes neto de NC), sin Claude ni
+  pantalla → `comisiones/comisiones_<mes>.xlsx`, `RESUMEN_comisiones_<mes>.md` y los TXT. Manual: `./comisiones_mensual.sh 2026-11`.
+- **Criterio (usuario, 10/12/2026)**:
+  - **Male**: 1 % de lo facturado con su **usuario** `Malena Richiger` (no es vendedora en Fierro), todos los puntos, menos sus NC.
+  - **Lautaro**: 1 % del **total del mostrador** del mes: puntos de venta 26 FC Electronica Mostrador (COOP), 28 FC
+    Electronica Mayorista (COOP) y 30 Interno cooperativa, menos NC 27 y 29. **Sin plus de encargado.** "FC ELECTRONICA
+    COOP" (19) es Mercado Libre/web: no entra.
+  - Noviembre 2026: Male $110.066,86 (base $11.006.686,44); Lautaro $292.703,50 (base $29.270.349,95). El cálculo viejo
+    está en `comisiones/anteriores/`.
+- El aviso de las 9 (tarea en la nube "Aviso de comisiones Lautaro y Male") el 10/12/2026 **no pudo leer la PC**: pidió acceso
+  a la carpeta `~/Cloud/fierro` y nadie lo aprobó en la app de Claude de la PC.
 
 ## Carpetas
 

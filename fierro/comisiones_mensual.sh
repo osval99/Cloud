@@ -3,30 +3,22 @@
 # crontab:  0 1 10 * * /home/oficina1/Cloud/fierro/comisiones_mensual.sh
 # Uso manual:  ./comisiones_mensual.sh            (liquida el mes anterior)
 #              ./comisiones_mensual.sh 2026-11    (liquida ese mes)
+# Desde el 10/12/2026 calcula con comisiones.py (reportes de fierro-cli): no usa Claude ni la pantalla :5.
 set -u
 DIR="$(cd "$(dirname "$0")" && pwd)"
-export PATH="$HOME/.local/bin:$HOME/.npm-global/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
-[ -f "$HOME/.config/claude-cron.env" ] && . "$HOME/.config/claude-cron.env"   # CLAUDE_CODE_OAUTH_TOKEN=...
+export PATH="/opt/bin:$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
 
 MES="${1:-$(date -d "$(date +%Y-%m-01) -1 day" +%Y-%m)}"
-OUT="$DIR/comisiones"
-mkdir -p "$OUT" "$DIR/logs"
+mkdir -p "$DIR/comisiones" "$DIR/logs"
 LOG="$DIR/logs/comisiones_$MES.log"
 exec >>"$LOG" 2>&1
 echo "=== $(date '+%F %T') inicio comisiones $MES ==="
-
-# Fierro tiene que tener la sesión iniciada en la pantalla :5 ("Fierro (Claude)")
-if ! DISPLAY=:5 xwininfo -root -tree 2>/dev/null | grep -q '"FIERRO - '; then
-    MSG="Cancelado: Fierro sin sesión iniciada en la pantalla \"Fierro (Claude)\". Correr a mano: $DIR/comisiones_mensual.sh $MES"
-    echo "$MSG"
-    printf '# Comisiones %s\n\n%s\n' "$MES" "$MSG" > "$OUT/RESUMEN_comisiones_$MES.md"
-    exit 2
-fi
-
-command -v claude >/dev/null || { echo "ERROR: no encuentro el comando claude"; exit 3; }
-cd "$DIR" || exit 4
-PROMPT="$(sed "s/AAAA-MM/$MES/g" "$DIR/prompt_comisiones_mensual.md")"
-claude -p "$PROMPT" --permission-mode bypassPermissions --output-format text
+cd /tmp || exit 4
+python3 -I "$DIR/comisiones.py" "$MES"
 RC=$?
+if [ $RC -ne 0 ]; then
+    printf '# Comisiones %s\n\nError al calcular (código %s). Ver %s. Correr a mano: %s/comisiones_mensual.sh %s\n' \
+        "$MES" "$RC" "$LOG" "$DIR" "$MES" > "$DIR/comisiones/RESUMEN_comisiones_$MES.md"
+fi
 echo "=== $(date '+%F %T') fin (código $RC) ==="
 exit $RC
