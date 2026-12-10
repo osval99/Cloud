@@ -246,6 +246,11 @@ Método acordado con el usuario (comando `/reposicion`):
   faltante Interbook 144363 (−8: Jurame que nunca 5, Automatizados 3). Detalle sin precio con el formato de
   `Remito_Saldos_<cliente><dd-mm-aa>.xlsx` (copiando el de Karlovich), mandado a RC junto con el PDF con
   `rc_borradores.py --enviar` (mail nuevo; ahora adjunta también xlsx).
+- **Mariano Arzadun = cliente `QUA` EDITORIAL QUADRATA** (De Incunable S.R.L., CUIT 30-70916684-7, Exento; él es el
+  contacto, no tiene ficha propia). Saldos a **$1.800**, e-cheq 90/120/150/180. 10/12/2026: FG 14-00000473, 600 ej. de la
+  FB Planeta 0032-8666 (remito 1388) = $1.080.000, cuotas desde el 20/10/2026 (vto 18/01/2027, las 4 fechas en la
+  descripción), CAE 86507231582400; enviada a RC con el detalle `Remito Arzadun 29-10-26.xlsx`. La FG 14-00000439
+  (06/10, $14.112.000, 7840 ej.) se la mandó el usuario directo a Mariano.
 - **Antes de crear un cliente o proveedor, verificar en ARCA** (Constancia de inscripción,
   seti.afip.gob.ar/padron-puc-constancia-internet; pide CAPTCHA: lo resuelve el usuario en el navegador integrado)
   la razón social y la condición de IVA ("IVA" en impuestos registrados = Resp. inscripto; "IVA EXENTO" = Exento).
