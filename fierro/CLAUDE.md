@@ -85,7 +85,9 @@ Método acordado con el usuario (comando `/reposicion`):
 - **Ventas = operaciones** (días distintos con venta), no ejemplares: un cliente que lleva 2 cuenta como 1 compra
   (regla del usuario, 09/12/2026; Tonio y Tux, 2 ej. en una factura y 4 días con stock, daba 13 a pedir).
 - **Libro vendido y sin stock (stock ≤ 0): pedir para que queden al menos 2 ejemplares** (usuario, 09/12/2026).
-- Cantidad pedida: solo se descuenta si el último pedido es de los últimos 30 días.
+- Cantidad pedida: solo se descuenta lo pendiente de pedidos **enviados** (Fierro les pone la nota "Enviado el dd-mm-aaaa"
+  al mandarlos por mail) de los últimos 30 días **sin ninguna entrega**. Un pedido guardado y no enviado no cuenta; si ya llegó un remito del
+  pedido, lo que faltó no se descuenta (el proveedor no lo tiene). Regla del usuario, 09/12/2026.
 - Stock negativo (vendido sin ingresar) → usar el promedio del período y marcar "Revisar".
 - Se excluyen sin ISBN, usados, gift cards, bolsas.
 - **Con fierro-cli (preferido)**: `python3 -I reposicion_cli.py --desde dd/mm/aaaa --hasta dd/mm/aaaa [--proveedor san]
@@ -244,6 +246,11 @@ Método acordado con el usuario (comando `/reposicion`):
   faltante Interbook 144363 (−8: Jurame que nunca 5, Automatizados 3). Detalle sin precio con el formato de
   `Remito_Saldos_<cliente><dd-mm-aa>.xlsx` (copiando el de Karlovich), mandado a RC junto con el PDF con
   `rc_borradores.py --enviar` (mail nuevo; ahora adjunta también xlsx).
+- **Mariano Arzadun = cliente `QUA` EDITORIAL QUADRATA** (De Incunable S.R.L., CUIT 30-70916684-7, Exento; él es el
+  contacto, no tiene ficha propia). Saldos a **$1.800**, e-cheq 90/120/150/180. 10/12/2026: FG 14-00000473, 600 ej. de la
+  FB Planeta 0032-8666 (remito 1388) = $1.080.000, cuotas desde el 20/10/2026 (vto 18/01/2027, las 4 fechas en la
+  descripción), CAE 86507231582400; enviada a RC con el detalle `Remito Arzadun 29-10-26.xlsx`. La FG 14-00000439
+  (06/10, $14.112.000, 7840 ej.) se la mandó el usuario directo a Mariano.
 - **Antes de crear un cliente o proveedor, verificar en ARCA** (Constancia de inscripción,
   seti.afip.gob.ar/padron-puc-constancia-internet; pide CAPTCHA: lo resuelve el usuario en el navegador integrado)
   la razón social y la condición de IVA ("IVA" en impuestos registrados = Resp. inscripto; "IVA EXENTO" = Exento).
@@ -480,6 +487,35 @@ eligiendo Sucursal y Depósito en cada remito (no hace falta loguearse en LIBRER
   2052, 2050, 5031 y 5095 parcial $617.360, crédito OP 4919. Queda pendiente la 5095 por **$50.320** (cuenta Coop).
   Para aplicar un pago "a cuenta": nueva OP, agregar la OP vieja de la lista de débitos junto con las facturas.
 
+## Facturas de Santillana (Business@Mail) en LIBRERIA
+
+- Llegan a mandrake.dis como "Documentos pendientes de leer de Ediciones Santillana S.A. (AR.20137882214.000)" desde
+  notificaciones@businessmail.net. El link del mail entra directo al portal Edicom (ediwin.edicomgroup.com, carpeta
+  Recibidos), sin clave: el parámetro `pa` del link es el token (`tokena`).
+- Lista: POST `/api/documents/getDocumentsHeaders?page=0&size=100&folder=24765863` (REFERENCIA = `06` FC B / `08` NC B +
+  `0019` + número; `xdoc.BM_ESTADO` NOT = sin leer). PDF: POST `/api/documents/print/export` con `{list:[{id:UUID,report:
+  {name:'PRISA_ARG/SANTILLANA/LISTADO_XML_COMPROBANTE_AFIP_NEW_LANZADOR',xpath:'ASPBM01/EDIWIN/DOMINIOS/BUSINESSMAIL/
+  INFORMES/PRISA_ARG/SANTILLANA/'}}],config:{filename:'@REFERENCIA',imprimirAgrupado:2,reportGeneration:'download',
+  enabled:true},volumeId:'100',securityAccessCode:null,base64:true}` → `content` en base64.
+- **Descargas desde el navegador integrado abren un "Guardar como" en el escritorio del usuario** (cu.py no puede clicar
+  fuera de Fierro): bajar todo junto (un ZIP) o, mejor, pedir los PDF por la API y guardarlos directo en
+  `facturas/santillana/`.
+- Son **liquidaciones de consignación** → Compras > Facturas > FC, **Sucursal LIBRERIA** primero, `san` + Tab (no vienen
+  por SINLI), tipo **Baja Consignación**, letra B, número `00019-…`, fecha y vencimiento (= fecha + 10) del PDF, cuenta
+  corriente. Modelo: FC B 00019-00118106.
+- Renglones: el código de artículo de Santillana (8 dígitos, 61…) está como **código de proveedor** en la ficha
+  (`book search --filter provider_code=61071774`); los que no, buscarlos en los remitos de consignación de `san`.
+  CSV ISBN/Cant/Precio/Descuento → Importar documento desde CSV (Excel, línea 2, Cantidad 2, Código 1 ISBN, Precio 3,
+  Descuento 4, decimal "."). Precios de LISTA MOSTRADOR: **Nunca** (los de la factura son viejos).
+- ISBN con ficha LINEA y gemela USADO (no son duplicadas: distinto carácter): el importador las rechaza. Apagar
+  **Ventana Activa > Buscar usados** (ícono U, Ctrl+Alt+U) en la factura y agregarlas a mano (ISBN + Enter toma la LINEA).
+- Aviso "precio distinto al liquidado en el pedido de baja" → Sí. **Solo cargar si todos los renglones tienen RE verde**
+  (remito ingresado); si no, cancelar y avisar.
+- 09/12/2026: cargadas FC B 00019-00118489 ($271.433,50), 118525 ($219.625), 118606 ($75.140), 118799 ($193.775), 118851
+  ($182.875), 119024 ($816.400), 119169 ($451.490). **Sin cargar 00019-00119442** (26/11/2026, $2.942.225, 155 ej.,
+  vto 06/12/2026): sus remitos Santillana 2140608225–2140608237 no están en Fierro (el último remito `san` es
+  00001-00316959 del 08/07/2026). PDFs y CSV en `facturas/santillana/`.
+
 ## Imprenta de ediciones propias (GRAFICA LAF)
 
 - Criterio del usuario (12/11/2026): las facturas de imprenta van como **proveedor normal** en Compras > Facturas >
@@ -501,7 +537,11 @@ el menú muestra letras subrayadas, quedó **Alt trabada**: soltarla con XTest (
 ## Comisiones mensuales (cron de la PC)
 - `comisiones_mensual.sh` (crontab `0 1 10 * *`) corre `claude -p` con `prompt_comisiones_mensual.md`: comisiones de
   Male y Lautaro del mes anterior desde el Reporte de ventas (solo consulta) → `comisiones/comisiones_<mes>.xlsx` y
-  `RESUMEN_comisiones_<mes>.md`. Manual: `./comisiones_mensual.sh 2026-11`. Primera corrida: 10/12/2026 (sin probar).
+  `RESUMEN_comisiones_<mes>.md`. Manual: `./comisiones_mensual.sh 2026-11`. Primera corrida: 10/12/2026 con fierro-cli.
+- Male y Lautaro **no son vendedores en Fierro** (todo va "SIN VENDEDOR"): se toma el **usuario** que cargó el comprobante
+  (`Malena Richiger`, `Lautaro Gomez`): `sale bill|creditnote search --filter 'and=[{"date":"AAAA-MM-01..AAAA-MM-30"},
+  {"cancelled":false},{"transaction":{"user_name":"Lautaro Gomez"}}]' --columns amount,sale_point,client,number,salesman`.
+  Dudas abiertas en el RESUMEN de 2026-11: si cuentan las FC mayoristas (pto. 0003) y las del punto "Interno cooperativa".
 
 ## Carpetas
 
