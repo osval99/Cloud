@@ -281,8 +281,8 @@ function loop() {
   let r = null;
   if (rms > 0.004) {
     r = cfg.mode === "guitar"
-      ? detectPitch(buf, ctx.sampleRate, 60, 1200)
-      : detectPitch(buf, ctx.sampleRate, 40, 2000);
+      ? detectPitch(buf, ctx.sampleRate, 60, 2100)
+      : detectPitch(buf, ctx.sampleRate, 40, 4200);
   }
   if (!r || r.clarity < 0.85) {
     if (now - lastHeard > 1200) idle();
@@ -296,12 +296,13 @@ function loop() {
 }
 
 function show(f, now) {
-  let target, label;
+  // Guitarra: si está a menos de 50 cents de una cuerda al aire, se compara con esa cuerda;
+  // si no (armónicos, notas pisadas, cuerda muy desafinada) se muestra la nota cromática.
+  const m = freqToMidi(f);
+  let target = Math.round(m), nearest = null;
   if (cfg.mode === "guitar") {
-    const m = freqToMidi(f);
-    target = GUITAR.reduce((a, s) => Math.abs(s.midi - m) < Math.abs(a.midi - m) ? s : a).midi;
-  } else {
-    target = Math.round(freqToMidi(f));
+    nearest = GUITAR.reduce((a, s) => Math.abs(s.midi - m) < Math.abs(a.midi - m) ? s : a);
+    if (Math.abs(nearest.midi - m) <= 0.5) { target = nearest.midi; nearest = null; }
   }
   const cents = 1200 * Math.log2(f / midiToFreq(target));
   const shown = Math.max(-50, Math.min(50, cents));
@@ -313,7 +314,8 @@ function show(f, now) {
   const a = Math.abs(cents);
   const cls = a <= IN_TUNE ? "ok" : a <= 10 ? "warn" : "bad";
   for (const el of [$("note"), $("cents")]) { el.classList.remove("ok", "warn", "bad"); el.classList.add(cls); }
-  if (a > 50) $("hint").textContent = cents > 0 ? "Muy alta: aflojá bastante" : "Muy baja: tensá bastante";
+  if (nearest && Math.abs(nearest.midi - m) <= 3)
+    $("hint").textContent = `Lejos de la ${nearest.n}ª (${nameOf(nearest.midi)}): ` + (m > nearest.midi ? "aflojá bastante" : "tensá bastante");
   else if (a <= IN_TUNE) $("hint").textContent = "¡Afinada!";
   else $("hint").textContent = cents > 0 ? "Alta: aflojá un poco ▼" : "Baja: tensá un poco ▲";
   // marcar cuerda afinada si se mantiene 0,6 s
@@ -323,7 +325,7 @@ function show(f, now) {
     if (tunedSince && now - tunedSince > 600) done.add(target);
     for (const b of $("strings").children) {
       const bm = +b.dataset.midi;
-      b.classList.toggle("active", bm === target);
+      b.classList.toggle("active", !nearest && bm === target);
       b.classList.toggle("done", done.has(bm));
     }
   }
