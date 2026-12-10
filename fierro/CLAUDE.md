@@ -532,7 +532,11 @@ el menú muestra letras subrayadas, quedó **Alt trabada**: soltarla con XTest (
 ## Comisiones mensuales (cron de la PC)
 - `comisiones_mensual.sh` (crontab `0 1 10 * *`) corre `claude -p` con `prompt_comisiones_mensual.md`: comisiones de
   Male y Lautaro del mes anterior desde el Reporte de ventas (solo consulta) → `comisiones/comisiones_<mes>.xlsx` y
-  `RESUMEN_comisiones_<mes>.md`. Manual: `./comisiones_mensual.sh 2026-11`. Primera corrida: 10/12/2026 (sin probar).
+  `RESUMEN_comisiones_<mes>.md`. Manual: `./comisiones_mensual.sh 2026-11`. Primera corrida: 10/12/2026 con fierro-cli.
+- Male y Lautaro **no son vendedores en Fierro** (todo va "SIN VENDEDOR"): se toma el **usuario** que cargó el comprobante
+  (`Malena Richiger`, `Lautaro Gomez`): `sale bill|creditnote search --filter 'and=[{"date":"AAAA-MM-01..AAAA-MM-30"},
+  {"cancelled":false},{"transaction":{"user_name":"Lautaro Gomez"}}]' --columns amount,sale_point,client,number,salesman`.
+  Dudas abiertas en el RESUMEN de 2026-11: si cuentan las FC mayoristas (pto. 0003) y las del punto "Interno cooperativa".
 
 ## Carpetas
 
