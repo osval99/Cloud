@@ -173,6 +173,13 @@ Método acordado con el usuario (comando `/reposicion`):
 - 02/12/2026: FG 14-00000472 **Ludditas** (cliente `11216`, Arenas Cristian Alejandro, Monotributista; buscar por CUIT
   20-30536354-6) $560.340, 21 ej., 40 %, contado (liquidación final feria de Mendoza), cta. cte., CAE 86485779542114;
   enviada a RC. Con la PC conectada por Remote Control (`_host`), en `:7` (Fierro pidió reconectar al servidor: Sí).
+- 12/12/2026: FG 14-00000474 Malapalabra $2.001.960, 74 ej., 40 %, contado (CAE 86507491281553); FG 14-00000475 GROV
+  $119.700, 5 ej., 40 %, contado (CAE 86507491371010); FG 14-00000476 DOCE $208.450, 10 ej., 45 %, vto 30/12/2026
+  (CAE 86507491447739). Todas cta. cte., en `:7`, enviadas a RC. **Nuevo aviso tras el CAE: "¿Desea enviarle al cliente
+  la factura por mail?" → No** (botón en 805,425 de :7, igual que el ticket); "imprimirla" → Sí en 905,425.
+  Bajar evince: `XLowerWindow` con ctypes (libX11) sobre el id que da `cu.py ventanas`.
+- `fierro-cli` (skill) **no crea facturas** (`sale bill` solo consulta): sirve para verificar el último número
+  (`fierro-cli sale bill search --identifier 14-00000NNN --output json`) antes de emitir.
 - Cliente **Persona** (CUIT 20-/27-): el asistente no tiene nombre de fantasía ni contacto (la descripción queda
   "Nombre Apellido"). Pasos: Persona + Con cuenta corriente → nombre, apellido, DNI, IVA, CUIT → dirección → Condición
   Base → límites 0 → Tipo CLIENTE MAYORISTA → grupo GPO.CLIENTES DISTRIBUIDORA → Finish.

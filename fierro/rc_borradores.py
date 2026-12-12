@@ -32,12 +32,13 @@ RC_MAIL = "rcquilmes@hotmail.com"
 RESPUESTAS = [
     # Id None = mail nuevo (no respuesta), con el asunto del 4.º elemento; 5.º opcional = destinatario (por defecto RC,
     # y si es otro va con copia a RC). El 2.º elemento puede ser un archivo o una lista (PDF, xlsx…).
-    (None, [Path.home() / "Documentos" / "Saldos PLaneta 05102026" / "Quadrata Arzadun Factura Saldos 14-00000473.pdf",
-            Path.home() / "Documentos" / "Saldos PLaneta 05102026" / "Remito Arzadun 29-10-26.xlsx"],
-     "Ricardo:\nTe adjunto la factura FG 14-00000473 de Editorial Quadrata (Mariano Arzadun) por $ 1.080.000,00: "
-     "600 ej. de saldos a $ 1.800 (los de la factura Planeta 0032-8666, remito 1388), pago con e-cheq a 90/120/150/180 "
-     "días desde el 20/10/2026 (18/01, 17/02, 19/03 y 18/04/2027). Va también el detalle.\nAbrazo\nOsvaldo\n",
-     "Factura saldos Quadrata (Arzadun) FG 14-00000473"),
+    ("1a26741e75c9d4c8", Path.home() / "fierro-claude" / "facturas" / "rc" / "Malapalabra Factura 14-00000474.pdf",
+     "Ricardo:\nTe adjunto la factura FG 14-00000474 de Malapalabra por $ 2.001.960,00.\nAbrazo\nOsvaldo\n"),
+    ("1a267407185a9233", Path.home() / "fierro-claude" / "facturas" / "rc" / "Groverman Factura 14-00000475.pdf",
+     "Ricardo:\nTe adjunto la factura FG 14-00000475 de Groverman Daireaux Florencia por $ 119.700,00.\nAbrazo\nOsvaldo\n"),
+    ("1a2673d3d85f345b", Path.home() / "fierro-claude" / "facturas" / "rc" / "Doce Letras Factura 14-00000476.pdf",
+     "Ricardo:\nTe adjunto la factura FG 14-00000476 de Benedetti Eduardo Angel (Doce Letras) por $ 208.450,00, "
+     "vto. 30/12/2026.\nAbrazo\nOsvaldo\n"),
 ]
 
 
