@@ -131,9 +131,12 @@ Método acordado con el usuario (comando `/reposicion`):
   diferencia son CD 527 $19.799,40 y CD 529 $158.746), las dos sin asignar pagos (14/12/2026).
   **FC B 0016-00082119** cargada el 14/12 por SINLI (mensaje 8428), LIBRERIA, firme, **descuento especial 50 %** con el
   ícono "%+" (SINLI trae 35/40 %), total $7.706.935,50. Por orden del usuario se contestó Sí a "ítems no asignados":
-  **CD 529** $158.746 (8 ej. del remito 700165 que tomaron la FC A 81447 —5— y la FC 82975 —3—). **Pendiente anular el
-  CD 529** (lo decide el usuario). La FC B 0016-00083171 (03/12, liquidación oct., 908 ej., $16.409.596,05, vto
-  02/04/2027) está en SINLI (mensaje 8584, LIBRERIA), sin cargar; PDF en `facturas/prh/`.
+  **CD 529** $158.746 (8 ej. del remito 700165 que tomaron la FC A 81447 —5— y la FC 82975 —3—). El usuario **bloqueó
+  el CD 529** (no se borra, para que quede el registro; no va en los resúmenes). La FC B 0016-00083171 (03/12, liquidación
+  oct., 908 ej., **55 %** en todos los renglones, $16.409.596,05, vto 02/04/2027; SINLI mensaje 8584, LIBRERIA) **queda sin
+  cargar hasta que estén los remitos** (usuario, 14/12/2026): 28 renglones / 71 ej. (~$1.496.893) sin consignación pendiente
+  en LIBRERIA, detalle en `facturas/prh/83171 sin remito.csv`; el remito SINLI 0030-00707648 (mensaje 8585) tampoco está.
+  Al probarla quedó creado el paquete de pasaje a firme "… 00016-00083171 (Prov: SUD) 03-12-2026" (4 libros).
 
 ## Pedidos de RC para PRH (DISTRIBUIDORA): reenvío por mail
 
