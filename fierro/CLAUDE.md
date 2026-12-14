@@ -126,6 +126,14 @@ Método acordado con el usuario (comando `/reposicion`):
   Noviembre 2026: FG 81809 (DIS) pagada con OP 4951; **OP 4968** (25/11, LIBRERIA, sin asignar pagos, $7.364.965,50:
   FC 81634, 82441, 82052, 82061). PRH pide $9.299,40 más por la 82441 (crédito CD 526, Pokemon sin remito, a la espera
   de NC): se paga el total de PRH y el sobrante queda a favor en la OP.
+  Diciembre 2026 (resumen del 09/12, vence $20.203.380,20): **OP 4993** DISTRIBUIDORA (FG 82548, $1.133.520,30) y
+  **OP 4994** LIBRERIA (FC 82975, 82119, 82107: $18.891.314,50 = saldos en Fierro; PRH cobra $19.069.859,90, la
+  diferencia son CD 527 $19.799,40 y CD 529 $158.746), las dos sin asignar pagos (14/12/2026).
+  **FC B 0016-00082119** cargada el 14/12 por SINLI (mensaje 8428), LIBRERIA, firme, **descuento especial 50 %** con el
+  ícono "%+" (SINLI trae 35/40 %), total $7.706.935,50. Por orden del usuario se contestó Sí a "ítems no asignados":
+  **CD 529** $158.746 (8 ej. del remito 700165 que tomaron la FC A 81447 —5— y la FC 82975 —3—). **Pendiente anular el
+  CD 529** (lo decide el usuario). La FC B 0016-00083171 (03/12, liquidación oct., 908 ej., $16.409.596,05, vto
+  02/04/2027) está en SINLI (mensaje 8584, LIBRERIA), sin cargar; PDF en `facturas/prh/`.
 
 ## Pedidos de RC para PRH (DISTRIBUIDORA): reenvío por mail
 
