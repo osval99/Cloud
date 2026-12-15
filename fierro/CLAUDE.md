@@ -336,6 +336,15 @@ Método acordado con el usuario (comando `/reposicion`):
   ($1.654.400), 44953 ($436.800) = $5.126.350 → pagadas con RC 1334 + 1338 ($5.562.200; $435.850 sin explicar). La 44795
   (6187, $282.500) está cargada por error en LIBRERIA (FC C 00000-00044795, Cancelada). La 44874 es de la 5707 (bien).
 
+- **15/12/2026 (resúmenes al 14-15/12 de las dos cuentas)**: revisado todo con `fierro-cli buy bill/credit search <número>
+  --with-object` (da sucursal, tipo y letra; mucho más rápido que la pantalla). Cargadas en `:7` (DISTRIBUIDORA) FG B 0028-46666,
+  46732, 46772 (DV1126, no había entrado por SINLI), 46796, 46864 y **46936** (no figuraba en los resúmenes; el PDF dice
+  001006187) = $8.912.350. Todo lo demás de la lista ya estaba. Sin cargar (LIBRERIA): **46885** (11/12, firme, $1.508.650,
+  77 ej., sin remito en Fierro) y **46925** (14/12, DV1126, $3.485.600, no llegó por SINLI). Informe y CSV en
+  `facturas/planeta/` (`Informe Planeta 15-12-2026.md`, `Cargado DIS 15-12-2026.csv`), PDFs en `dis_1512/` y `lib_1512/`.
+  Los links de comfiar se sacan con `get_thread` FULL_CONTENT y se bajan con `bajar_pdf()` del script (anduvo sin IMAP).
+  Si `type` dice "Carácter sin tecla" en `:7`: `DISPLAY=:7 setxkbmap es`.
+
 ## Facturas de Planeta (SINLI) en LIBRERIA
 
 - Cuenta Planeta **1005707** = sucursal **LIBRERIA** (el usuario inicia sesión ahí). Las declaraciones de ventas
