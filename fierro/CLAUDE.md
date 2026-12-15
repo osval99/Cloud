@@ -355,6 +355,19 @@ Método acordado con el usuario (comando `/reposicion`):
   `facturas/planeta/` (`Informe Planeta 15-12-2026.md`, `Cargado DIS 15-12-2026.csv`), PDFs en `dis_1512/` y `lib_1512/`.
   Los links de comfiar se sacan con `get_thread` FULL_CONTENT y se bajan con `bajar_pdf()` del script (anduvo sin IMAP).
   Si `type` dice "Carácter sin tecla" en `:7`: `DISPLAY=:7 setxkbmap es`.
+- **OP del 15/12/2026** (resúmenes `resumenes/Resumen12-26 *.pdf`, mail de Mariano Fucile del 15/12), las dos **sin asignar
+  pagos**, detalle en `facturas/planeta/OP Planeta 15-12-2026.md`: **OP 4996 DISTRIBUIDORA $24.023.510** (vencido 6187
+  $23.785.610 con 46129 parcial −91.000 por RC 1407 y cuota dic. de 8410 parcial −759.700 por RC 1332, que no están en
+  Fierro; + cuotas nov/dic de la FG 8577 $237.900) y **OP 4997 LIBRERIA $9.508.595** (46234, 46338, 46456, 8597 a saldo
+  Fierro; cuota dic. 8411/8415; NG 5475 parcial −946.675). Planeta pide para la 5707 $9.963.395: diferencia = 8577 (en la
+  4996) + CD 523 156.600 + CD 511 4.500 + 55.800 (FB 8445 y RC 1416 imputados distinto). Siguen pendientes en DIS las FG de
+  mayo-junio (44702…44953) que Planeta da por pagadas (conciliación aparte).
+- **Armar OP por pantalla**: `fierro-cli buy bill/credit search --filter provider_code=PLA --filter status=0 --columns
+  number,date,amount,balance,sucursal` da los saldos. En la OP, `op_sel.py NUM` (OCR) selecciona la fila y después Agregar
+  (1197,442) o Pago parcial (1093,442) → ctrl+a, importe, Aceptar (770,388). Controlar el **Importe** (866-980,640) después
+  de cada fila: una vez se agregaron filas equivocadas por ir rápido. Pago parcial también sirve para **NC parciales**.
+  Si aparece "Se ha producido un error en la aplicación" (sin botón cerrar): `cerrar_ventana.py 0xID` (id de `cu.py -d :7
+  ventanas`); no mandar el error. Verificar al final con `fierro-cli buy pay-doc search --filter date=… --with-object`.
 
 ## Facturas de Planeta (SINLI) en LIBRERIA
 
