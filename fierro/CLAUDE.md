@@ -112,7 +112,7 @@ Método acordado con el usuario (comando `/reposicion`):
 - `python3 -I reposicion_salon.py --desde aaaa-mm-dd --hasta aaaa-mm-dd [--crear]` (sin `--crear` solo deja el CSV en `pedidos/`).
   Paquete tipo 6 (Grupos), renglones en cantidad 1 con el PVP (LISTA MOSTRADOR, lista 5). `packet create` no se puede borrar por CLI: el usuario lo borra
   en Compras > Paquetes si hay que rehacerlo.
-- 15/12/2026 (7 al 15/12): paquetes con PVP **24787** línea (128) y **24788** ofertas y outlet (168); 24784, 24785 y 24786 (sin precio) se borran.
+- 15/12/2026 (7 al 15/12): paquetes con PVP **24787** línea (128) y **24788** ofertas y outlet (168); los anteriores sin precio (24784, 24785, 24786) ya se borraron.
 
 ## Facturas de compra de Penguin Random House
 
