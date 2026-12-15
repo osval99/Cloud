@@ -219,7 +219,9 @@ Método acordado con el usuario (comando `/reposicion`):
     pide aprobación al usuario: avisarle al celular y esperar. Leer el PDF con Read (no `pdftotext`) evita otro aviso.
 - **02/12/2026, PC conectada a la sesión de la nube (`_host`)**: en modo Auto se bloquea hasta `cu.py shot`; en "Aceptar
   ediciones" `cu.py` y `ls` dentro del proyecto pasan, pero `cp /tmp/…`, Read/Edit fuera del proyecto y `rc_borradores.py`
-  piden aprobación aunque estén en `.claude/settings*.json` del proyecto. La nube **no puede** editar los settings de la PC.
+  piden aprobación aunque estén en `.claude/settings*.json` del proyecto.
+  **15/12/2026: un chat nuevo abierto desde el celu cargó novedades en Fierro de punta a punta** (lo mostró el usuario):
+  desde el celu se puede trabajar en Fierro sin estar en la PC. La nube **no puede** editar los settings de la PC.
   Se le dio al usuario un comando para sumar las reglas a `~/.claude/settings.json` (usuario) en la PC: **verificar en la
   próxima sesión si ya no pregunta**. El usuario está harto de aprobar cada paso: es prioridad.
   `~/fierro-claude/rc_borradores.py` es enlace a `~/Cloud/fierro/rc_borradores.py` (editar el destino; esa copia de la PC
