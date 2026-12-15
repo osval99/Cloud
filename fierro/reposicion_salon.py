@@ -44,7 +44,8 @@ while True:
 
 def stock(bid):
     d = cli("book", "get", str(bid), "--columns", "stock_sucursal")
-    return d["columns"]["stock_sucursal"], d["character"]["key"]["code"]
+    pvp = (d.get("prices", {}).get("5") or {}).get("value", 0)  # lista 5 = LISTA MOSTRADOR (PVP)
+    return d["columns"]["stock_sucursal"], d["character"]["key"]["code"], pvp
 
 
 ids = [b for b, q in vend.items() if q > 0]
@@ -62,7 +63,7 @@ for b in con:
 print("CSV:", csv_path)
 if a.crear:
     for nom, cods in GRUPOS.items():
-        its = [{"product": b, "quantity": 1} for b in con if st[b][1] in cods]
+        its = [{"product": b, "quantity": 1, "price": st[b][2]} for b in con if st[b][1] in cods]
         tmp = "/tmp/paquete_salon.json"
         json.dump({"name": f"Reposición salón {nom} - mostrador {a.desde} al {a.hasta} (1 ej.)", "type": 6, "items": its}, open(tmp, "w"))
         print("Paquete", nom, cli("packet", "create", "--file", tmp)["id"], f"({len(its)} títulos)")
