@@ -108,12 +108,11 @@ Método acordado con el usuario (comando `/reposicion`):
 - Pedido del usuario (15/12/2026): paquete con los libros **vendidos en mostrador** desde una fecha que **todavía tienen stock**.
 - **Siempre 1 ejemplar por libro** (se repone para que el libro vuelva al salón; no se usan las cantidades vendidas).
 - Mostrador = puntos de venta **0002 Mostrador COOP (código 26)**, **0003 Mayorista COOP (28)** y **Interno cooperativa (30)**,
-  sucursal La Mandrágora (SUC3), facturas no anuladas. **No** el 0001 FC ELECTRONICA COOP (19, web/Mercado Libre). Todos los
-  caracteres, no solo LINEA. Stock = stock de la sucursal > 0 hoy. No se descuentan NC.
+  sucursal La Mandrágora (SUC3), facturas no anuladas. **No** el 0001 FC ELECTRONICA COOP (19, web/Mercado Libre). **Dos paquetes**: LINEA (carácter 1) y OFERTA!/OUTLET/outlet 1/2 (7, 9, 14). **Sin USADOS** (entran de a un ejemplar, no se reponen). Stock = stock de la sucursal > 0 hoy. No se descuentan NC.
 - `python3 -I reposicion_salon.py --desde aaaa-mm-dd --hasta aaaa-mm-dd [--crear]` (sin `--crear` solo deja el CSV en `pedidos/`).
   Paquete tipo 6 (Grupos), renglones en cantidad 1 y precio 0. `packet create` no se puede borrar por CLI: el usuario lo borra
   en Compras > Paquetes si hay que rehacerlo.
-- 15/12/2026: paquete **24784** (7 al 15/12: 293 títulos, 293 ej.).
+- 15/12/2026 (7 al 15/12): paquetes **24785** ofertas y outlet (164) y **24786** línea (128); el 24784 (todo junto) se borró.
 
 ## Facturas de compra de Penguin Random House
 

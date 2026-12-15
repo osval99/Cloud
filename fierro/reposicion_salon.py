@@ -43,24 +43,27 @@ while True:
 
 
 def stock(bid):
-    return cli("book", "get", str(bid), "--columns", "stock_sucursal")["columns"]["stock_sucursal"]
+    d = cli("book", "get", str(bid), "--columns", "stock_sucursal")
+    return d["columns"]["stock_sucursal"], d["character"]["key"]["code"]
 
 
 ids = [b for b, q in vend.items() if q > 0]
 with ThreadPoolExecutor(6) as ex:
     st = dict(zip(ids, ex.map(stock, ids)))
-con = sorted([b for b in ids if st[b] > 0], key=lambda b: info[b]["title"])
+# caracteres: 1 LINEA; 7 OFERTA!, 9 OUTLET, 14 outlet 1/2; los USADO (8) no se reponen (entran de a un ejemplar)
+GRUPOS = {"Línea": {1}, "Ofertas y outlet": {7, 9, 14}}
+con = sorted([b for b in ids if st[b][0] > 0 and any(st[b][1] in c for c in GRUPOS.values())], key=lambda b: info[b]["title"])
 print(f"{len(ids)} libros vendidos; {len(con)} con stock", file=sys.stderr)
 csv_path = os.path.expanduser(f"~/fierro-claude/pedidos/reposicion_salon_{a.desde}_{a.hasta}.csv")
 w = csv.writer(open(csv_path, "w", newline="", encoding="utf-8"))
 w.writerow(["ISBN", "Título", "Vendido", "Stock", "A reponer"])
 for b in con:
-    w.writerow([info[b]["isbn"], info[b]["title"], vend[b], st[b], 1])
+    w.writerow([info[b]["isbn"], info[b]["title"], vend[b], st[b][0], 1])
 print("CSV:", csv_path)
 if a.crear:
-    paq = {"name": f"Reposición salón - vendido mostrador {a.desde} al {a.hasta} (1 ej.)", "type": 6,
-           "items": [{"product": b, "quantity": 1} for b in con]}
-    tmp = "/tmp/paquete_salon.json"
-    json.dump(paq, open(tmp, "w"))
-    print("Paquete creado:", cli("packet", "create", "--file", tmp)["id"], f"({len(con)} títulos)")
-    os.remove(tmp)
+    for nom, cods in GRUPOS.items():
+        its = [{"product": b, "quantity": 1} for b in con if st[b][1] in cods]
+        tmp = "/tmp/paquete_salon.json"
+        json.dump({"name": f"Reposición salón {nom} - mostrador {a.desde} al {a.hasta} (1 ej.)", "type": 6, "items": its}, open(tmp, "w"))
+        print("Paquete", nom, cli("packet", "create", "--file", tmp)["id"], f"({len(its)} títulos)")
+        os.remove(tmp)
