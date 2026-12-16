@@ -26,6 +26,11 @@ K_CONFIANZA = 15         # días con stock en los que la confianza en la velocid
 MIN_SIN_STOCK = 2        # libro vendido y hoy sin stock: pedir para que queden al menos 2 (usuario, 09/12/2026)
 
 
+VENTANAS = (("3m", 0.5), ("6m", 0.3), ("12m", 0.2))  # peso por recencia de cada ventana
+PERIODO_V = {"6m": 182, "12m": 365}
+UMBRAL_POCOS_DIAS = 60   # menos días con stock en 12 meses: se aplica la regla de ingreso reciente
+
+
 def confianza(dias):
     return dias / (dias + K_CONFIANZA) if dias > 0 else 0.0
 
@@ -113,13 +118,47 @@ def calcular(rows):
         # la disponibilidad física, así que se usa el promedio del período completo.
         conf = 0.0 if stock < 0 else confianza(dias)
         vel_usada = conf * vel + (1 - conf) * ventas / PERIODO_DIAS
+        extra = {}
+        multi = bool(col(r, "Días 12m").strip())
+        if multi:
+            # Ventanas de 3, 6 y 12 meses: cada una con su velocidad (con la curva de confianza) y su peso
+            # (recencia × confianza, para que pese poco una ventana donde casi no hubo stock). Usuario, 16/12/2026.
+            num_, den_, ing_, vs = 0.0, 0.0, 0.0, {}
+            for nom, b in VENTANAS:
+                if nom == "3m":
+                    ev, op, di, per = ejemplares, ventas, dias, PERIODO_DIAS
+                else:
+                    ev, o = num(col(r, f"Ventas {nom}")), col(r, f"Operaciones {nom}")
+                    op, di, per = (min(num(o), ev) if o.strip() else ev), num(col(r, f"Días {nom}")), PERIODO_V[nom]
+                c = 0.0 if stock < 0 else confianza(di)
+                vu = c * (op / di if di > 0 else op / per) + (1 - c) * op / per
+                vs[nom] = vu
+                num_ += b * c * vu
+                den_ += b * c
+                ing_ += b * vu
+            vel_usada = num_ / den_ if den_ > 0 else ing_
+            ops12, dias12 = num(col(r, "Operaciones 12m")), num(col(r, "Días 12m"))
+            rapido = col(r, "Rápido tras ingreso").strip() == "1"
+            t = vs["3m"] / vs["12m"] if vs["12m"] > 0 else 1
+            extra = {"Ventas 12m": num(col(r, "Ventas 12m")), "Operaciones 12m": ops12, "Días 12m": dias12,
+                     "Tendencia": ("poca venta" if ops12 < 3 else "sube" if t > 1.25 else "baja" if t < 0.75 else "igual"),
+                     "Rápido tras ingreso": "sí" if rapido else ""}
+            if dias12 < UMBRAL_POCOS_DIAS:
+                estado = (estado + "; " if estado != "ok" else "") + f"pocos días con stock en 12 meses ({int(dias12)})"
         necesidad = vel_usada * (COBERTURA_DIAS + DEMORA_DIAS + SEGURIDAD_DIAS)
-        if ventas <= 1:
-            necesidad = 1.0  # una sola venta: mantener 1 ejemplar, no proyectar
-        if stock <= 0:
-            necesidad = max(necesidad, MIN_SIN_STOCK)  # sin stock: que queden al menos 2
+        if multi and dias12 < UMBRAL_POCOS_DIAS:
+            # Poco tiempo con stock: si se vendió dentro de los 30 días de haber ingresado, mínimo 2; si no, solo 1
+            if ops12 <= 1:
+                necesidad = 2.0 if rapido else 1.0   # una sola venta: no proyectar
+            else:
+                necesidad = max(necesidad, 2.0) if rapido else max(1.0, necesidad)
+        else:
+            if (ops12 if multi else ventas) <= 1:
+                necesidad = 1.0  # una sola venta: mantener 1 ejemplar, no proyectar
+            if stock <= 0:
+                necesidad = max(necesidad, MIN_SIN_STOCK)  # sin stock: que queden al menos 2
         disponible = max(stock, 0) + pedida
-        a_pedir = max(0, math.ceil(necesidad - disponible - 1e-9))
+        a_pedir = max(0, math.floor(necesidad - disponible + 0.5))  # redondeo al entero más cercano (0,2 → 0; usuario 16/12/2026)
         out.append({
             "ISBN": col(r, "ISBN"), "Título": col(r, "Título", "Titulo"), "Autor": col(r, "Autor"),
             "Editorial": col(r, "Editorial"), "Proveedor": col(r, "Proveedor") or "(sin proveedor)",
@@ -131,7 +170,7 @@ def calcular(rows):
             "Ventas/día ingenua": round(ventas / PERIODO_DIAS, 4),
             "Confianza": round(conf, 2), "Ventas/día usada": round(vel_usada, 4),
             "Necesidad": round(necesidad, 1), "A pedir": a_pedir, "Revisar": estado,
-            "Últ. venta": col(r, "Fecha últ. venta"), "Últ. compra": col(r, "Fecha últ. compra"),
+            "Últ. venta": col(r, "Fecha últ. venta"), "Últ. compra": col(r, "Fecha últ. compra"), **extra,
         })
     return out
 

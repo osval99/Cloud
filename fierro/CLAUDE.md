@@ -78,18 +78,26 @@ Consejos:
 
 Método acordado con el usuario (comando `/reposicion`):
 
-- Ventas de los **últimos 3 meses**, sucursal La Mandrágora, solo carácter **LINEA**.
-- Velocidad real = ventas ÷ días con stock. **Curva de confianza** (sin topes fijos; el usuario rechazó el tope "2× ventas"): confianza = días con stock ÷ (días con stock + 15); velocidad usada = confianza × real + (1 − confianza) × ventas ÷ días del período.
-- Necesidad = velocidad usada × (**90 días de cobertura** + **10 de demora**). La demora es un supuesto: confirmar si el usuario da otro valor.
-- A pedir = necesidad − stock − cantidad ya pedida. 1 venta en el período → mantener 1 ejemplar.
-- **Ventas = operaciones** (días distintos con venta), no ejemplares: un cliente que lleva 2 cuenta como 1 compra
-  (regla del usuario, 09/12/2026; Tonio y Tux, 2 ej. en una factura y 4 días con stock, daba 13 a pedir).
-- **Libro vendido y sin stock (stock ≤ 0): pedir para que queden al menos 2 ejemplares** (usuario, 09/12/2026).
-- Cantidad pedida: solo se descuenta lo pendiente de pedidos **enviados** (Fierro les pone la nota "Enviado el dd-mm-aaaa"
-  al mandarlos por mail) de los últimos 30 días **sin ninguna entrega**. Un pedido guardado y no enviado no cuenta; si ya llegó un remito del
-  pedido, lo que faltó no se descuenta (el proveedor no lo tiene). Regla del usuario, 09/12/2026.
-- Stock negativo (vendido sin ingresar) → usar el promedio del período y marcar "Revisar".
-- Se excluyen sin ISBN, usados, gift cards, bolsas.
+- Solo carácter **LINEA**, sucursal La Mandrágora; entran los libros con al menos 1 venta en los **últimos 3 meses**.
+- **Reglas vigentes (usuario, 16/12/2026)**:
+  1. **Ventanas de 3, 6 y 12 meses**: en cada una velocidad usada = confianza × (operaciones ÷ días con stock) + (1 − confianza) ×
+     operaciones ÷ días de la ventana, con confianza = días con stock ÷ (días con stock + 15) (stock negativo → confianza 0).
+     Velocidad final = promedio ponderado con peso **50 % / 30 % / 20 %** (recencia) **× la confianza de cada ventana** (una ventana
+     con casi nada de stock pesa poco). Hay columna **Tendencia** (3m contra 12m; "poca venta" si hubo < 3 operaciones en el año).
+  2. Necesidad = velocidad final × (**90 días de cobertura + 10 de demora**; la demora es supuesto). A pedir = necesidad − stock −
+     cantidad ya pedida, **redondeado al entero más cercano** (0,2 → 0; no hacia arriba).
+  3. **Ventas = operaciones** (días distintos con venta), no ejemplares.
+  4. **Una sola operación en 12 meses → mantener 1 ejemplar.** Libro con ventas y **stock ≤ 0** → que queden **al menos 2**.
+  5. **Pocos días con stock (< 60 en 12 meses)**: la venta puede deberse a que no hubo stock. Si se vendió **dentro de los 30 días
+     de haber ingresado** (ingreso = último movimiento de entrada de stock anterior a la venta) → **mínimo 2**; si no → **solo 1**
+     (con 2 o más operaciones: máx(proyección, 2) si fue rápida, máx(1, proyección) si no).
+  6. **"Consignado" no es stock**: es independiente (puede haber más si hay firme + consignado, o menos si se vendió y falta la factura
+     de baja). **Nunca descontarlo ni usarlo** para decidir cuánto pedir.
+  7. Cantidad pedida: solo se descuenta lo pendiente de pedidos **enviados** (nota "Enviado el dd-mm-aaaa") de los últimos 30 días
+     **sin ninguna entrega**. Un pedido guardado y no enviado no cuenta; si ya llegó un remito, lo que faltó no se descuenta.
+     Los pedidos pendientes viejos (p. ej. de 2024) que avisa Fierro al guardar se ignoran: contestar Sí.
+  8. Stock negativo → promedio del período y marcar "Revisar". Se excluyen sin ISBN, usados, gift cards, bolsas.
+- **Un pedido guardado se puede modificar** (corrección del usuario, 16/12/2026): antes de eliminarlo y rehacerlo, ver si alcanza con modificarlo.
 - **Con fierro-cli (preferido)**: `python3 -I reposicion_cli.py --desde dd/mm/aaaa --hasta dd/mm/aaaa [--proveedor san]
   [--paquete]` → trae todo sin pantalla, cuenta operaciones, arma `exportaciones/reposicion_cli_…csv`, corre
   `reposicion.py` → `pedidos/reposicion_<prov>_<fecha>_detalle.xlsx` y con `--paquete` crea el paquete (tipo Grupos).
