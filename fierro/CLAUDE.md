@@ -609,6 +609,14 @@ el menú muestra letras subrayadas, quedó **Alt trabada**: soltarla con XTest (
 - `exportaciones/` CSV que salen de Fierro · `pedidos/` resultados (`anteriores/` versiones viejas)
 - `capturas/` capturas de trabajo (descartables) · `logs/` logs de Xephyr y Fierro
 
+## Paquetes "falta liquidar" de Planeta (consignación vendida y no liquidada)
+
+- Base: sábana Planeta 1/12 (paquetes 24696 "hasta junio" 781 ej. y 24697 "desde julio" 48 ej.). Reparto por fecha de **alta/novedad** del libro (ficha anterior a 07/2026 = hasta junio).
+- **16/12/2026, rehechos** (a pedido del usuario): base − los 160 ej. del PB 8767 (ya liquidados, mandado el 11/12) + vendido en La Mandrágora del 08/12 al 15/12 (55 ej., 44 libros; 24 no estaban en la sábana).
+  Paquetes nuevos **24796** hasta junio (347 reng., 702 ej.) y **24797** desde julio (14 reng., 22 ej.), tipo Apertura de caja. Los viejos 24696/24697 quedan sin borrar (no se puede por CLI).
+- `planeta_baja_periodo.py <desde> <hasta> <dia_post_desde> <dia_post_hasta> <salida.json>`: baja = min(S+V,C) − min(S,C) (S = stock actual + ventas de los días posteriores al corte, V = ventas del período, C = consignado PLA; sin USADO). Validado: 07/11–07/12 da 160 ej. (= PB 8767).
+- Pendiente de revisar: los 24 libros nuevos pueden venir de remitos que la sábana del 1/12 no traía (20/11 y 27/11).
+
 ## Otros datos
 
 - PC: Ubuntu 24.04, sesión X11 (escritorio del usuario en `:1`). Python 3.12 del sistema sin librerías extra: `cu.py` y `reposicion.py` no usan dependencias externas (Excel vía LibreOffice `soffice`).
