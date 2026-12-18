@@ -612,6 +612,15 @@ el menú muestra letras subrayadas, quedó **Alt trabada**: soltarla con XTest (
 - El aviso de las 9 (tarea en la nube "Aviso de comisiones Lautaro y Male") el 10/12/2026 **no pudo leer la PC**: pidió acceso
   a la carpeta `~/Cloud/fierro` y nadie lo aprobó en la app de Claude de la PC.
 
+## Novedades de los mails (etiqueta "NOVEDADES PARA CARGAR EN SISTEMA")
+
+- Flujo y reglas: `~/fierro-claude/novedades/PROCEDIMIENTO.md`; mails con `python3 -I gmail_novedades.py listar|bajar|resolver`.
+  Cada lote en `novedades/<fecha>/` (armar.py, NOTAS.md) → `importaciones/novedades_<fecha>.csv` → Catálogo > Importación
+  masiva de libros (en :5).
+- 15/12/2026: 30 altas (ids 606648–606677): Julia 1 (El diálogo público) y **Edelvives (`EDE`) 29** (filas "NOVEDAD 2027" de
+  la planilla). **Pendiente: cambio de precios de literatura de Edelvives** (planilla `PLANILLA DE PRECIOS DICIEMBRE 2026.xlsx`,
+  rige desde el 18/12; ese mail quedó sin Resuelto). Kit Brújula 1-7 y el Maxipuzle quedaron sin datos técnicos (no están en la web).
+
 ## Carpetas
 
 - `exportaciones/` CSV que salen de Fierro · `pedidos/` resultados (`anteriores/` versiones viejas)
