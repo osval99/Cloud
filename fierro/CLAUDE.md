@@ -625,6 +625,13 @@ el menú muestra letras subrayadas, quedó **Alt trabada**: soltarla con XTest (
 - `planeta_baja_periodo.py <desde> <hasta> <dia_post_desde> <dia_post_hasta> <salida.json>`: baja = min(S+V,C) − min(S,C) (S = stock actual + ventas de los días posteriores al corte, V = ventas del período, C = consignado PLA; sin USADO). Validado: 07/11–07/12 da 160 ej. (= PB 8767).
 - Pendiente de revisar: los 24 libros nuevos pueden venir de remitos que la sábana del 1/12 no traía (20/11 y 27/11).
 
+## Devoluciones a Planeta (pedido de Fucile)
+
+- Mail "Grupo Planeta: títulos a devolver o liquidar" (Mariano Fucile, 17/12/2026): lista COD (código de proveedor Planeta) + cantidad;
+  si no se devuelven, el 01/02/2027 se facturan sin derecho a devolución. Buscar el libro con `book search --filter provider_code=<COD>`.
+- Paquete tipo **2 (Devolución)** con `packet create`, PVP lista 5. **24852** "Devolución Planeta 17-12-2026 (pedido Fucile)":
+  Alumbra la luna, Astrología para reencantar el mundo, El mundo de los latentes, 2 ej. c/u (stock La Mandrágora 3, 2, 2).
+
 ## Otros datos
 
 - PC: Ubuntu 24.04, sesión X11 (escritorio del usuario en `:1`). Python 3.12 del sistema sin librerías extra: `cu.py` y `reposicion.py` no usan dependencias externas (Excel vía LibreOffice `soffice`).
