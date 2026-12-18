@@ -637,3 +637,6 @@ el menú muestra letras subrayadas, quedó **Alt trabada**: soltarla con XTest (
 - PC: Ubuntu 24.04, sesión X11 (escritorio del usuario en `:1`). Python 3.12 del sistema sin librerías extra: `cu.py` y `reposicion.py` no usan dependencias externas (Excel vía LibreOffice `soffice`).
 - Ya se importan a Fierro CSV de novedades (ej. `~/Descargas/Novedades_Octubre_2026_Fierro.csv`); ese archivo tiene títulos con comas sin comillas → columnas corridas.
 - El usuario a veces trabaja a distancia (Remote Control): enviarle los resultados con SendUserFile.
+
+## Control de resúmenes de proveedores (etiqueta Gmail "Resumen de Cuenta Proveedor", Label_40)
+- 18/12/2026: ver `resumenes/Control resúmenes 18-12-2026.md`. Faltan cargar RIV 32973, GAR 17517, prom 2441 (PDFs en `facturas/proveedores_1812/`). Pedidas por mail a Prometeo (FC 63 y 2297) y Riverside (CVF 2307). Pendiente: cargarlas y revisar RIV 32927. Con `fierro-cli buy bill search --filter provider_code=XXX --output json` se lista (paginar con --offset).
