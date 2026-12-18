@@ -11,4 +11,4 @@ Resúmenes bajados a `resumenes/`: Riverside (PDF), Gárgola (PDF), Prometeo (OD
 | Siglo XXI (SVE) | OK: FC 13-40124 ($363.350) cargada = saldo reclamado. Fierro además tiene la 13-28233 (2024) pendiente. |
 | Corregidor / Ciraolo | OK: 9756 y 8081 cargadas. |
 
-PDFs a cargar en `facturas/proveedores_1812/`. Nada se cargó en Fierro todavía.
+Las tres facturas faltantes se cargaron en Fierro el 18/12 (PDF en `facturas/proveedores_1812/`).
