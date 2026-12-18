@@ -48,6 +48,16 @@ def operaciones(book_id, d0, d1, suc):
     return len({m["date"] for m in d["items"]})
 
 
+def movimientos(book_id, d0, d1, suc, signo, fuente=None):
+    f = ["--filter", f"book={book_id}", "--filter", f"sucursal={suc}", "--filter", f"date={d0}..{d1}",
+         "--filter", f"sign={signo}"] + (["--filter", f"source={fuente}"] if fuente else [])
+    return sorted({m["date"] for m in cli("stock", "movement", "search", *f, "--limit", "200")["items"]})
+
+
+def fecha(x):
+    return datetime.strptime(x, "%d-%m-%Y").date() if "-" in x[:4] or x[2] == "-" else datetime.strptime(x[:10], "%Y-%m-%d").date()
+
+
 def pedido_enviado(d0, d1, suc):
     """Cantidad pendiente por libro en pedidos pendientes de la sucursal entre d0 y d1 que se mandaron al proveedor
     (Fierro les deja la nota "Enviado el dd-mm-aaaa" al mandarlos por mail; los que no la tienen no se descuentan)
@@ -94,10 +104,42 @@ if __name__ == "__main__":
         f = base + ([f'provider={{"provider":"{prov}","criteria":1}}'] if prov else [])
         libros += buscar(f, cols)
         precios.update({x["id"]: x["default_price"]["value"] for x in buscar(f)})
-    print(f"{len(libros)} libros vendidos; contando operaciones…", file=sys.stderr)
-    multi = [x for x in libros if (x["sales_between_dates"] or 0) >= 2]
+    print(f"{len(libros)} libros vendidos; trayendo 6 y 12 meses…", file=sys.stderr)
+    ids3 = {x["id"] for x in libros}
+    vent = {}
+    for nom, dias_v in (("6m", 182), ("12m", 365)):
+        w0 = d1 - timedelta(days=dias_v)
+        rw = f'{{"fromDate":"{w0}","toDate":"{d1}","sucursal":"{a.sucursal}"}}'
+        cw = f"id,sales_between_dates={rw},stock_available_days_between_dates={rw}"
+        bw = [f'sale_date_range={{"dateRange":["{w0}","{d1}"],"sucursal":"{a.sucursal}"}}', "character=LINEA"]
+        for prov in a.proveedor or [None]:
+            f = bw + ([f'provider={{"provider":"{prov}","criteria":1}}'] if prov else [])
+            for x in buscar(f, cw):
+                if x["id"] in ids3:
+                    vent.setdefault(x["id"], {})[nom] = (x["sales_between_dates"] or 0, x["stock_available_days_between_dates"] or 0)
+    # Operaciones por ventana y regla de ingreso reciente (libros con pocos días con stock en 12 meses)
+    d12 = d1 - timedelta(days=365)
+    cortes = {"3m": d0, "6m": d1 - timedelta(days=182), "12m": d12}
+
+    def analizar(x):
+        v = vent.get(x["id"], {})
+        e12, di12 = v.get("12m", (x["sales_between_dates"] or 0, 0))
+        pocos = di12 < 60
+        if e12 < 2 and not pocos:
+            return x["id"], {"3m": e12, "6m": e12, "12m": e12}, ""
+        ventas_f = movimientos(x["id"], d12, d1, a.sucursal, -1, 2)
+        fs = [fecha(m) for m in ventas_f]
+        ops_w = {n: len([f for f in fs if f >= c]) for n, c in cortes.items()}
+        rapido = ""
+        if pocos and fs:
+            ings = [fecha(m) for m in movimientos(x["id"], d12 - timedelta(days=60), d1, a.sucursal, 1)]
+            rapido = "1" if any((s_ - max([i for i in ings if i <= s_], default=None)).days <= 30
+                                for s_ in fs if any(i <= s_ for i in ings)) else "0"
+        return x["id"], ops_w, rapido
+
     with ThreadPoolExecutor(6) as ex:
-        ops = dict(zip([x["id"] for x in multi], ex.map(lambda x: operaciones(x["id"], d0, d1, a.sucursal), multi)))
+        info = {i: (o, r) for i, o, r in ex.map(analizar, libros)}
+    ops = {i: o["3m"] for i, (o, r) in info.items()}
     enviados = pedido_enviado(d1 - timedelta(days=a.pedidos_dias), d1, a.sucursal)
     nombre = "_".join(a.proveedor) or "todos"
     csv_path = os.path.join(TRABAJO, "exportaciones", f"reposicion_cli_{nombre}_{d1:%Y-%m-%d}.csv")
@@ -105,14 +147,20 @@ if __name__ == "__main__":
         w = csv.writer(fh)
         w.writerow(["Id", "ISBN", "Título", "Autor", "Editorial", "Proveedor Principal", "Precio", "Stock (esta suc.)",
                     "Ventas en el periodo", "Operaciones", "Días con stock en el periodo", "Cant. Pedida (esta suc.)",
-                    "Pedido sin descontar", "Fecha últ. pedido", "Consignado", "Fecha últ. venta", "Carácter"])
+                    "Pedido sin descontar", "Fecha últ. pedido", "Consignado", "Fecha últ. venta", "Carácter",
+                    "Ventas 6m", "Operaciones 6m", "Días 6m", "Ventas 12m", "Operaciones 12m", "Días 12m",
+                    "Rápido tras ingreso"])
         for x in libros:
             ped, f = x["ordered_quantity_this_suc"] or 0, x["last_order_date_this_suc"]
             env = min(enviados.get(x["id"], 0), ped) if ped > 0 else 0
             w.writerow([x["id"], x["isbn"], x["title"], x["author"], x["editorial"], x["main_provider"],
                         str(precios.get(x["id"], 0)).replace(".", ","), x["stock_sucursal"], x["sales_between_dates"],
                         ops.get(x["id"], ""), x["stock_available_days_between_dates"], env,
-                        (ped - env) or "", f or "", x["consigned_this_suc"], x["last_sale_date"] or "", x["character"]])
+                        (ped - env) or "", f or "", x["consigned_this_suc"], x["last_sale_date"] or "", x["character"],
+                        vent.get(x["id"], {}).get("6m", ("", ""))[0], info[x["id"]][0]["6m"],
+                        vent.get(x["id"], {}).get("6m", ("", ""))[1],
+                        vent.get(x["id"], {}).get("12m", ("", ""))[0], info[x["id"]][0]["12m"],
+                        vent.get(x["id"], {}).get("12m", ("", ""))[1], info[x["id"]][1]])
     salida = os.path.join(TRABAJO, "pedidos", f"reposicion_{nombre}_{d1:%d-%m-%Y}")
     subprocess.run([sys.executable, "-I", os.path.join(DIR, "reposicion.py"), csv_path, "--desde", a.desde,
                     "--hasta", a.hasta, "--salida", salida], check=True)
