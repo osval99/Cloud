@@ -10,6 +10,7 @@ Cada carpeta puede tener su propio `CLAUDE.md` con el detalle; leerlo antes de t
 - Si no se conoce una respuesta, buscar en fuentes confiables de internet.
 - Ante una tarea nueva, hacer primero las preguntas necesarias para realizarla bien.
 - Al terminar un trabajo, enviar notificación a la app del celular.
+- **Firmar siempre los mails con su nombre de pila, "Osvaldo"**; nunca "Mandrake Distribuidora" ni otra firma de empresa.
 - **En CADA mensaje que nombra un archivo** (PENDIENTES, RAROS, SALDOS, listas…) adjuntarlo con SendUserFile, aunque
   sea un cierre corto o ya se haya mandado antes. Un link markdown solo no alcanza. Nunca imágenes, capturas ni
   tablas en el chat para mostrar un archivo: siempre el archivo original. (Lo pidió varias veces; no hacérselo repetir.)
