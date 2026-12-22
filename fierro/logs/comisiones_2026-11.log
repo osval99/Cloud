@@ -1,0 +1,44 @@
+=== 2026-12-10 01:00:01 inicio comisiones 2026-11 ===
+Terminé las comisiones de noviembre de 2026.
+
+**Comisiones 2026-11: Male $110.066,86 – Lautaro $231.481,74**
+
+| | Ventas | NC | Base | 1 % propia | Plus encargado | Total |
+|---|---:|---:|---:|---:|---:|---:|
+| Male | $ 11.006.686,44 | $ 0 | $ 11.006.686,44 | $ 110.066,86 | — | $ 110.066,86 |
+| Lautaro | $ 13.089.382,36 | $ 947.894,20 | $ 12.141.488,16 | $ 121.414,88 | $ 110.066,86 | $ 231.481,74 |
+
+Todos los números salen de Fierro. Los saqué con fierro-cli, sin usar la pantalla :5, y no modifiqué nada.
+
+Dudas que quedaron anotadas en el RESUMEN:
+- **En Fierro, Male y Lautaro no figuran como vendedores.** En el reporte por vendedor casi todo aparece "SIN VENDEDOR". Por eso tomé las facturas y NC que cargó cada uno con su usuario: "Malena Richiger" y "Lautaro Gomez". Hay que confirmar que ese es el criterio.
+- **Facturas mayoristas incluidas.** El cálculo suma las facturas del punto de venta 0003 (ventas a librerías y clientes), y varias de ellas tienen vendedor "Depósito". Lautaro tiene $2,57 M en ese punto y Male $0,57 M. También incluye las del punto "Interno cooperativa".
+  - Si se cuentan solo las ventas de mostrador e interno, Male cobra $104.358,41 y Lautaro $208.972,54.
+- **NC de Lautaro.**
+  - La de $893.995,20 anula parte de una factura mayorista a Trobriand.
+  - La de $53.899 no tiene factura asociada. Puede ser una factura duplicada: hay dos iguales de $53.899 a Consumidor Final.
+- Los importes son los totales de los comprobantes; no separé IVA.
+- Usé la "fecha de venta" de Fierro, que sigue el cierre diario, no la fecha calendario.
+
+Agregué a `fierro/CLAUDE.md` cómo filtrar por usuario, para la próxima corrida. Como la corrida es desatendida, no hice commit, no abrí PR y no mandé avisos.
+
+Archivos en `~/Cloud/fierro/comisiones/`:
+- `RESUMEN_comisiones_2026-11.md`
+- `comisiones_2026-11.xlsx`
+- `reporte_ventas_por_vendedor_2026-11.txt`
+=== 2026-12-10 01:06:36 fin (código 0) ===
+=== 2026-12-10 19:27:08 inicio comisiones 2026-11 ===
+Comisiones 2026-11: Male $ 110.066,86 – Lautaro $ 292.703,50
+
+Período: 01/11/2026 a 30/11/2026 (fecha de venta de Fierro), comprobantes no anulados,
+importes de comprobantes netos de NC. Calculado con fierro-cli (reporte saleBills por día) el
+10/12/2026; solo consultas.
+
+| | Base (ventas − NC) | % | Comisión |
+|---|---:|---:|---:|
+| Male (lo facturado con el usuario "Malena Richiger", todos los puntos) | $ 11.006.686,44 | 1 % | **$ 110.066,86** |
+| Lautaro (total del mostrador: FC Mostrador + FC Mayorista (COOP) + Interno cooperativa) | $ 29.270.349,95 | 1 % | **$ 292.703,50** |
+
+Reportes de Fierro: `reporte_male_2026-11.txt` y `reporte_mostrador_2026-11.txt`.
+
+=== 2026-12-10 19:27:13 fin (código 0) ===

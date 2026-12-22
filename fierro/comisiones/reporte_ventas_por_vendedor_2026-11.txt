@@ -1,0 +1,16 @@
+LA MANDRAGORA                                                      PAGINA 1 DE 1
+VENTAS RESUMIDAS POR VENDEDOR                                                   
+FECHA: 10-12-2026                                                               
+MONEDA: PESOS                                                                   
+Filtro de facturas: (FECHA ENTRE 01-11-2026 Y 30-11-2026 Y ESTADO = NO ANULADA)                                                   
+Filtro de notas de crédito: (FECHA ENTRE 01-11-2026 Y 30-11-2026 Y ESTADO = NO ANULADA)                                                   
+                                                                                
+VENDEDOR                                                                                 IMPORTE     CANT. FACTURAS       ANULADAS
+------------------------------------------------------------------------------------------------------------------------------------
+SIN VENDEDOR                                                                      $ 102074525.25               1553              0
+DEPOSITO                                                                            $ 2217399.25                 11              0
+OSVALDO SHCOLER                                                                     $ 9604567.00                 16              0
+------------------------------------------------------------------------------------------------------------------------------------
+TOTAL                                                                             $ 113896491.50               1580              0
+
+
