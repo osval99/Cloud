@@ -591,6 +591,11 @@ eligiendo Sucursal y Depósito en cada remito (no hace falta loguearse en LIBRER
   Cuenta 100210515119669", fecha de la transferencia.
 - 12/11/2026: FG B 00002-00001824 (12/11, $2.136.000, 500 ej. de 1984 y Noches blancas), pagada por transferencia MP
   el 12/11, La Mandrágora.
+- 22/12/2026: **FR** B 00002-00001833 (18/12, $675.800, 500 ej.: 300 *Indigno de ser humano* ficha 599619 a $1.438 y 200
+  *Rebelión en la granja* ficha 593593 a $1.222; ediciones de **Edicol**), La Mandrágora/Sucursal3, tipo Firme, sin remito (a
+  pedido del usuario, ingresa stock). Recibo 0001-00006328: pagada por transferencia Galicia el 09/12. Las dos cuentas Galicia
+  dan "la compañía de la cuenta no corresponde a la sucursal": con el OK del usuario se registró con **Mercado Pago** fecha 09/12.
+  Proveedor LAF (código `LAF`; `761` no sirve para tipear). Precios de lista: No.
 
 ## Segunda pantalla
 
