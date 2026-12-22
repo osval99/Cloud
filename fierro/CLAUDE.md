@@ -591,6 +591,11 @@ eligiendo Sucursal y Depósito en cada remito (no hace falta loguearse en LIBRER
   Cuenta 100210515119669", fecha de la transferencia.
 - 12/11/2026: FG B 00002-00001824 (12/11, $2.136.000, 500 ej. de 1984 y Noches blancas), pagada por transferencia MP
   el 12/11, La Mandrágora.
+- 22/12/2026: **FR** B 00002-00001833 (18/12, $675.800, 500 ej.: 300 *Indigno de ser humano* ficha 599619 a $1.438 y 200
+  *Rebelión en la granja* ficha 593593 a $1.222; ediciones de **Edicol**), La Mandrágora/Sucursal3, tipo Firme, sin remito (a
+  pedido del usuario, ingresa stock). Recibo 0001-00006328: pagada por transferencia Galicia el 09/12. Las dos cuentas Galicia
+  dan "la compañía de la cuenta no corresponde a la sucursal": con el OK del usuario se registró con **Mercado Pago** fecha 09/12.
+  Proveedor LAF (código `LAF`; `761` no sirve para tipear). Precios de lista: No.
 
 ## Segunda pantalla
 
@@ -652,3 +657,11 @@ el menú muestra letras subrayadas, quedó **Alt trabada**: soltarla con XTest (
 - **OCR de avisos de precio**: ampliar el recorte 3× antes de tesseract (si no, lee mal el segundo importe).
 - **22/12/2026 conciliación PRH** (estado de cuenta 21/12 de las cuentas 2013788221/2113788221, `resumenes/Conciliacion PRH 22-12-2026.md`): cargadas FC B 00016-00083467 (firme, LIBRERIA, por SINLI 8614; letra A→B; el PDF dice remito 00030-00709368) y FG B 00016-00083457 (Quilmes, DISTRIBUIDORA, $2.535.187, 126 ej.). Pendientes: 83171 (sin cargar a propósito), FC 83542 (SINLI 8689, no está en el estado), 82548 que PRH aún muestra impaga (OP 4993 sin pago asignado). Al abrir la FC desde la barra, **mirar primero qué barra de íconos hay** (FC está en 294,45 solo en la pestaña Facturas de compra).
 - **PRH FC 83171** ($16.409.596,05, 03/12, "O. Compra: LIQ oct" = baja de consignación, LIBRERIA): NO cargada. El 22/12 el saldo de consignación (remitos Pendiente de SUC2, `provider_ref=SUD`) no alcanza para 94 títulos / 159 ej. (`resumenes/83171 titulos sin saldo de consignacion.csv`; el CSV del 14/12 listaba solo 28, no se resolvió la diferencia). Kardex pedido a Mariana Labati (hilo "ND y Sabana", 22/12). Al llegar: asignar y cargar con "Baja Consignación" por CSV, luego etiquetar el estado de cuenta (hilo 1a295b85ee214079) como conciliado.
+
+## Paquete de reservas de Mercado Libre
+
+- Pedido del usuario (22/12/2026): paquete con las reservas **pendientes** de Mercado Libre, 1 ej. por reserva, con el precio de la reserva.
+- `fierro-cli sale reservation search --filter source=2 --filter item_status=0 --limit 200 --output json` (source 2 = Mercado Libre, estado 0 = Pendiente);
+  `sale reservation get <id>` da libro (`items[].product.id`) y `price`. Paquete tipo **6 (Grupos)** con `packet create --file` (JSON `{name, type, items:[{product, quantity, price}]}`).
+- **Nombre con fecha y hora** (a veces se hacen varios en un día): `Reservas Mercado Libre pendientes dd-mm-aaaa HH:MM`.
+- `packet create` no renombra ni borra: si hay que corregir, lo hace el usuario en Compras > Paquetes. Primero: **24901** (22/12/2026, 4 títulos).
