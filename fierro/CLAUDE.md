@@ -16,6 +16,9 @@ Editar siempre en `Cloud/fierro/` (o por el enlace) y subir los cambios al repo.
 - **Nunca buscar sin filtro de fecha**: Fierro avisa "Búsqueda sin filtros" porque traería todo el histórico y puede colgarse. Ese aviso sale en blanco en las capturas y Escape no lo cierra: pedirle al usuario que lo cierre.
 - **No clicar íconos de la barra sin leer antes su descripción**: en Catálogo > Libros están "Eliminar el libro seleccionado" y "Desactivar libros". Preferir los menús (Ventana Activa, etc.).
 - Solo una sesión de Claude maneja Fierro a la vez (hay una sola pantalla virtual).
+- **No pedir permiso para tareas de rutina (usuario, 22/12/2026)**: facturar lo que manda RC y enviarle una copia es una tarea
+  recurrente ya autorizada: hacerla de corrido, sin preguntar. Los avisos de permiso de la app no dependen de esta nota: para
+  que no salgan, el usuario usa el modo "Aceptar ediciones" y "Permitir siempre" en cada aviso.
 
 ## fierro-cli y Cruz (Fierro 1.70.1, desde el 9/12/2026)
 

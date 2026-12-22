@@ -32,13 +32,18 @@ RC_MAIL = "rcquilmes@hotmail.com"
 RESPUESTAS = [
     # Id None = mail nuevo (no respuesta), con el asunto del 4.º elemento; 5.º opcional = destinatario (por defecto RC,
     # y si es otro va con copia a RC). El 2.º elemento puede ser un archivo o una lista (PDF, xlsx…).
-    ("1a26741e75c9d4c8", Path.home() / "fierro-claude" / "facturas" / "rc" / "Malapalabra Factura 14-00000474.pdf",
-     "Ricardo:\nTe adjunto la factura FG 14-00000474 de Malapalabra por $ 2.001.960,00.\nAbrazo\nOsvaldo\n"),
-    ("1a267407185a9233", Path.home() / "fierro-claude" / "facturas" / "rc" / "Groverman Factura 14-00000475.pdf",
-     "Ricardo:\nTe adjunto la factura FG 14-00000475 de Groverman Daireaux Florencia por $ 119.700,00.\nAbrazo\nOsvaldo\n"),
-    ("1a2673d3d85f345b", Path.home() / "fierro-claude" / "facturas" / "rc" / "Doce Letras Factura 14-00000476.pdf",
-     "Ricardo:\nTe adjunto la factura FG 14-00000476 de Benedetti Eduardo Angel (Doce Letras) por $ 208.450,00, "
-     "vto. 30/12/2026.\nAbrazo\nOsvaldo\n"),
+    ("1a29bc2869075b09", Path.home() / "fierro-claude" / "facturas" / "rc" / "Manuel Bujan Factura 14-00000477.pdf",
+     "Ricardo:\nTe adjunto la factura FG 14-00000477 de Manuel Buján por $ 304.197,60.\nAbrazo\nOsvaldo\n"),
+    ("1a29bc492042c7c8", Path.home() / "fierro-claude" / "facturas" / "rc" / "Massarino Factura 14-00000478.pdf",
+     "Ricardo:\nTe adjunto la factura FG 14-00000478 de Sergio Marcelo Massarino por $ 323.340,00.\nAbrazo\nOsvaldo\n"),
+    ("1a29bc6b3b140054", Path.home() / "fierro-claude" / "facturas" / "rc" / "Massarino liquidacion Factura 14-00000479.pdf",
+     "Ricardo:\nTe adjunto la factura FG 14-00000479 de Sergio Marcelo Massarino (liquidación) por $ 481.620,00.\nAbrazo\nOsvaldo\n"),
+    ("1a29bcf6ab6b8806", Path.home() / "fierro-claude" / "facturas" / "rc" / "Malapalabra Factura 14-00000480.pdf",
+     "Ricardo:\nTe adjunto la factura FG 14-00000480 de Malapalabra por $ 917.455,00.\nAbrazo\nOsvaldo\n"),
+    ("1a29bd5967b9696e", Path.home() / "fierro-claude" / "facturas" / "rc" / "Bardini Factura 14-00000481.pdf",
+     "Ricardo:\nTe adjunto la factura FG 14-00000481 de Bardini Gabriel Oscar por $ 1.837.220,00.\nAbrazo\nOsvaldo\n"),
+    ("1a29bcb11a93ba65", Path.home() / "fierro-claude" / "facturas" / "rc" / "Gurvich Factura 14-00000482.pdf",
+     "Ricardo:\nTe adjunto la factura FG 14-00000482 de Javier Daniel Gurvich por $ 186.778,80.\nAbrazo\nOsvaldo\n"),
 ]
 
 
