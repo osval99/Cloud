@@ -208,6 +208,9 @@ Método acordado con el usuario (comando `/reposicion`):
   (CAE 86507491447739). Todas cta. cte., en `:7`, enviadas a RC. **Nuevo aviso tras el CAE: "¿Desea enviarle al cliente
   la factura por mail?" → No** (botón en 805,425 de :7, igual que el ticket); "imprimirla" → Sí en 905,425.
   Bajar evince: `XLowerWindow` con ctypes (libX11) sobre el id que da `cu.py ventanas`.
+- 22/12/2026: FG 14-00000483 GROV (Groverman Daireaux Florencia, Exento) $2.288.520, 98 ej., 40 %, contado, cta. cte., CAE 86519452497904;
+  enviada a RC. En `:7` (pidió reconectar: Sí). Tras el CAE: "¿enviar por mail al cliente?" No, ticket No, imprimir Sí.
+  Ventanas de diálogo con `ventanas` + `shotwin`. En `rc_borradores.py` dejar en `RESPUESTAS` solo los mails del día (no reenvía, pero evita dudas).
 - `fierro-cli` (skill) **no crea facturas** (`sale bill` solo consulta): sirve para verificar el último número
   (`fierro-cli sale bill search --identifier 14-00000NNN --output json`) antes de emitir.
 - Cliente **Persona** (CUIT 20-/27-): el asistente no tiene nombre de fantasía ni contacto (la descripción queda
