@@ -208,6 +208,9 @@ Método acordado con el usuario (comando `/reposicion`):
   (CAE 86507491447739). Todas cta. cte., en `:7`, enviadas a RC. **Nuevo aviso tras el CAE: "¿Desea enviarle al cliente
   la factura por mail?" → No** (botón en 805,425 de :7, igual que el ticket); "imprimirla" → Sí en 905,425.
   Bajar evince: `XLowerWindow` con ctypes (libX11) sobre el id que da `cu.py ventanas`.
+- 22/12/2026: FG 14-00000483 GROV (Groverman Daireaux Florencia, Exento) $2.288.520, 98 ej., 40 %, contado, cta. cte., CAE 86519452497904;
+  enviada a RC. En `:7` (pidió reconectar: Sí). Tras el CAE: "¿enviar por mail al cliente?" No, ticket No, imprimir Sí.
+  Ventanas de diálogo con `ventanas` + `shotwin`. En `rc_borradores.py` dejar en `RESPUESTAS` solo los mails del día (no reenvía, pero evita dudas).
 - `fierro-cli` (skill) **no crea facturas** (`sale bill` solo consulta): sirve para verificar el último número
   (`fierro-cli sale bill search --identifier 14-00000NNN --output json`) antes de emitir.
 - Cliente **Persona** (CUIT 20-/27-): el asistente no tiene nombre de fantasía ni contacto (la descripción queda
@@ -370,6 +373,7 @@ Método acordado con el usuario (comando `/reposicion`):
   Fierro; cuota dic. 8411/8415; NG 5475 parcial −946.675). Planeta pide para la 5707 $9.963.395: diferencia = 8577 (en la
   4996) + CD 523 156.600 + CD 511 4.500 + 55.800 (FB 8445 y RC 1416 imputados distinto). Siguen pendientes en DIS las FG de
   mayo-junio (44702…44953) que Planeta da por pagadas (conciliación aparte).
+- **OP Planeta DISTRIBUIDORA de diciembre (23/12/2026)**: OP 5011 guardada "Sin asignar pagos" por $11.365.335 (FG 45692 parcial $1.312.800, 45783, 45788, 45840, 45854, 45908, 46350 y NC 10035, 10049, 10051, 10069), sin 46051 ni 46129 (el usuario las excluyó; vto de 46129 en Planeta 28/12). Los 7 cheques de terceros ($2.805.000) están en la OP 5010, cerrada con recibo 0005-00001445 y aplicada a FG 45692 parcial $2.805.000 (la OP 5000 original aplicaba a facturas de enero: se eliminó y rehízo). Total reclamado por Planeta: $14.170.335 sin 46051/46129 ($18.453.535 con ellas). Una OP cerrada no se edita: eliminar (ícono 331,46) y rehacer. Cerrar OP: ícono 369,46, campo recibo 0005-00001445 se tipea como 12 dígitos seguidos.
 - **Armar OP por pantalla**: `fierro-cli buy bill/credit search --filter provider_code=PLA --filter status=0 --columns
   number,date,amount,balance,sucursal` da los saldos. En la OP, `op_sel.py NUM` (OCR) selecciona la fila y después Agregar
   (1197,442) o Pago parcial (1093,442) → ctrl+a, importe, Aceptar (770,388). Controlar el **Importe** (866-980,640) después
