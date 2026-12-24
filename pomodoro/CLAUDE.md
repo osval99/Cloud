@@ -27,5 +27,13 @@ PWA de temporizador pomodoro configurable. HTML + JS puro, sin dependencias ni b
 - Probado con Playwright (Chromium): cuenta, pausa, cambio de fase, historial,
   persistencia al recargar y ciclo de puntos. Sonido y avisos no verificados en un dispositivo real.
 
+## Dónde se usa
+- Página en claude.ai (privada del usuario, abre en PC y celular):
+  https://claude.ai/artifact/7ck4e4B7S9LwwPoYSRGFfp (slug `359466fa-e5d9-47c8-8a3c-b614a61fe5fb`).
+  Se actualiza republicando `index.html`, `icon.svg` y `manifest.json`.
+  Ahí corre dentro de un marco: no hay avisos del sistema, service worker ni instalación como app;
+  la página lo detecta y lo explica en Configuración. El sonido sí anda (pantalla prendida).
+- "Borrar historial" pide un segundo toque en vez de `confirm()` (bloqueado en ese marco).
+
 ## Pendientes
-- Publicarla en algún hosting HTTPS (p. ej. GitHub Pages) para usarla desde el celular.
+- Para tener avisos e instalación en el celular: publicarla en un hosting HTTPS propio (p. ej. GitHub Pages).

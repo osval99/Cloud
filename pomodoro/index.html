@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Pomodoro</title>
+<meta name="claude:search" content="Temporizador pomodoro configurable con fases de trabajo, descanso corto y descanso largo. Se eligen los minutos, los pomodoros por ciclo, el sonido y el volumen. Muestra un anillo de progreso, el nombre de la tarea y el historial del día." />
 <meta name="theme-color" content="#B23A2E" />
 <link rel="manifest" href="manifest.json" />
 <link rel="icon" href="icon.svg" type="image/svg+xml" />
@@ -14,8 +15,9 @@
     --work: #B23A2E; --short: #2E7D5B; --long: #2D5B8A; --accent: var(--work);
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #1B1716; --card: #26201E; --text: #F2ECE6; --muted: #A89D95; --line: #3A322F; }
+    :root:not([data-theme="light"]) { --bg: #1B1716; --card: #26201E; --text: #F2ECE6; --muted: #A89D95; --line: #3A322F; }
   }
+  :root[data-theme="dark"] { --bg: #1B1716; --card: #26201E; --text: #F2ECE6; --muted: #A89D95; --line: #3A322F; }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text);
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
@@ -185,7 +187,9 @@
   }
 
   // ---------- notificaciones ----------
-  const canNotify = "Notification" in window;
+  // Dentro de un marco (p. ej. la página publicada en claude.ai) los avisos no están permitidos
+  const embedded = (() => { try { return window.self !== window.top; } catch { return true; } })();
+  const canNotify = "Notification" in window && !embedded;
   function notify(title, body) {
     if (!cfg.notify || !canNotify || Notification.permission !== "granted") return;
     const opts = { body, icon: "icon.svg", tag: "pomodoro", renotify: true };
@@ -194,7 +198,8 @@
   }
   function updateNotifyHint() {
     const h = $("notifyHint");
-    if (!canNotify) h.textContent = "Este navegador no soporta avisos del sistema.";
+    if (embedded) h.textContent = "En esta versión los avisos del sistema no están disponibles: dejá la pantalla prendida para escuchar el sonido.";
+    else if (!canNotify) h.textContent = "Este navegador no soporta avisos del sistema.";
     else if (Notification.permission === "denied") h.textContent = "Los avisos están bloqueados: habilitalos en la configuración del navegador para este sitio.";
     else h.textContent = "En el celular conviene instalar la app (Agregar a pantalla de inicio) para que los avisos funcionen con la pantalla apagada.";
   }
@@ -290,7 +295,14 @@
   $("skipBtn").onclick = () => nextPhase(false);
   document.querySelectorAll(".tabs button").forEach((b) => b.onclick = () => setPhase(b.dataset.phase));
   $("task").oninput = (e) => save("pomo.task", e.target.value);
-  $("histClear").onclick = () => { if (confirm("¿Borrar el historial de hoy?")) { hist.items = []; save("pomo.hist", hist); renderHistory(); } };
+  // borrar en dos toques (confirm() no siempre está permitido)
+  let clearArmed = null;
+  $("histClear").onclick = () => {
+    const b = $("histClear");
+    if (!clearArmed) { b.textContent = "Tocá de nuevo para confirmar"; clearArmed = setTimeout(() => { clearArmed = null; b.textContent = "Borrar historial de hoy"; }, 3000); return; }
+    clearTimeout(clearArmed); clearArmed = null; b.textContent = "Borrar historial de hoy";
+    hist.items = []; save("pomo.hist", hist); renderHistory();
+  };
   $("testSound").onclick = playSound;
 
   const fields = { cfgWork: "work", cfgShort: "short", cfgLong: "long", cfgCycles: "cycles" };
