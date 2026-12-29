@@ -30,8 +30,8 @@ RC_MAIL = "rcquilmes@hotmail.com"
 
 # Id de Gmail del mail de RC (hex, como lo muestra la API) → factura y texto de la respuesta.
 RESPUESTAS = [
-    ("1a2a00e8a465b1b2", Path.home() / "fierro-claude" / "facturas" / "rc" / "Groverman Factura 14-00000483.pdf",
-     "Ricardo:\nTe adjunto la factura FG 14-00000483 de Groverman Daireaux Florencia por $ 2.288.520,00.\nAbrazo\nOsvaldo\n"),
+    ("1a2c3d84f17057a0", Path.home() / "fierro-claude" / "facturas" / "rc" / "Gomez Catuogno Factura 14-00000484.pdf",
+     "Ricardo:\nTe adjunto la factura FG 14-00000484 de Federico Ariel Gomez Catuogno por $ 3.000.000,00.\nAbrazo\nOsvaldo\n"),
 ]
 
 
