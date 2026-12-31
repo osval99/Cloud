@@ -603,6 +603,13 @@ eligiendo Sucursal y Depósito en cada remito (no hace falta loguearse en LIBRER
   dan "la compañía de la cuenta no corresponde a la sucursal": con el OK del usuario se registró con **Mercado Pago** fecha 09/12.
   Proveedor LAF (código `LAF`; `761` no sirve para tipear). Precios de lista: No.
 
+## Gastos de Ochoa (electricista)
+
+- Factura C por mail (`ototus@hotmail.com`) → **Caja y Bancos > Gastos** (ícono GA): proveedor 766, tipo Mantenimiento,
+  descripción "Trabajos de mantenimiento eléctrico etapa N", pago "otras formas de pago" → **"Otros pagos"** (viene
+  "Ajuste de Cta Cte"; guardado no se puede cambiar). Después, etiqueta Resuelto al mail (y sacar OSVALDO si la tiene).
+- Cargadas etapas 1 a 4: FC C 00001-00000415, 416, 418 y 419 (31/12/2026, $1.750.000, gasto 433895).
+
 ## Segunda pantalla
 
 Si otra sesión está usando `:5`, se puede abrir `:6` (Xephyr con título "Fierro (Claude 2)" + `/opt/bin/fierro`) y
