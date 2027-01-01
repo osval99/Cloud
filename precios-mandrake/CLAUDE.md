@@ -144,11 +144,19 @@ Se guardan en `Procesados/` como `2026-10-31 [link] <nombre>.xlsx` y se procesan
 - `repasar_sin_precio.py <desde> <hasta>`: reimporta tandas ya aplicadas solo para anotar las filas con precio $0 en Fierro
   (se habían quitado junto con los ceros); no aplica nada, Cancela la grilla al final.
 
-## Estado actual (31/12/2026) — tanda enero 2027
-- La corrida automática del 31/12 **no pudo hacer nada**: `token.json` dio `invalid_grant` (reautorizado el 1/12, duró
-  menos de un mes; probablemente la app OAuth está en modo Prueba → tokens de 7 días). Ver `2027-01/RESUMEN_2027-01.md`.
-  Falta: reautorizar (borrar token.json y correr `bajar_adjuntos.py`, login con mandrake.dis) y `./precios_mensual.sh forzar`.
-  Periférica de enero sin cargar.
+## Estado actual (1/1/2027) — tanda enero 2027
+- Corrida del 1/1 completa (ver `2027-01/RESUMEN_2027-01.md`): 32 mails, 32.210 precios → 7 tandas en `~/fierro-claude/importaciones/precios_2027-01/`,
+  15.214 aplicados + 55 promos + bajas chicas; 12 mails → Resuelto, 20 quedan con etiqueta por filas en `PENDIENTES_2027-01.xlsx` (20 + 305 quitados).
+  Mail de promociones enviado. Falta la Periférica de enero y las respuestas de Osvaldo a PENDIENTES.
+- `token.json` (mandrake.dis) ya estaba reautorizado el 1/1; si vuelve a dar `invalid_grant` (app OAuth en modo Prueba, tokens de 7 días) reautorizar
+  o publicar la app a Producción.
+- **El ícono "Importar precios" de Fierro se movió a (813,46)** (antes 778,46): si `cargar_tandas.py` falla con "No apareció la ventana
+  Importación de precios", mirar la pantalla con `cu.py shot` (puede estar en otra pestaña o pidiendo Reconectar) y pasar el mouse por la barra.
+  Antes de correr hay que dejar abierta Ventas > Listas de precios > LISTA MOSTRADOR > Precios, y `/tmp/fierro_tandas/dir.txt` apuntando a la carpeta.
+- Reglas nuevas del mes: Urano usa "PVP definitivo desde 1/1" y sus "OUTLET" (bajas fuertes) se apartan; Urano "Lecturas de verano" = promo $19.000 (se carga);
+  Edelvives solo hoja LITERATURA; PRH solo "Plantilla"; Akal vale la lista de Facturación (la planilla "FORMULAS" de J. Ramos es interna).
+  Promos con baja: `pendientes_quitados.py` las deja en PENDIENTES; hay que cargarlas aparte sin quitar bajas (tanda 7: script tipo
+  preparar → finish → errores → aplicar, ver `cargar_fierro.py`).
 
 ## Estado actual (30/11/2026) — tanda diciembre 2026
 - Carpeta `2026-12/` (ver `RESUMEN_2026-12.md`). 30 mails, 76.813 precios procesados → 15 tandas (71.993 filas) en

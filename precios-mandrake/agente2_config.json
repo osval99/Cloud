@@ -579,5 +579,181 @@
     "isbn": 0,
     "precio": 3,
     "titulo": 2
+  },
+  "2026-12-14T16-15 [ptolopka@edelvives.com.ar] PLANILLA DE PRECIOS DICIEMBRE 2026.xlsx|LITERATURA": {
+    "isbn": 1,
+    "precio": 5,
+    "titulo": 2
+  },
+  "2026-12-14T16-15 [ptolopka@edelvives.com.ar] PLANILLA DE PRECIOS DICIEMBRE 2026.xlsx|EDUCACION": {
+    "isbn": 1,
+    "precio": 5,
+    "titulo": 2
+  },
+  "2026-12-17T12-29 [Mariana.Labati@penguinrandomhouse.com] Planilla actualizacion de precios ENERO2027.xlsx|Plantilla": {
+    "isbn": 0,
+    "precio": 4,
+    "titulo": 2
+  },
+  "2026-12-17T12-29 [Mariana.Labati@penguinrandomhouse.com] Planilla actualizacion de precios ENERO2027.xlsx|OCT 25": {
+    "isbn": 2,
+    "precio": 0,
+    "titulo": null
+  },
+  "2026-12-18T12-57 [info@carbonolibros.com.ar] Carbono Precios ENE 2027 - sf.xlsx|ENE 27": {
+    "isbn": 2,
+    "precio": 3,
+    "titulo": null
+  },
+  "2026-12-18T16-55 [aalhue@uranoworld.com] Lista de precios desde 1-1-2027.xlsx|Precios 1-1-2027": {
+    "isbn": 0,
+    "precio": 5,
+    "titulo": null
+  },
+  "2026-12-19T00-00 [gonzalo@navarroeditoriales.com.ar] LISTA DE PRECIOS - YUMP - 30-11-2026.xlsx|LISTA DE PRECIOS": {
+    "isbn": 0,
+    "precio": 4,
+    "titulo": null
+  },
+  "2026-12-22T14-06 [riverside@riverside-agency.com.ar] Cambio_de_precios_1_1_2027.xlsx|PVP": {
+    "isbn": 0,
+    "precio": 5,
+    "titulo": null
+  },
+  "2026-12-23T09-17 [gonzalo@navarroeditoriales.com.ar] LP GRUPAL # ENERO 2027.xlsx|LISTA ENERO 2027": {
+    "isbn": 2,
+    "precio": 7,
+    "titulo": 4
+  },
+  "2026-12-23T19-27 [mandrakelibros@gmail.com] Aumentos de PVP - B&R Distribución - Enero 2027.xlsx|Orden por editorial": {
+    "isbn": 0,
+    "precio": 3,
+    "titulo": null
+  },
+  "2026-12-23T19-27 [mandrakelibros@gmail.com] ListaDePrecios - B&R Distribución - Enero 2027.xlsx|Orden por editorial": {
+    "isbn": 0,
+    "precio": 3,
+    "titulo": null
+  },
+  "2026-12-28T11-11 [colibriviajera.distribucion@gmail.com] Actualización 01-2027.xlsx|Listado general": {
+    "isbn": 0,
+    "precio": 8,
+    "titulo": null
+  },
+  "2026-12-28T13-03 [tomas@whr.com.ar] Unificado - Enero 2027 - Librerías.xlsx|Hoja1": {
+    "isbn": 0,
+    "precio": 4,
+    "titulo": null
+  },
+  "2026-12-28T15-37 [gonzalo@navarroeditoriales.com.ar] LP EDAF # ENERO 2027.xlsx|LISTA DE PRECIOS": {
+    "isbn": 0,
+    "precio": 4,
+    "titulo": null
+  },
+  "2026-12-28T16-22 [pia@edicontinente.com.ar] Cambio Precios a partir 2027.01.01.xlsx|LP175": {
+    "isbn": 5,
+    "precio": 2,
+    "titulo": null
+  },
+  "2026-12-28T16-48 [proveedores@edlapartemaldita.com.ar] Lista de Precios - Enero 2027.xlsx|Precios": {
+    "isbn": 4,
+    "precio": 9,
+    "titulo": null
+  },
+  "2026-12-29T08-36 [clientes@big-sur.net] Big Sur - Cambio de precios 1-01-2027.xlsx|Enero": {
+    "isbn": 1,
+    "precio": 6,
+    "titulo": null
+  },
+  "2026-12-29T14-17 [pauladiaz.herramienta@gmail.com] Lista de precios Distribuidora Herramienta al 01-01-27.xls|Lista_de_precios": {
+    "isbn": 2,
+    "precio": 3,
+    "titulo": 0
+  },
+  "2026-12-29T14-17 [pauladiaz.herramienta@gmail.com] Lista de precios Distribuidora Herramienta al 01-01-27.xls|Editoriales": {
+    "descartado": true
+  },
+  "2026-12-29T14-17 [pauladiaz.herramienta@gmail.com] Lista de precios Distribuidora Herramienta al 01-01-27.xls|Puntos de venta": {
+    "descartado": true
+  },
+  "2026-12-29T15-51 [jaossanna@yahoo.com] CAMBIO DE PRECIOS AL 01-01-27.xls|Catalogo": {
+    "isbn": 2,
+    "precio": 6,
+    "titulo": null
+  },
+  "2026-12-29T17-12 [miguel@galerna.net] Unificado.xlsx|Hoja1": {
+    "isbn": 0,
+    "precio": 1,
+    "titulo": 2
+  },
+  "2026-12-29T19-44 [ciraololibros@gmail.com] 01.27 - CAMBIO DE PRECIOS CONTEXTO - CIRAOLO LIBROS.xlsx|CAMBIO DE PRECIOS": {
+    "isbn": 2,
+    "precio": 3,
+    "titulo": null
+  },
+  "2026-12-29T19-44 [ciraololibros@gmail.com] 01.27 - CAMBIO DE PRECIOS DIST. HERRAMIENTA - CIRAOLO LIBROS.xlsx|CAMBIO DE PRECIOS": {
+    "isbn": 2,
+    "precio": 3,
+    "titulo": null
+  },
+  "2026-12-30T09-27 [facturacion.arg@akal.com] AKAL - LISTA DE PRECIOS - ENERO 2027.xlsx|PRECIOS ENERO 2027": {
+    "isbn": 0,
+    "precio": 7,
+    "titulo": null
+  },
+  "2026-12-30T12-50 [cuentas.corrientes@colihue.com.ar] Lista de precios 01-2027 COLIHUE.xlsx|lista": {
+    "isbn": 3,
+    "precio": 9,
+    "titulo": null
+  },
+  "2026-12-30T17-09 [gonzalo@navarroeditoriales.com.ar] LP COLIHUE # ENERO 2027.xlsx|lista": {
+    "isbn": 3,
+    "precio": 9,
+    "titulo": null
+  },
+  "2026-12-30T17-33 [ciraololibros@gmail.com] 2027.01 - AUMENTOS DE PRECIOS - CIRAOLO LIBROS.xlsx|CAMBIO DE PRECIOS": {
+    "isbn": 2,
+    "precio": 3,
+    "titulo": null
+  },
+  "2026-12-31T09-31 [gonzalo@navarroeditoriales.com.ar] LP ASUNTO IMPRESO # ENERO 2027.xlsx|LISTA DE PRECIOS": {
+    "isbn": 0,
+    "precio": 4,
+    "titulo": null
+  },
+  "2026-12-31T18-27 [baltasaradis@gmail.com] precios.xlsx|precios": {
+    "isbn": 4,
+    "precio": 8,
+    "titulo": 3
+  },
+  "2027-01-01 [link] amorrortu_LP-1233.xlsx|Lista de Precios": {
+    "isbn": 3,
+    "precio": 4,
+    "titulo": 1
+  },
+  "2027-01-01 [link] grupal_lista.xlsx|LISTA ENERO 2027": {
+    "isbn": 2,
+    "precio": 7,
+    "titulo": 4
+  },
+  "2027-01-01 [link] jerez_Monsa.xlsx|01.01.2027": {
+    "isbn": 3,
+    "precio": 4,
+    "titulo": 1
+  },
+  "2027-01-01 [link] jerez_Paidotribo.xlsx|01.01.2027": {
+    "isbn": 3,
+    "precio": 5,
+    "titulo": null
+  },
+  "2027-01-01 [link] jerez_Parramon.xlsx|01.01.2027": {
+    "isbn": 3,
+    "precio": 5,
+    "titulo": null
+  },
+  "2027-01-01 [link] planeta_cuerpo_mail.xlsx|Sheet": {
+    "isbn": 1,
+    "precio": 6,
+    "titulo": 2
   }
 }

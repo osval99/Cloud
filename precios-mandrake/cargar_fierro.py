@@ -60,7 +60,7 @@ def preparar(n):
     cu('move', 600, 400); time.sleep(1)
     abiertas = [v for v in ventanas().values() if v not in ('fierro', 'FIERRO - Predeterminado ')]
     if abiertas: raise SystemExit(f'Hay diálogos abiertos: {abiertas}')
-    cu('click', 778, 46); esperar('Importación de precios'); time.sleep(1.5)
+    cu('click', 813, 46); esperar('Importación de precios'); time.sleep(1.5)
     cu('click', 1020, 171); time.sleep(1.2); cu('click', 1010, 232); time.sleep(1.2)   # Personalizado
     cu('click', 620, 132); escribir(f'{DIR}/{NOM}_tanda{n}.csv'); cu('key', 'Tab'); time.sleep(1)
     cu('click', 673, 172); time.sleep(0.8)                                             # línea 2
