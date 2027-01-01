@@ -144,6 +144,12 @@ Se guardan en `Procesados/` como `2026-10-31 [link] <nombre>.xlsx` y se procesan
 - `repasar_sin_precio.py <desde> <hasta>`: reimporta tandas ya aplicadas solo para anotar las filas con precio $0 en Fierro
   (se habían quitado junto con los ceros); no aplica nada, Cancela la grilla al final.
 
+## Estado actual (31/12/2026) — tanda enero 2027
+- La corrida automática del 31/12 **no pudo hacer nada**: `token.json` dio `invalid_grant` (reautorizado el 1/12, duró
+  menos de un mes; probablemente la app OAuth está en modo Prueba → tokens de 7 días). Ver `2027-01/RESUMEN_2027-01.md`.
+  Falta: reautorizar (borrar token.json y correr `bajar_adjuntos.py`, login con mandrake.dis) y `./precios_mensual.sh forzar`.
+  Periférica de enero sin cargar.
+
 ## Estado actual (30/11/2026) — tanda diciembre 2026
 - Carpeta `2026-12/` (ver `RESUMEN_2026-12.md`). 30 mails, 76.813 precios procesados → 15 tandas (71.993 filas) en
   `~/fierro-claude/importaciones/precios_dic2026/`. **Cargadas las 15** con `cargar_tandas.py` (LISTA MOSTRADOR, LINEA):
